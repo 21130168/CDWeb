@@ -6,7 +6,7 @@ import {Link, useLocation, useNavigate} from "react-router-dom";
 // import {CartInfo} from "../cart/CartInfo";
 // import {AccountInfo} from "../account/AccountInfo";
 // import "../Styles/Register.css";
-// import "../Styles/Navbar.css";
+import "../Styles/Navbar.css";
 import {useDispatch, useSelector} from "react-redux";
 import {loginSuccess, logout} from "../../store/Action";
 import 'bootstrap/dist/css/bootstrap.min.css';

@@ -1,0 +1,116 @@
+.container-register {
+    /*margin-left: 500px;*/
+    /*margin-top: 100px;*/
+    /*margin-bottom: 100px;*/
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 140px;
+    width: 1000px;
+    height: 330px;
+    /*border: solid 1px black;*/
+    overflow: hidden;
+    padding: 3px;
+    position: relative;
+
+}
+.text1{
+    /*display: none;*/
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: white;
+}
+.content1::before{
+    content: " ";
+    width: 130%;
+    height: 330%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: img 3s infinite linear;
+    background-image: linear-gradient(to right, red, blue);
+    /*overflow: hidden;*/
+
+
+}
+@keyframes img {
+    0%{
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100%{
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+/*.container-register:hover{*/
+/*    content: " ";*/
+/*    width: 160%;*/
+/*    height: 140%;*/
+/*    position: absolute;*/
+/*    top: 50%;*/
+/*    left: 50%;*/
+/*    transform: translate(-50%, -50%);*/
+/*    animation: img 3s infinite linear;*/
+/*    background-image: linear-gradient(to right, red, blue);*/
+/*}*/
+/*    @keyframes img {*/
+/*        0%{*/
+/*            transform: translate(-50%, -50%) rotate(0deg);*/
+/*        }*/
+/*        100%{*/
+/*            transform: translate(-50%, -50%) rotate(360deg);*/
+/*        }*/
+/*    }*/
+
+.container-register1 {
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 140px;
+    width: 1000px;
+    height: 360px;
+    border: solid 1px black;
+}
+/*.container-register * {*/
+/*    margin-top: 10px;*/
+/*}*/
+.nav-item:hover .dropdown-menu{
+    display: block;
+}
+a {
+    color: black;
+}
+.button-submit{
+    margin-top: 20px;
+    text-align: center;
+    margin-left: 100px;
+    background-color: white;
+    border:2px lightblue solid;
+    padding: 5px 10px 5px 10px;
+    border-radius: 5px;
+
+}
+.button-submit:hover{
+    background-color: deepskyblue;
+    color: white;
+}
+.error-mess{
+    color:red;
+    margin-left: 40px;
+    /*margin-top: -15px;*/
+    margin-bottom: -20px;
+}
+.register-link{
+    color: orangered;
+}
+.email{
+    margin-left: -10px;
+}
+input{
+    margin-left: 21px;
+    width: 280px;
+}
+.email-container label {
+    display: block;
+}
+
+
