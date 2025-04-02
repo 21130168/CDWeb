@@ -3,7 +3,7 @@ import 'react-alice-carousel/lib/alice-carousel.css';
 import 'font-awesome/css/font-awesome.min.css';
 import {mainCarouselData} from "./MainCaroselData";
 import AliceCarousel from "react-alice-carousel";
-// import Homes from "../Home/Homes";
+import Homes from "../Home/Homes";
 const slideshow = () =>{
     const items = mainCarouselData.map((item)=>
         <img className='cursor-pointer img-fluid'
@@ -18,7 +18,7 @@ const slideshow = () =>{
             autoPlay
             autoPlayInterval={1000}
             infinite/>
-            {/*<Homes/>*/}
+            <Homes/>
         </>
     );
 
