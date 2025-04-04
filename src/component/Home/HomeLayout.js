@@ -1,7 +1,7 @@
 import React from 'react';
 import Navbar from '../Navigation/navbar';
 import Slideshow from '../Slideshow/slideshow';
-// import Footers from '../Footer/Footers';
+import Footers from '../Footer/Footers';
 import { Outlet } from 'react-router-dom';
 
 const HomeLayout = () => {
@@ -10,7 +10,7 @@ const HomeLayout = () => {
             <Navbar />
             <Slideshow />
             {/*<Outlet />*/}
-            {/*<Footers />*/}
+            <Footers />
         </div>
     );
 };

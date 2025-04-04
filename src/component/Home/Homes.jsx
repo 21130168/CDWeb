@@ -251,7 +251,7 @@ const Homes = () => {
                     </div>
                 </div>
                 {/*Thương hiệu nổi tiếng*/}
-                <div className="multi-carousel w-75 mb-5" data-mdb-multi-carousel-init>
+                <div className="multi-carousel w-75 mb-5" data-mdb-multi-carousel-init="">
                     <div className="text-center">
                         <p className="fs-4 fw-bold">Thương hiệu nổi tiếng</p>
                         <p>Chúng tôi luôn đem đến khách hàng những thương hiệu hàng đầu thế
