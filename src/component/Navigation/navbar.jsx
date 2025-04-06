@@ -3,7 +3,7 @@ import 'mdb-react-ui-kit/dist/css/mdb.min.css';
 import * as mdb from 'mdb-ui-kit'; // lib
 import { Dropdown, Collapse, initMDB, Ripple } from "mdb-ui-kit";
 import {Link, useLocation, useNavigate} from "react-router-dom";
-// import {CartInfo} from "../cart/CartInfo";
+import {CartInfo} from "../cart/CartInfo";
 // import {AccountInfo} from "../account/AccountInfo";
 // import "../Styles/Register.css";
 import "../Styles/Navbar.css";
@@ -256,7 +256,7 @@ const Navbar = () => {
                                       to="/cart">
                                     <div className="d-flex">
                                         <i className="fa fa-cart-plus d-inline-flex"></i>
-                                        {/*<CartInfo></CartInfo>*/}
+                                        <CartInfo></CartInfo>
                                     </div>
                                 </Link>
                             </li>
