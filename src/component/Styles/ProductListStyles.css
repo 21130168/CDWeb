@@ -1,0 +1,245 @@
+.product-card-pl {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+    background: linear-gradient(to bottom, rgba(106, 237, 188, 0.8), rgba(152, 213, 202, 0.5));
+    max-height: 450px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.product-card-pl:hover {
+    transform: scale(1.05);
+}
+
+.card-body {
+    flex-grow: 1;
+    display: flex;
+    padding: 0;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.custom-button-pl {
+    position: relative;
+    text-transform: uppercase;
+    border-radius: 5px;
+    text-decoration: none;
+    background: linear-gradient(to bottom, rgba(43, 209, 149, 0.8), rgba(70, 172, 135, 0.5));
+    font-family: 'Montserrat', Tahoma, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #177dda;
+    transition: 0.5s;
+    z-index: 1;
+    border: none;
+    cursor: pointer;
+    margin-left: 10px;
+    text-align: center !important;
+}
+
+
+.custom-button-pl:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-top: 3px solid #45e6ed;
+    border-bottom: 3px solid #45e6ed;
+    transform: scaleY(2);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.custom-button-pl:after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #45e6ed;
+    transform: scale(0);
+    opacity: 0;
+    transition: .3s;
+    z-index: -1;
+}
+
+.custom-button-pl:hover {
+    color: #fff;
+}
+
+.custom-button-pl:hover:before {
+    transform: scaleY(1);
+    opacity: 1;
+}
+
+.custom-button-pl:hover:after {
+    transform: scaleY(1);
+    opacity: 1;
+}
+
+.product-info {
+    margin-bottom: 12px;
+}
+
+.product-card-pl img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+}
+
+.product-card-pl:hover img {
+    transform: scale(1.05);
+}
+
+.product-card-pl .card-body p {
+    margin: 0;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 10px;
+    flex-wrap: nowrap;
+}
+
+.text-price {
+    flex: 1;
+    text-align: left;
+}
+
+.truncate-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.truncate-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 8px;
+}
+
+.truncate-size, .truncate-tint {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 8px;
+}
+
+.col-md-9 {
+    padding: 0 !important;
+    margin: -100px 0 0 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+body {
+    /*background: linear-gradient(to right, rgba(91, 221, 195, 0.5), rgba(82, 75, 213, 0.6));*/
+    z-index: -999;
+}
+#popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+    width: 30%;
+    max-width: 40%;
+
+}
+
+.popup-content {
+    display: flex;
+    flex-direction: column;
+
+}
+
+.popup-content button {
+    margin-top: 10px;
+}
+#quantity{
+    width: 50px;
+}
+
+@media (max-width: 767px) {
+    .product-card-pl {
+        margin-bottom: 15px;
+    }
+
+    .popup-content {
+        padding: 10px;
+    }
+
+    .card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .text-price, .custom-button-pl {
+        flex: none;
+        text-align: left;
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .quantity.buttons_added input[type="button"] {
+        width: 30px;
+        height: 30px;
+    }
+
+    .quantity.buttons_added input[type="number"] {
+        width: 50px;
+        height: 30px;
+    }
+}
+
+@media (max-width: 991px) {
+    .product-card-pl {
+        margin-bottom: 20px;
+    }
+
+    .popup-content {
+        padding: 15px;
+    }
+
+    .text-price, .custom-button-pl {
+        flex: 1;
+        text-align: left;
+    }
+
+    .quantity.buttons_added input[type="button"] {
+        width: 35px;
+        height: 35px;
+    }
+
+    .quantity.buttons_added input[type="number"] {
+        width: 60px;
+        height: 35px;
+    }
+}
+@media (min-width: 950px) and (max-width: 1400px) {
+    .product-column {
+        flex-basis: calc(100% / 3) !important;
+    }
+}
+
+

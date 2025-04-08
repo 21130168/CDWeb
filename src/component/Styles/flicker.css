@@ -1,0 +1,21 @@
+.blink {
+    color: red;
+    animation: blinker 2s linear infinite;
+    opacity: 1;
+}
+
+@keyframes blinker {
+    50% {
+        opacity: 0;
+    }
+}
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+.magnify-cursor {
+    cursor: url('https://img.freepik.com/free-vector/magnifying-glass-checkered-background_1262-6424.jpg?ga=GA1.1.2079026882.1697034920&semt=ais_user'), auto;}

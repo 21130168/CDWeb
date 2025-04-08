@@ -1,0 +1,110 @@
+.list-group-item {
+    background: linear-gradient(to bottom right, rgba(135, 255, 212, 0.8), rgba(76, 184, 196));
+    font-family: 'Montserrat', Tahoma, sans-serif;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    margin: 5px 0;
+    font-weight: bold;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.list-group-item:hover {
+    background: linear-gradient(to bottom right, rgba(76, 184, 196),  rgba(135, 255, 212, 0.8));
+    transform: scale(1.05);
+}
+
+.list-group-item.active {
+    background-color: #007bff;
+    color: #0056b3 !important;
+    border-left: 4px solid #007bff;
+}
+
+.parent-item {
+    font-family: 'Montserrat', Tahoma, sans-serif;
+    font-size: 1.25rem;
+    padding: 10px;
+    margin-bottom: -50px;
+    margin-top: 60px;
+    border-bottom: 1px solid #ccc;
+    color: #f8f9fa !important;
+    border-radius: 8px !important;
+}
+
+.child-item {
+    overflow: hidden;
+    transition: max-height 0.5s ease-out;
+    max-height: 1000px;
+    margin-left: 60px;
+    max-width: 200px;
+    padding: 10px 10px 0 10px;
+}
+
+.child-item.expand {
+    max-height: 1000px;
+    margin-top: 50px;
+    margin-bottom: -50px;
+    /*padding: 10px;*/
+    margin-left: 60px;
+    max-width: 200px;
+}
+.sub-item-box-u {
+    margin-bottom: 10px;
+    border: 1px solid #2fc1d3;
+    padding: 10px;
+    border-radius: 8px;
+    background: linear-gradient(to left, rgb(55, 147, 128), rgba(154, 96, 223, 0.44), rgba(77, 172, 207, 0.8));
+}
+
+.sub-item-box {
+    margin-bottom: 10px;
+    border: 1px solid #2fc1d3;
+    padding: 10px;
+    border-radius: 8px;
+    background: linear-gradient(to left, rgba(109, 207, 186, 0.51), rgba(154, 96, 223, 0.44), rgba(77, 172, 207, 0.8));
+    transition: transform 0.3s ease;
+}
+
+.sub-item-box:hover {
+    border-color: #08c3ed;
+    transform: scale(1.05);
+}
+
+.form-check-label {
+    font-family: 'Montserrat', Tahoma, sans-serif;
+    color: rgb(223, 231, 234);
+}
+
+.sub-item-heading {
+    font-family: 'Montserrat', Tahoma, sans-serif;
+    cursor: pointer;
+    font-weight: bold;
+    /*margin-bottom: 5px;*/
+    font-size: 1.1rem;
+    color: #ebf1f3;
+    text-decoration: none;
+}
+
+.MDBContainer {
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.MDBListGroup {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.MDBRadio {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.MDBRadio input[type="radio"] {
+    margin-right: 5px;
+    accent-color: #4facfe;
+}
+

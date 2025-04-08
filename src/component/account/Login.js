@@ -1,0 +1,118 @@
+// src/Register.js
+
+import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import {login,loginSuccess,loginFail} from "../../store/Action";
+import {Link, useNavigate} from 'react-router-dom';
+import { MDBContainer, MDBRow, MDBCol, MDBCard, MDBCardBody, MDBCardImage, MDBCardTitle, MDBCardText } from 'mdb-react-ui-kit';
+import Navbar from "../Navigation/navbar";
+import Footers from "../Footer/Footers";
+import "../Styles/Register.css"
+import axios from 'axios';
+
+const Login = () => {
+    const [user, setUser] = useState({ username: '', email: '',password: '' });
+    const dispatch = useDispatch();
+    const logging = useSelector((state) => state.logging);
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
+    const [message, setMessage] = useState('');
+    const navigate = useNavigate();
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setUser((prevUser) => ({ ...prevUser, [name]: value }));
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+      //  dispatch(login(user));
+        try {
+            const response = await axios.post('http://localhost:5000/api/login', {
+                username: user.username,
+                password: user.password,
+            });
+            if (response.status === 200) {
+                const { user, cart } = response.data; // Destructure user and cart from response.data
+                console.log('User:', user);
+                console.log('Cart:', cart); // Log cart to verify its content
+
+                dispatch(loginSuccess(user, cart)); // Dispatch login success action with user and cart
+                setMessage('Đăng nhập thành công!');
+
+                // Redirect or navigate to home page
+                navigate('/');
+            } else {
+                setMessage('Đăng nhập thất bại. Vui lòng thử lại.');
+            }
+        } catch (error) {
+            if (error.response && error.response.data) {
+                setMessage(error.response.data.message);
+            } else {
+                setMessage('Đăng nhập thất bại. Vui lòng thử lại.');
+            }
+        }
+    };
+
+
+
+    return (
+        <div className="page-wrapper">
+            <Navbar/>
+        <MDBContainer className="my-5">
+            <div className="container-register content1">
+                <div className="text1">
+                    <div className="float-start position-absolute d-flex" style={{width:'650px', height:'300px', marginTop: '14px', marginLeft: '5px'}}>
+                        <img className="w-100 h-100" src="https://file.hstatic.net/1000230642/collection/banner-x-shoes_9b30016f237d41ffafa1e6016541b544.jpg" alt=""/>
+                    </div>
+                    <div className="float-end" style={{ width:'360px', marginTop:'10px'}}>
+                        <h2 className="text-center">Login</h2>
+                        <div className="ms-5">
+                            <form onSubmit={handleSubmit}>
+                                <div>
+                                    <label className="d-flex" >Username</label>
+                                    <input
+                                           minLength={5}
+                                           type="text"
+                                           name="username"
+                                           value={user.username}
+                                           onChange={handleChange}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="d-flex">Password</label>
+                                    <input
+                                        minLength={8}
+                                        type="password"
+                                        name="password"
+                                        value={user.password}
+                                        onChange={handleChange}/>
+                                </div>
+                                <button className="button-submit" type="submit">
+                                    Đăng nhập
+                                </button>
+                                {message && <p className="error-mess mt-1">{message}</p>}
+                                <br/>
+                                <p style={{textAlign:"center", marginTop:'2px'}}>
+                                    <Link to="/forgot-password" className="register-link">Quên mật khẩu</Link>
+                                </p>
+                                <p style={{textAlign:'center', marginTop:'-12px'}}>
+                                    Bạn mới biết đến Shop Shoes ? <Link to="/register" className="register-link">Đăng
+                                    ký </Link>
+                                </p>
+                            </form>
+                        </div>
+
+                    </div>
+                    </div>
+
+                </div>
+        </MDBContainer>
+            <hr/>
+            <Footers></Footers>
+        </div>
+
+    );
+};
+
+export default Login;
