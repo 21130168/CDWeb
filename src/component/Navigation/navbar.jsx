@@ -4,14 +4,15 @@ import * as mdb from 'mdb-ui-kit'; // lib
 import { Dropdown, Collapse, initMDB, Ripple } from "mdb-ui-kit";
 import {Link, useLocation, useNavigate} from "react-router-dom";
 import {CartInfo} from "../cart/CartInfo";
-// import {AccountInfo} from "../account/AccountInfo";
-// import "../Styles/Register.css";
+import {AccountInfo} from "../account/AccountInfo";
+import "../Styles/Register.css";
 import "../Styles/Navbar.css";
 import {useDispatch, useSelector} from "react-redux";
 import {loginSuccess, logout} from "../../store/Action";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'mdb-ui-kit/css/mdb.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+
 import dark from "../Styles/dark.css"
 // import Search from "../search/search";
 
@@ -162,7 +163,8 @@ const Navbar = () => {
                                         href="#"
                                         id="navbarDropdownMenuLink"
                                         role="button"
-                                        data-mdb-toggle="dropdown"
+                                        data-bs-toggle="dropdown"
+                                        // data-mdb-toggle="dropdown"
                                         aria-expanded="false"
                                     >
                                         <i className="fa fa-user fa-lg mt-3"></i>
