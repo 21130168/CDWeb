@@ -1,4 +1,3 @@
-//
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useDispatch, useSelector } from 'react-redux';
@@ -45,7 +44,7 @@ const Register = () => {
                         <div className="float-start position-absolute d-flex"
                              style={{width:'650px', height:'300px',marginTop: '14px', marginLeft: '5px'}}>
                             <img className="w-100 h-100"
-                                 src="https://reviewgiay.com/wp-content/uploads/2021/12/NEW-BALANCE-FUELCELL-REBEL-V2-1-min-3.png"
+                                 src="https://bizweb.dktcdn.net/100/449/472/themes/854535/assets/banner1.jpg?1731575865034"
                                  alt=""/>
                         </div>
                         <div className="float-end" style={{ width:'360px'}}>

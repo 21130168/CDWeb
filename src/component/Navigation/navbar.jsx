@@ -156,7 +156,7 @@ const Navbar = () => {
                                     </>
                                 </form>
 
-                                <li className="nav-item dropdown d-none d-md-block" style={{listStyle: 'none'}}>
+                                <li className="nav-item dropdown d-none d-md-block text-black" style={{listStyle: 'none'}}>
                                     <a
                                         data-mdb-dropdown-init=""
                                         className="nav-link dropdown-toggle d-flex align-items-center"
@@ -167,7 +167,7 @@ const Navbar = () => {
                                         // data-mdb-toggle="dropdown"
                                         aria-expanded="false"
                                     >
-                                        <i className="fa fa-user fa-lg mt-3"></i>
+                                        <i className="fa fa-user fa-lg mt-3 text-black"></i>
                                         <span className="d-block d-md-none">Tài khoản</span>
                                     </a>
                                     <ul className="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
@@ -213,6 +213,7 @@ const Navbar = () => {
                                             transform: 'translate(-50%, -50%)',
                                             margin: '10px 0 0 20px',
                                             fontWeight: 'bold',
+                                            color: "black",
                                             fontSize: '16px',
                                         }}>
                                             1

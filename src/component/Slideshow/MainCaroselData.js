@@ -5,7 +5,7 @@ export const mainCarouselData=[
 
     },
     {
-        image:"https://file.hstatic.net/200000174405/collection/19238246_1997064527179566_5473797071884482645_o_ff15685be80c4d21973dcb914398e04f.jpg",
+        image:"https://channel.mediacdn.vn/428462621602512896/2023/10/17/photo-1-16975294522501574985413.jpg",
         path:"/duong_dan_3"
     },
     {
