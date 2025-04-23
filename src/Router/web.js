@@ -6,6 +6,9 @@ import Login from "../component/account/Login";
 import Register from "../component/account/Register";
 import SidebarAdmin from "../component/admin/SidebarAdmin";
 import UserAdmin from "../component/admin/userAdmin";
+import ProductDetails from "../component/ProductDetail/ProductDetails";
+import React from "react";
+
 
 const Router = () => (
     <BrowserRouter>
@@ -17,6 +20,12 @@ const Router = () => (
             <Route path="cart" element={<Cart />} />
             <Route path="login" element={<Login />} />
             <Route path="register" element={<Register />} />
+            {/*<Route index element={<ProductDetail />} />*/}
+            <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="productdetails" element={<ProductDetails/>} />
+            {/*<Route index element={<ProductDetail />} />*/}
+            <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="productdetails" element={<ProductDetails/>} />
             <Route path="admin" element={<SidebarAdmin/>} />
             <Route path="useradmin" element={<UserAdmin/>} />
 
