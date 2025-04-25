@@ -9,6 +9,9 @@ import Navbar from "../Navigation/navbar";
 import Footers from "../Footer/Footers";
 import "../Styles/Register.css"
 import axios from 'axios';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+
 
 const Login = () => {
     const [user, setUser] = useState({ username: '', email: '',password: '' });
@@ -18,6 +21,8 @@ const Login = () => {
     const [password, setPassword] = useState('');
     const [message, setMessage] = useState('');
     const navigate = useNavigate();
+    const [showPassword, setShowPassword] = useState(false);
+
     const handleChange = (e) => {
         const { name, value } = e.target;
         setUser((prevUser) => ({ ...prevUser, [name]: value }));
@@ -27,7 +32,7 @@ const Login = () => {
         e.preventDefault();
       //  dispatch(login(user));
         try {
-            const response = await axios.post('http://localhost:5000/api/login', {
+            const response = await axios.post('http://localhost:8080/api/user', {
                 username: user.username,
                 password: user.password,
             });
@@ -64,49 +69,69 @@ const Login = () => {
                     <div className="float-start position-absolute d-flex" style={{width:'650px', height:'300px', marginTop: '14px', marginLeft: '5px'}}>
                         <img className="w-100 h-100" src="https://file.hstatic.net/1000230642/collection/banner-x-shoes_9b30016f237d41ffafa1e6016541b544.jpg" alt=""/>
                     </div>
-                    <div className="float-end" style={{ width:'360px', marginTop:'10px'}}>
-                        <h2 className="text-center">Login</h2>
+                    <div className="float-end text-black" style={{ width:'360px', marginTop:'10px'}}>
+                        <h2 className="text-center text-uppercase text-reset">Login</h2>
                         <div className="ms-5">
                             <form onSubmit={handleSubmit}>
                                 <div>
-                                    <label className="d-flex" >Username</label>
+                                    <label className="d-flex">Username</label>
                                     <input
-                                           minLength={5}
-                                           type="text"
-                                           name="username"
-                                           value={user.username}
-                                           onChange={handleChange}
+                                        minLength={5}
+                                        type="text"
+                                        name="username"
+                                        value={user.username}
+                                        onChange={handleChange}
+                                        title={"Nhập username"}
                                     />
                                 </div>
 
-                                <div>
+                                <div style={{position: "relative"}}>
                                     <label className="d-flex">Password</label>
                                     <input
                                         minLength={8}
-                                        type="password"
+                                        type={showPassword ? "text" : "password"}
                                         name="password"
                                         value={user.password}
-                                        onChange={handleChange}/>
+                                        onChange={handleChange}
+                                        style={{paddingRight: "40px"}}
+                                        title={"Nhập password "}
+                                    />
+                                    <i
+                                        className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        style={{
+                                            position: "absolute",
+                                            top: "70%",
+                                            right: "38px",
+                                            transform: "translateY(-50%)",
+                                            cursor: "pointer",
+                                            fontSize: "16px",
+                                            color: "#555"
+                                        }}
+                                        title={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                                    ></i>
                                 </div>
+
+
                                 <button className="button-submit" type="submit">
                                     Đăng nhập
                                 </button>
                                 {message && <p className="error-mess mt-1">{message}</p>}
                                 <br/>
-                                <p style={{textAlign:"center", marginTop:'2px'}}>
+                                <p style={{textAlign: "center", marginTop: '2px'}}>
                                     <Link to="/forgot-password" className="register-link">Quên mật khẩu</Link>
                                 </p>
-                                <p style={{textAlign:'center', marginTop:'-12px'}}>
-                                    Bạn mới biết đến Shop Shoes ? <Link to="/register" className="register-link">Đăng
+                                <p style={{textAlign: 'center', marginTop: '-12px', marginLeft: '-15px'}}>
+                                    Bạn mới biết đến Shop Sneaker ? <Link to="/register" className="register-link">Đăng
                                     ký </Link>
                                 </p>
                             </form>
                         </div>
 
                     </div>
-                    </div>
-
                 </div>
+
+            </div>
         </MDBContainer>
             <hr/>
             <Footers></Footers>

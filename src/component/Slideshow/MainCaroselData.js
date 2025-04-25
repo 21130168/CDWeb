@@ -5,7 +5,7 @@ export const mainCarouselData=[
 
     },
     {
-        image:"https://channel.mediacdn.vn/428462621602512896/2023/10/17/photo-1-16975294522501574985413.jpg",
+        image:"https://donganshoes.vn/wp-content/uploads/2021/12/banner.jpg",
         path:"/duong_dan_3"
     },
     {

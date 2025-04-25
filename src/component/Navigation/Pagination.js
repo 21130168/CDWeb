@@ -7,7 +7,7 @@ import {MDBContainer} from "mdb-react-ui-kit";
 import Navbar from "./navbar";
 import Footers from "../Footer/Footers";
 import flicker from "../Styles/flicker.css";
-import axios from "axios"; // Đường dẫn đến tệp ProductData
+import axios from "axios";
 
 const Products = ({product}) => {
     const [productList, setProductList] = useState([]);
@@ -243,7 +243,7 @@ const Products = ({product}) => {
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     handlePopUp(product);
-                                                     changeButtonColor(product.id); // Đổi màu khi nhấp chuột
+                                                    changeButtonColor(product.id); // Đổi màu khi nhấp chuột
                                                     // handleToggleCart(product.id);
                                                     // handleRemoveFromCart(product.id);
                                                 }}>
@@ -253,9 +253,11 @@ const Products = ({product}) => {
                                             {showPopup && selectedProduct && (
                                                 <div id="popup" className="text-center" style={{boxShadow: 'none'}}>
                                                     <div className="popup-content">
-                                                        <div className="d-flex flex-column flex-lg-row align-items-center">
+                                                        <div
+                                                            className="d-flex flex-column flex-lg-row align-items-center">
                                                             <p className="fw-bold mt-2 mt-lg-0">Chọn Size</p>
-                                                            <div className="ms-0 ms-lg-3 mb-3 mb-lg-0" role="group" aria-label="First group">
+                                                            <div className="ms-0 ms-lg-3 mb-3 mb-lg-0" role="group"
+                                                                 aria-label="First group">
                                                                 {Array.isArray(selectedProduct.size) && selectedProduct.size.map((size, index) => (
                                                                     <button
                                                                         key={index}
@@ -269,9 +271,11 @@ const Products = ({product}) => {
                                                                 ))}
                                                             </div>
                                                         </div>
-                                                        <div className="d-flex flex-column flex-lg-row align-items-center">
+                                                        <div
+                                                            className="d-flex flex-column flex-lg-row align-items-center">
                                                             <p className="fw-bold mt-2 mb-lg-0">Màu Sắc</p>
-                                                            <div className="ms-0 ms-lg-4 mb-3 mb-lg-0" role="group" aria-label="">
+                                                            <div className="ms-0 ms-lg-4 mb-3 mb-lg-0" role="group"
+                                                                 aria-label="">
                                                                 {Array.isArray(selectedProduct.tint) && selectedProduct.tint.map((tint, index) => (
                                                                     <button
                                                                         key={index}
@@ -284,7 +288,8 @@ const Products = ({product}) => {
                                                                 ))}
                                                             </div>
                                                         </div>
-                                                        <div className="d-flex flex-column flex-lg-row align-items-center mt-lg-2">
+                                                        <div
+                                                            className="d-flex flex-column flex-lg-row align-items-center mt-lg-2">
                                                             <p className="fw-bold mb-lg-0">Số Lượng</p>
                                                             <div className="quantity buttons_added ms-3">
                                                                 <input type="button" value="-"
@@ -340,22 +345,27 @@ const Products = ({product}) => {
             </div>
 
 
-            <nav aria-label="Page navigation example">
-                <ul className="pagination mt-4">
-                <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
-                        <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>Previous</button>
-                    </li>
-                    {Array.from({length: totalPages}, (_, index) => (
-                        <li key={index} className={`page-item ${currentPage === index + 1 ? 'active' : ''}`}>
-                            <button className="page-link"
-                                    onClick={() => handlePageChange(index + 1)}>{index + 1}</button>
+            <div className="d-flex justify-content-center mt-4">
+                <nav aria-label="Page navigation example">
+                    <ul className="pagination">
+                        <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
+                            <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>Previous
+                            </button>
                         </li>
-                    ))}
-                    <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
-                        <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>Next</button>
-                    </li>
-                </ul>
-            </nav>
+                        {Array.from({length: totalPages}, (_, index) => (
+                            <li key={index} className={`page-item ${currentPage === index + 1 ? 'active' : ''}`}>
+                                <button className="page-link"
+                                        onClick={() => handlePageChange(index + 1)}>{index + 1}</button>
+                            </li>
+                        ))}
+                        <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
+                            <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>Next
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
         </div>
     );
 };

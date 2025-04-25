@@ -14,7 +14,7 @@ import 'mdb-ui-kit/css/mdb.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
 import dark from "../Styles/dark.css"
-// import Search from "../search/search";
+import Search from "../search/search";
 
 
 initMDB({ Dropdown, Ripple });
@@ -25,6 +25,11 @@ const Navbar = () => {
     const location = useLocation();
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const [query, setQuery] = useState('');
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+    const [showSearch, setShowSearch] = useState(false);
 
     const currentUser = useSelector(state => state.currentUser);
     const logoutFunction  = ()=>{
@@ -40,35 +45,41 @@ const Navbar = () => {
     };
     document.body.className = isChecked ? 'dark-mode' : '';
 
-
-    // const [query, setQuery] = useState('');
-    // // const [products, setProducts] = useState([]);
-    // // const [loading, setLoading] = useState(false);
-    // // const [error, setError] = useState(null);
-    //
     // // Xử lý khi thay đổi nội dung ô tìm kiếm
-    // const handleInputChange = (e) => {
-    //     setQuery(e.target.value);
+
+    // const handleSubmit = async (e) => {
+    //     e.preventDefault();
+    //     navigate(`/search?query=${query}`);
     // };
-    //
-    // // Xử lý khi người dùng gửi biểu mẫu
-    //
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        navigate(`/search?query=${query}`);
+
+
+    // Xử lý khi nhấn nút search
+
+
+    const handleSubmit = async (e) => {
+        e.preventDefault(); // Ngăn reload trang
+        console.log('Giá trị query hiện tại:', query);
+
+        if (!query.trim()) return;
+
+        try {
+            const response = await fetch(`http://localhost:8080/api/product?search=${query}`);
+            if (!response.ok) {
+                throw new Error("Không thể tìm kiếm sản phẩm.");
+            }
+            const data = await response.json();
+            setProducts(data); // ← kết quả hiện ra sau khi fetch
+        } catch (error) {
+            setError(error.message);
+        }
     };
-
-    const [showSearch, setShowSearch] = useState(false);
-    const [query, setQuery] = useState("");
-
     const handleInputChange = (e) => {
         setQuery(e.target.value);
     };
 
-    // const handleSubmit = (e) => {
-    //     e.preventDefault();
-    //     // Xử lý khi gửi form ở đây
-    // };
+
+
+
 
     const toggleSearch = () => {
         setShowSearch(true);
@@ -88,7 +99,7 @@ const Navbar = () => {
                     <div className="d-flex" style={{marginLeft:'-30px'}}>
                         <img src="https://bizweb.dktcdn.net/100/485/982/collections/image-1244.png?v=1695028302150"
                              alt="logo" style={{width: '100px', height: '80px', marginTop:'-10px'}}/>
-                        <a className="navbar-brand fw-bold fs-4" style={{marginTop:'-14px'}} href="#">Shop Shoes</a>
+                        <a className="navbar-brand fw-bold fs-4 text-uppercase fw-bold" style={{marginTop:'-14px' }} href="#">Shop Sneaker</a>
                     </div>
 
                     <div>
@@ -105,11 +116,6 @@ const Navbar = () => {
                         {/*<Search></Search>*/}
                         <div className="d-flex flex-column order-1 order-md-2 mt-2 mt-md-0 ">
                             <div className="d-flex w-100">
-                                <form
-                                    className={`d-flex mb-2 mb-md-0 position-relative ${showSearch ? 'w-100 h-50' : 'w-auto h-auto'}`}
-                                    style={{marginTop: '-14px'}}
-                                    role="search"
-                                    onSubmit={handleSubmit}>
                                     <>
                                         {showSearch && (
                                             <div
@@ -154,7 +160,7 @@ const Navbar = () => {
                                             </button>
                                         )}
                                     </>
-                                </form>
+
 
                                 <li className="nav-item dropdown d-none d-md-block text-black" style={{listStyle: 'none'}}>
                                     <a

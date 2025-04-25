@@ -8,6 +8,8 @@ import SidebarAdmin from "../component/admin/SidebarAdmin";
 import UserAdmin from "../component/admin/userAdmin";
 import ProductDetails from "../component/ProductDetail/ProductDetails";
 import React from "react";
+import Search from "../component/search/search";
+
 
 
 const Router = () => (
@@ -25,6 +27,7 @@ const Router = () => (
             <Route path="productdetails" element={<ProductDetails/>} />
             {/*<Route index element={<ProductDetail />} />*/}
             <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="search" element={<Search/>}/>
             <Route path="productdetails" element={<ProductDetails/>} />
             <Route path="admin" element={<SidebarAdmin/>} />
             <Route path="useradmin" element={<UserAdmin/>} />

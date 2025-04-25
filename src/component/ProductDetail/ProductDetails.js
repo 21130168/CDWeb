@@ -11,6 +11,7 @@ import {NavLink} from "react-router-dom";
 import 'font-awesome/css/font-awesome.min.css';
 import {Carousel} from "react-bootstrap";
 import {addCart} from "../../store/Action";
+import '@fortawesome/fontawesome-free/css/all.min.css';
 import {flicker} from "../Styles/flicker.css"
 import axios from "axios";
 

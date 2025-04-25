@@ -1,7 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import 'font-awesome/css/font-awesome.min.css';
 import {Ripple, initMDB} from "mdb-ui-kit";
-// import {products} from "../../data/ProductData";
 import {NavLink, useNavigate} from "react-router-dom";
 import {useDispatch} from "react-redux";
 import {addCart} from "../../store/Action";
@@ -67,23 +66,6 @@ const Homes = () => {
         setIsAddedToCart(!isAddedToCart);
     };
 
-
-    // useEffect(() => {
-    //     const getProduct = async () => {
-    //         setLoading(true);
-    //         const response = await fetch("https://fakestoreapi.com/products");
-    //         if (componentMounted) {
-    //             setData(await response.clone().json());
-    //             setFilter(await response.json());
-    //             setLoading(false);
-    //             console.log(filter)
-    //         }
-    //         return () => {
-    //             componentMounted = false;
-    //         }
-    //     }
-    //     getProduct();
-    // }, []);
 
     const Loading = () => {
         return (
