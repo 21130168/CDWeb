@@ -11,7 +11,7 @@ const Footers =() =>{
                             <div className="col-md-8 col-lg-4 col-xl-3 mx-auto mb-4">
                                 <h6 className="text-uppercase fw-bold fs-4 ">
                                     <i className="fa fa-gem me-3"></i>
-                                  <Link to="/" className="text-reset">Shop Shoes</Link>
+                                  <Link to="/" className="text-reset">Shop Sneaker</Link>
                                     {/*<Link to="/home" Shop Shoes</Link>*/}
                             </h6>
                             <div className="">
@@ -63,7 +63,7 @@ const Footers =() =>{
                 </section>
                 <hr/>
                 <div className="text-center pb-lg-2">
-                    © 2024 Copyright:<a className="text-reset fw-bold" href="">ShopShoes</a>
+                    © 2025 Copyright:<a className="text-reset fw-bold" href="">ShopSneaker</a>
                 </div>
             </footer>
         </div>

@@ -1,4 +1,3 @@
-//
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useDispatch, useSelector } from 'react-redux';
@@ -14,6 +13,8 @@ const Register = () => {
     const [password, setPassword] = useState('');
     const [message, setMessage] = useState('');
     const navigate = useNavigate();
+    const [showPassword, setShowPassword] = useState(false);
+
 
     const handleRegister = async (e) => {
         e.preventDefault();
@@ -45,11 +46,11 @@ const Register = () => {
                         <div className="float-start position-absolute d-flex"
                              style={{width:'650px', height:'300px',marginTop: '14px', marginLeft: '5px'}}>
                             <img className="w-100 h-100"
-                                 src="https://reviewgiay.com/wp-content/uploads/2021/12/NEW-BALANCE-FUELCELL-REBEL-V2-1-min-3.png"
+                                 src="https://bizweb.dktcdn.net/100/449/472/themes/854535/assets/banner1.jpg?1731575865034"
                                  alt=""/>
                         </div>
-                        <div className="float-end" style={{ width:'360px'}}>
-                            <h2 className="text-center">Register</h2>
+                        <div className="float-end text-black font-weight-bold" style={{ width:'360px'}}>
+                            <h2 className="text-center text-uppercase mt-1">Register</h2>
                             <div className="ms-5">
 
                                 <form onSubmit={handleRegister}>
@@ -59,24 +60,47 @@ const Register = () => {
                                                type="text"
                                                value={username}
                                                onChange={(e) => setUsername(e.target.value)}
+                                               title={"Nhập UserName"}
                                         />
                                     </div>
                                     <div className="email-container">
                                         <label>Email</label>
                                         <input
-                                               type="email"
-                                               value={email}
-                                               onChange={(e) => setEmail(e.target.value)}
+                                            type="email"
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
+                                            title={"Nhập địa chỉ email"}
                                         />
                                     </div>
-                                    <div>
-                                        <label>Password</label>
-                                        <input minLength={8}
-                                               type="password"
-                                               value={password}
-                                               onChange={(e) => setPassword(e.target.value)}
+
+                                    <div style={{position: "relative"}}>
+                                        <label className="">Password</label>
+                                        <input
+                                            minLength={8}
+                                            type={showPassword ? "text" : "password"}
+                                            name="password"
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+                                            style={{paddingRight: "40px"}}
+                                            title={"Nhập password"}
                                         />
+                                        <i
+                                            className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}
+                                            onClick={() => setShowPassword(!showPassword)}
+                                            style={{
+                                                position: "absolute",
+                                                top: "70%",
+                                                right: "38px",
+                                                transform: "translateY(-50%)",
+                                                cursor: "pointer",
+                                                fontSize: "16px",
+                                                color: "#555"
+                                            }}
+                                            title={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                                        ></i>
                                     </div>
+
+
                                     <button className="button-submit" type="submit">Đăng ký</button>
                                     {/*{message && <p>{message}</p>}*/}
                                     {message && <p className="error-mess">{message}</p>}
@@ -88,7 +112,7 @@ const Register = () => {
                             </div>
 
                         </div>
-                        </div>
+                    </div>
                 </div>
             </MDBContainer>
             <hr/>

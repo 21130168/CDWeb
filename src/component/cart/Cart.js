@@ -26,11 +26,14 @@ const Cart = () => {
         return (
         <div className="page-wrapper">
             <Navbar/>
-            <MDBContainer className="" style={{marginBottom: '78px'}} >
-                <MDBRow className="mt-5">
-                    <p>Bạn phải <Link to="/login">Đăng nhập </Link></p>
-                </MDBRow>
-            </MDBContainer>
+            <div className="" style={{marginTop: '110px'}}>
+                <MDBContainer className=""  >
+                    <MDBRow className="">
+                        <p>Bạn phải <Link to="/login">Đăng nhập </Link></p>
+                    </MDBRow>
+                </MDBContainer>
+            </div>
+
             <hr/>
             <Footers></Footers>
         </div>

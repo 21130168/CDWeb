@@ -1,11 +1,10 @@
 import React, {useState, useEffect} from 'react';
 import 'font-awesome/css/font-awesome.min.css';
 import {Ripple, initMDB} from "mdb-ui-kit";
-// import {products} from "../../data/ProductData";
 import {NavLink, useNavigate} from "react-router-dom";
 import {useDispatch} from "react-redux";
 import {addCart} from "../../store/Action";
-// import Pagination from '../Navigation/Pagination';
+import Pagination from '../Navigation/Pagination';
 // import Sidebar from "../ListProduct/Sidebar/Sidebar"
 import '../Styles/Sidebar.css';
 
@@ -67,23 +66,6 @@ const Homes = () => {
         setIsAddedToCart(!isAddedToCart);
     };
 
-
-    // useEffect(() => {
-    //     const getProduct = async () => {
-    //         setLoading(true);
-    //         const response = await fetch("https://fakestoreapi.com/products");
-    //         if (componentMounted) {
-    //             setData(await response.clone().json());
-    //             setFilter(await response.json());
-    //             setLoading(false);
-    //             console.log(filter)
-    //         }
-    //         return () => {
-    //             componentMounted = false;
-    //         }
-    //     }
-    //     getProduct();
-    // }, []);
 
     const Loading = () => {
         return (
@@ -165,7 +147,7 @@ const Homes = () => {
                     <div className="d-none d-md-block" style={{marginTop: '-40px'}}>
                         {/*<Sidebar/>*/}
                     </div>
-                    {/*<Pagination></Pagination>*/}
+                    <Pagination></Pagination>
                 </div>
 
 
@@ -186,7 +168,7 @@ const Homes = () => {
                                     <div className="row gx-3">
                                         <div className="col-6">
                                             <img
-                                                src="https://giaythainguyen.com/wp-content/uploads/2020/09/bang-size-giay-us-vn-nu.jpg"
+                                                src="https://orderauthentic.org/wp-content/uploads/2021/06/bang-size-giay-nam.jpg"
                                                 alt="bangsizegiay"
                                                 className="img-fluid"
                                             />
