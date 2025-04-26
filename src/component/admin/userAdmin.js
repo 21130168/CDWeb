@@ -18,7 +18,7 @@ const UsersAdmin = () => {
     return (
         <div className="d-flex">
             <SidebarAdmin/>
-            <div className="flex-grow-1 p-4 bg-light" style={{minHeight: '100vh'}}>
+            <div className="flex-grow-1 p-4 bg-light w-100" style={{minHeight: '100vh'}}>
                 <h3 className="mb-2">Users Management</h3>
                 <button className="btn btn-sm btn-success me-2 mb-2">Thêm người dùng</button>
                 <table className="table table-striped table-bordered">

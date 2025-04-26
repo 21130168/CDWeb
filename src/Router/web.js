@@ -9,6 +9,7 @@ import UserAdmin from "../component/admin/userAdmin";
 import ProductDetails from "../component/ProductDetail/ProductDetails";
 import React from "react";
 import Search from "../component/search/search";
+import ProductAdmin from "../component/admin/productAdmin";
 
 
 
@@ -31,6 +32,7 @@ const Router = () => (
             <Route path="productdetails" element={<ProductDetails/>} />
             <Route path="admin" element={<SidebarAdmin/>} />
             <Route path="useradmin" element={<UserAdmin/>} />
+            <Route path="productadmin" element={<ProductAdmin/>} />
 
 
         </Routes>
