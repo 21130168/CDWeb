@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import {login,loginSuccess,loginFail} from "../../store/Action";
+//import {login,loginSuccess,loginFail} from "../../store/Action";
 import {Link, useNavigate} from 'react-router-dom';
 import { MDBContainer, MDBRow, MDBCol, MDBCard, MDBCardBody, MDBCardImage, MDBCardTitle, MDBCardText } from 'mdb-react-ui-kit';
 import Navbar from "../Navigation/navbar";
@@ -11,10 +11,12 @@ import "../Styles/Register.css"
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import {User} from "../models/User";
+import {loginSuccess} from "../../store/Action";
 
 
 const Login = () => {
-    const [user, setUser] = useState({ username: '', email: '',password: '' });
+    const [userForm, setUser] = useState({ username: '', email: '',password: '' });
     const dispatch = useDispatch();
     const logging = useSelector((state) => state.logging);
     const [username, setUsername] = useState('');
@@ -22,6 +24,7 @@ const Login = () => {
     const [message, setMessage] = useState('');
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
+
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -32,23 +35,38 @@ const Login = () => {
         e.preventDefault();
       //  dispatch(login(user));
         try {
-            const response = await axios.post('http://localhost:8080/api/user', {
-                username: user.username,
-                password: user.password,
+            const response = await fetch("http://localhost:8080/api/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    username: userForm.username,
+                    password: userForm.password,
+                }),
             });
-            if (response.status === 200) {
-                const { user, cart } = response.data; // Destructure user and cart from response.data
-                console.log('User:', user);
-                console.log('Cart:', cart); // Log cart to verify its content
+            if (response.ok) {
+                const data = await response.json(); // Lấy response trả về
+                const { token, user,cart } = data;
 
-                dispatch(loginSuccess(user, cart)); // Dispatch login success action with user and cart
+                const userInfo = {
+                    ...user,
+                    token
+                };
+
+                // Lưu token vào localStorage
+             //   localStorage.setItem('user', JSON.stringify(userInfo));
+                localStorage.setItem("jwtToken", data.token);
+              //  localStorage.setItem("cart", JSON.stringify(cart));
+                dispatch(loginSuccess(user, cart));
+             //   alert("Đăng nhập thành công!");
                 setMessage('Đăng nhập thành công!');
-
-                // Redirect or navigate to home page
-                navigate('/');
+                //dispatch(loginSuccess(user, cart));
+                navigate('/'); // Redirect tới trang dashboard
             } else {
-                setMessage('Đăng nhập thất bại. Vui lòng thử lại.');
-            }
+              //  alert("Đăng nhập thất bại!");
+                const errorData = await response.text();
+                setMessage(errorData);            }
         } catch (error) {
             if (error.response && error.response.data) {
                 setMessage(error.response.data.message);
@@ -79,7 +97,7 @@ const Login = () => {
                                         minLength={5}
                                         type="text"
                                         name="username"
-                                        value={user.username}
+                                        value={userForm.username}
                                         onChange={handleChange}
                                         title={"Nhập username"}
                                     />
@@ -91,7 +109,7 @@ const Login = () => {
                                         minLength={8}
                                         type={showPassword ? "text" : "password"}
                                         name="password"
-                                        value={user.password}
+                                        value={userForm.password}
                                         onChange={handleChange}
                                         style={{paddingRight: "40px"}}
                                         title={"Nhập password "}

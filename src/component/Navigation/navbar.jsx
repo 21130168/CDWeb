@@ -174,13 +174,13 @@ const Navbar = () => {
                                         aria-expanded="false"
                                     >
                                         <i className="fa fa-user fa-lg mt-3 text-black"></i>
-                                        <span className="d-block d-md-none">Tài khoản</span>
+                                        <span className="ms-2">{currentUser ? currentUser.username : ''}</span>
                                     </a>
                                     <ul className="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                         {currentUser ? (
                                             <>
                                                 <li>
-                                                    <a className="dropdown-item" href="#">Tài khoản</a>
+                                                    <a className="dropdown-item" href="#">Tài khoản của tôi</a>
                                                 </li>
                                                 <li className="dropdown-item">
                                                     <Link to="/reset-password/:username" className="text-reset"> Đổi mật

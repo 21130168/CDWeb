@@ -186,6 +186,9 @@ export const root=(state= initState,action)=>{
         case "user/logout":{
             sessionStorage.removeItem("currentUser");
             sessionStorage.removeItem("cart");
+            localStorage.removeItem("jwtToken");
+            localStorage.removeItem("user");
+            localStorage.removeItem("cart");
             return {
                 ...state,
                 logging: true,

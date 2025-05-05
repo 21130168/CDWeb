@@ -1,39 +1,62 @@
 import React, { useState } from 'react';
-import axios from 'axios';
-import { useDispatch, useSelector } from 'react-redux';
-import {registerSuccess,registerFail,register} from "../../store/Action";
+//import { useDispatch, useSelector } from 'react-redux';
+//import {registerSuccess,registerFail,register} from "../../store/Action";
  import {Link, useNavigate} from 'react-router-dom';
  import { MDBContainer, MDBRow, MDBCol, MDBCard, MDBCardBody, MDBCardImage, MDBCardTitle, MDBCardText } from 'mdb-react-ui-kit';
  import Navbar from "../Navigation/navbar";
  import Footers from "../Footer/Footers";
  import "../Styles/Register.css"
 const Register = () => {
-    const [username, setUsername] = useState('');
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [message, setMessage] = useState('');
+    // const [username, setUsername] = useState('');
+    // const [email, setEmail] = useState('');
+    // const [password, setPassword] = useState('');
+    // const [numberphone, setNumberphone] = useState('');
+    // const [address, setAddress] = useState('');
+    //
+     const [message, setMessage] = useState('');
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
+    const [formData, setFormData] = useState({
+        username: "",
+        email: "",
+        password: "",
+        numberphone: "",
+        address: "",
+    });
 
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
 
     const handleRegister = async (e) => {
         e.preventDefault();
-        try {
-            const response = await axios.post('http://localhost:5000/api/register', {
-                username,
-                email,
-                password,
-            });
-            setMessage('Đăng ký thành công!');
-            navigate('/login');
+        const {  username, password, email,numberphone,address } = formData;
 
-            alert("Đăng ký thành công!");
-        }  catch (error) {
-            if (error.response && error.response.data) {
-                setMessage(error.response.data.message);
+        try {
+            const response = await fetch("http://localhost:8080/api/auth/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ username, email, password, numberphone,address }),
+            });
+
+            if (response.ok) {
+                setMessage('Đăng ký thành công!');
+                navigate('/login');
+                alert("Đăng ký thành công!");
+
             } else {
-                setMessage('Đăng ký thất bại. Vui lòng thử lại.');
+                const errorData = await response.text();
+                setMessage(errorData);
             }
+        } catch (error) {
+            console.error("Lỗi kết nối tới API:", error);
+            alert("Lỗi khi kết nối tới API.");
         }
     };
 
@@ -41,8 +64,9 @@ const Register = () => {
         <div className="page-wrapper">
                         <Navbar/>
             <MDBContainer className="my-5">
-                <div className="container-register content1">
-                    <div className="text1">
+                <div className="container-register content1"
+                     style={{ height:'500px'}}>
+                    <div className="text1"  >
                         <div className="float-start position-absolute d-flex"
                              style={{width:'650px', height:'300px',marginTop: '14px', marginLeft: '5px'}}>
                             <img className="w-100 h-100"
@@ -57,9 +81,10 @@ const Register = () => {
                                     <div>
                                         <label>Username</label>
                                         <input minLength={5}
+                                               name="username"
                                                type="text"
-                                               value={username}
-                                               onChange={(e) => setUsername(e.target.value)}
+                                               value={formData.username}
+                                               onChange={handleChange}
                                                title={"Nhập UserName"}
                                         />
                                     </div>
@@ -67,9 +92,31 @@ const Register = () => {
                                         <label>Email</label>
                                         <input
                                             type="email"
-                                            value={email}
-                                            onChange={(e) => setEmail(e.target.value)}
+                                            name="email"
+                                            value={formData.email}
+                                            onChange={handleChange}
                                             title={"Nhập địa chỉ email"}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="">
+                                        <label>Number phone</label>
+                                        <input
+                                            type="text"
+                                            name="numberphone"
+                                            value={formData.numberphone}
+                                            onChange={handleChange}
+                                            title={"Nhập số điện thoại"}
+                                        />
+                                    </div>
+                                    <div className="">
+                                        <label>Address</label>
+                                        <input
+                                            type="text"
+                                            name="address"
+                                            value={formData.address}
+                                            onChange={handleChange}
+                                            title={"Nhập địa chỉ"}
                                         />
                                     </div>
 
@@ -79,10 +126,11 @@ const Register = () => {
                                             minLength={8}
                                             type={showPassword ? "text" : "password"}
                                             name="password"
-                                            value={password}
-                                            onChange={(e) => setPassword(e.target.value)}
+                                            value={formData.password}
+                                            onChange={handleChange}
                                             style={{paddingRight: "40px"}}
                                             title={"Nhập password"}
+                                            required
                                         />
                                         <i
                                             className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}
