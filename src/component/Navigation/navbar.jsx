@@ -12,6 +12,7 @@ import {loginSuccess, logout} from "../../store/Action";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'mdb-ui-kit/css/mdb.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import axios from 'axios';
 
 import dark from "../Styles/dark.css"
 import Search from "../search/search";
@@ -32,11 +33,30 @@ const Navbar = () => {
     const [showSearch, setShowSearch] = useState(false);
 
     const currentUser = useSelector(state => state.currentUser);
-    const logoutFunction  = ()=>{
-        dispatch(logout());
-        navigate('/');
-        window.location.reload();
-    }
+
+    const logoutFunction = async () => {
+     //   const token = localStorage.getItem("token");
+    //    const username = localStorage.getItem("username");
+        const user = JSON.parse(sessionStorage.getItem("currentUser"));
+        console.log(user);
+        try {
+            if (user.username) {
+                await axios.post(`http://localhost:8080/api/auth/logout?username=${user.username}`);
+            }
+
+
+            // Redux: clear user state
+            dispatch(logout());
+
+            // Điều hướng về trang chủ
+            navigate('/');
+           // window.location.reload();
+        } catch (error) {
+            console.error("Lỗi khi logout:", error);
+            alert("Đăng xuất thất bại");
+        }
+    };
+
     // eslint-disable-next-line no-undef
     const [isChecked, setIsChecked] = useState(false);
 
