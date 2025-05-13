@@ -131,9 +131,9 @@ const Cart = () => {
                                             <MDBCardTitle className="fs-6 fw-bold pe-2">{product.name}</MDBCardTitle>
                                             {/*<MDBCardText className="truncate-description">{product.des}</MDBCardText>*/}
                                             <div className="detail-product">
-                                                <p>Màu sắc: {product.color}</p>
+                                                <p>Màu sắc: {product.color.name}</p>
                                                 <p>Giá: {formattedPrice}</p>
-                                                <p>Kích thước: {product.size}</p>
+                                                <p>Kích thước: {product.size.value}</p>
 
                                             </div>
                                             <div className="container-quantity mt-lg-1">
