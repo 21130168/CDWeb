@@ -80,7 +80,7 @@ export const root=(state= initState,action)=>{
             const productsUser = cart.products;
 
             const existProductIndex = productsUser.findIndex(
-                item => item.id === product.id && item.size === product.size && item.color === product.color);
+                item => item.id === product.id && item.size.id === product.size.id && item.color.id === product.color.id);
 
 
             if (existProductIndex >= 0) {
@@ -101,7 +101,7 @@ export const root=(state= initState,action)=>{
             const productsUser = cart.products;
 
             const existProductIndex = productsUser.findIndex(
-                item => item.id === product.id && item.size === product.size && item.color === product.color);
+                item => item.id === product.id && item.size.id === product.size.id && item.color.id === product.color.id);
             if (existProductIndex >= 0 &&  cart.products[existProductIndex].quantity>= 1) {
                 cart.products[existProductIndex].quantity -= 1;
 
@@ -119,7 +119,7 @@ export const root=(state= initState,action)=>{
             const currentUser = loadCurrentUser();
 
             const productsUser = cart.products;
-            const updatedProducts = productsUser.filter(item => !(item.id === product.id && item.color === product.color && item.size === product.size));
+            const updatedProducts = productsUser.filter(item => !(item.id === product.id && item.color.id === product.color.id && item.size.id === product.size.id));
             cart.products = updatedProducts;
             sessionStorage.setItem('cart', JSON.stringify(cart));
             return {
