@@ -43,7 +43,7 @@ const Footers =() =>{
 
                             <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
                                 <h6 className="text-uppercase fw-bold mb-4">VỀ CHÚNG TÔI</h6>
-                                <p><Link to="/introduce" className="text-reset">Giới thiệu</Link></p>
+                                <p><Link to="/about" className="text-reset">Giới thiệu</Link></p>
                                 <p>
                                     <a href="#" className="text-reset">Hướng dẫn</a>
                                 </p>

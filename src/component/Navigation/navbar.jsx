@@ -254,12 +254,6 @@ const Navbar = () => {
                                     to="/list-product">Sản Phẩm</Link>
                             </li>
 
-                            <li className="nav-item dropdown">
-                                <Link
-                                    className={`nav-link ${location.pathname.includes("list-product") ? 'active' : ''}`}
-                                    to="/list-product">Khuyến Mãi</Link>
-                            </li>
-
                             <li className="nav-item">
                                 <Link className={`nav-link ${location.pathname === '/cart' ? 'active' : ''}`}
                                       to="/cart">
@@ -268,6 +262,12 @@ const Navbar = () => {
                                         <CartInfo></CartInfo>
                                     </div>
                                 </Link>
+                            </li>
+
+                            <li className="nav-item dropdown">
+                                <Link
+                                    className={`nav-link ${location.pathname.includes("about") ? 'active' : ''}`}
+                                    to="/about">Giới Thiệu</Link>
                             </li>
                         </ul>
                     </div>
