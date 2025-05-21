@@ -17,7 +17,7 @@ export default function ProductList() {
     }, []);
 
     return (
-        <MDBContainer className="my-5">
+        <MDBContainer className="" style={{marginTop: '150px'}}>
             <MDBRow>
                 {products.map((product, index) => (
                     <Product
