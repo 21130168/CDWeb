@@ -114,7 +114,7 @@ const Navbar = () => {
 
                     <div className="collapse navbar-collapse" id="navbarSupportedContent">
                         {/*<Search></Search>*/}
-                        <div className="d-flex flex-column order-1 order-md-2 mt-2 mt-md-0 ">
+                        <div className="d-flex flex-column order-1 order-md-2 mt-2 mt-md-0">
                             <div className="d-flex w-100">
                                 <>
                                     {showSearch && (
@@ -237,7 +237,7 @@ const Navbar = () => {
                                 </li>
 
 
-                                <div className="d-flex align-items-center" style={{marginRight: '-65px'}}>
+                                <div className="d-flex align-items-center" >
                                     <button
                                         type="button"
                                         className="btn btn-link p-0 me-1"
