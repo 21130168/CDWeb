@@ -10,6 +10,18 @@ import ProductDetails from "../component/ProductDetail/ProductDetails";
 import React from "react";
 import Search from "../component/search/search";
 import ProductAdmin from "../component/admin/productAdmin";
+import ProductListDefaultPage from "../component/ListProduct";
+import ProductList from "../component/ListProduct/ProductList";
+import Nike from "../component/ListProduct/Sidebar/Nike";
+import Adidas from "../component/ListProduct/Sidebar/Adidas";
+import Lacoste from "../component/ListProduct/Sidebar/Lacoste";
+import Puma from "../component/ListProduct/Sidebar/Puma";
+import ProductDetail from "../component/ListProduct/ProductDetail";
+import AboutPage from "../component/Policy/AboutPage";
+import Warranty from "../component/Policy/Warranty";
+import Security from "../component/Policy/Security";
+import Rules from "../component/Policy/Rules";
+
 
 
 
@@ -19,20 +31,31 @@ const Router = () => (
             <Route path="/" element={<HomeLayout />}>
                 <Route index element={<Homes />} />
             </Route>
-
+            <Route path="/list-product" element={<ProductListDefaultPage />}>
+                <Route index element={<ProductList />} />
+                <Route path="nike" element={<Nike />} />
+                <Route path="adidas" element={<Adidas />} />
+                <Route path="lacoste" element={<Lacoste />} />
+                <Route path="puma" element={<Puma />} />
+            </Route>
             <Route path="cart" element={<Cart />} />
             <Route path="login" element={<Login />} />
             <Route path="register" element={<Register />} />
-            {/*<Route index element={<ProductDetail />} />*/}
+            <Route index element={<ProductDetail />} />
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="productdetails" element={<ProductDetails/>} />
-            {/*<Route index element={<ProductDetail />} />*/}
+            <Route index element={<ProductDetail />} />
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="search" element={<Search/>}/>
             <Route path="productdetails" element={<ProductDetails/>} />
             <Route path="admin" element={<SidebarAdmin/>} />
             <Route path="useradmin" element={<UserAdmin/>} />
             <Route path="productadmin" element={<ProductAdmin/>} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="warranty" element={<Warranty />} />
+            <Route path="security" element={<Security/>} />
+            <Route path="rules" element={<Rules/>} />
+
 
 
         </Routes>
