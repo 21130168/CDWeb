@@ -14,6 +14,8 @@ import 'mdb-ui-kit/css/mdb.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import axios from 'axios';
 
+import { useTranslation } from 'react-i18next';
+import '../../i18n/i18n';
 import dark from "../Styles/dark.css"
 import Search from "../search/search";
 
@@ -274,6 +276,12 @@ const Navbar = () => {
                                     to="/list-product">Sản Phẩm</Link>
                             </li>
 
+                            <li className="nav-item dropdown">
+                                <Link
+                                    className={`nav-link ${location.pathname.includes("list-product") ? 'active' : ''}`}
+                                    to="/list-product">Khuyến Mãi</Link>
+                            </li>
+
                             <li className="nav-item">
                                 <Link className={`nav-link ${location.pathname === '/cart' ? 'active' : ''}`}
                                       to="/cart">
@@ -282,12 +290,6 @@ const Navbar = () => {
                                         <CartInfo></CartInfo>
                                     </div>
                                 </Link>
-                            </li>
-
-                            <li className="nav-item dropdown">
-                                <Link
-                                    className={`nav-link ${location.pathname.includes("about") ? 'active' : ''}`}
-                                    to="/about">Giới Thiệu</Link>
                             </li>
                         </ul>
                     </div>

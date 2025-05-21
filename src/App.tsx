@@ -15,6 +15,7 @@ import Slideshow from "./component/Slideshow/slideshow";
 import Footers from "./component/Footer/Footers";
 import 'mdb-react-ui-kit'
 import Homes from "./component/Home/Homes";
+//import './i18n/i18n';
 
 function App() {
     const dispatch = useDispatch();
