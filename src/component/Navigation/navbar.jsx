@@ -33,6 +33,7 @@ const Navbar = () => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [showSearch, setShowSearch] = useState(false);
+    const { t, i18n } = useTranslation();
 
     const currentUser = useSelector(state => state.currentUser);
 
@@ -124,6 +125,8 @@ const Navbar = () => {
                         <a className="navbar-brand fw-bold fs-4 text-uppercase fw-bold" style={{marginTop:'-14px' }} href="#">Shop Sneaker</a>
                     </div>
 
+                    <button onClick={() => i18n.changeLanguage('vi')}>🇻🇳</button>
+                    <button onClick={() => i18n.changeLanguage('en')}>🇺🇸</button>
                     <div>
                     <button className="navbar-toggler bg-primary" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
@@ -202,15 +205,14 @@ const Navbar = () => {
                                         {currentUser ? (
                                             <>
                                                 <li>
-                                                    <a className="dropdown-item" href="#">Tài khoản của tôi</a>
+                                                    <a className="dropdown-item" href="#">{t('myAccount')}</a>
                                                 </li>
                                                 <li className="dropdown-item">
-                                                    <Link to="/reset-password/:username" className="text-reset"> Đổi mật
-                                                        khẩu </Link>
+                                                    <Link to="/reset-password/:username" className="text-reset"> {t('changePassword')} </Link>
                                                 </li>
                                                 <li>
                                                     <a className="dropdown-item" onClick={logoutFunction}>
-                                                        Đăng xuất
+                                                        {t('logout')}
                                                     </a>
                                                 </li>
                                             </>
@@ -218,12 +220,12 @@ const Navbar = () => {
                                             <>
                                                 <li>
                                                     <a className="dropdown-item">
-                                                        <Link to="/login" className="text-reset fs-6">Đăng nhập</Link>
+                                                        <Link to="/login" className="text-reset fs-6">{t('login')}</Link>
                                                     </a>
                                                 </li>
                                                 <li>
                                                     <a className="dropdown-item">
-                                                        <Link to="/register" className="text-reset fs-6">Đăng ký</Link>
+                                                        <Link to="/register" className="text-reset fs-6">{t('register')}</Link>
                                                     </a>
                                                 </li>
                                             </>
@@ -267,19 +269,19 @@ const Navbar = () => {
                         <ul className="navbar-nav mx-auto mb-2 mb-lg-0">
                             <li className="nav-item ">
                                 <Link className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
-                                      aria-current="page" to="/">Trang chủ</Link>
+                                      aria-current="page" to="/">{t('home')}</Link>
                             </li>
 
                             <li className="nav-item dropdown">
                                 <Link
                                     className={`nav-link ${location.pathname.includes("list-product") ? 'active' : ''}`}
-                                    to="/list-product">Sản Phẩm</Link>
+                                    to="/list-product">{t('product')}</Link>
                             </li>
 
                             <li className="nav-item dropdown">
                                 <Link
                                     className={`nav-link ${location.pathname.includes("list-product") ? 'active' : ''}`}
-                                    to="/list-product">Khuyến Mãi</Link>
+                                    to="/list-product">{t('promotion')}</Link>
                             </li>
 
                             <li className="nav-item">
