@@ -7,6 +7,8 @@ import {addCart} from "../../store/Action";
 import Pagination from '../Navigation/Pagination';
 // import Sidebar from "../ListProduct/Sidebar/Sidebar"
 import '../Styles/Sidebar.css';
+ //import '../../i18n/i18n';
+ import {useTranslation} from "react-i18next";
 
 
 initMDB({Ripple});
@@ -16,6 +18,8 @@ const Homes = () => {
     const [loading, setLoading] = useState(false);
     let componentMounted = true;
     const dispatch = useDispatch();
+    const { t } = useTranslation();
+
 
     const handleAddToCart =({id, name, img, des,price}) =>{
         dispatch(addCart({id, name, img, des, price}));
@@ -93,8 +97,8 @@ const Homes = () => {
                                 className="mb-2"
                                 height="50"
                                 width="50"/>
-                            <p className="fw-bold">Giao hàng toàn quốc</p>
-                            <p className="">Miễn phí vận chuyển với các đơn hàng trị giá trên 1.000.000Đ</p>
+                            <p className="fw-bold">{t('deliveryNationwide')}</p>
+                            <p className="">{t('freeShipping')}</p>
                         </div>
                     </div>
                 </div>
@@ -107,8 +111,8 @@ const Homes = () => {
                                 className="mb-3"
                                 height="40"
                                 width="40"/>
-                            <p className="fw-bold">Bảo hành 6 tháng</p>
-                            <p className="">Dịch vụ chăm sóc khách hàng tận tâm chu đáo nhiệt tình</p>
+                            <p className="fw-bold">{t('warranty')}</p>
+                            <p className="">{t('customerCare')}</p>
                         </div>
                     </div>
                 </div>
@@ -121,8 +125,8 @@ const Homes = () => {
                                 className="mb-2"
                                 height="50"
                                 width="50"/>
-                            <p className="fw-bold">Cam kết chính hãng</p>
-                            <p className="ps-4 pe-4">Cam kết sản phẩm chính hãng từ Châu Âu, Châu Mỹ...</p>
+                            <p className="fw-bold">{t('genuine')}</p>
+                            <p className="ps-4 pe-4">{t('authenticityCommitment')}</p>
                         </div>
                     </div>
                 </div>
@@ -135,14 +139,14 @@ const Homes = () => {
                                 className="mb-2"
                                 height="50"
                                 width="50"/>
-                            <p className="fw-bold">Quà tặng hấp dẫn</p>
-                            <p className="ps-4 pe-4">Chương trình khuyến mãi cực lớn và hấp dẫn hàng tháng</p>
+                            <p className="fw-bold">{t('gift')}</p>
+                            <p className="ps-4 pe-4">{t('monthlyPromotion')}</p>
                         </div>
                     </div>
                 </div>
 
                 {/*san pham*/}
-                <div className="d-flex justify-content-center fw-bold fs-5"><p>SẢN PHẨM MỚI</p></div>
+                <div className="d-flex justify-content-center fw-bold fs-5"><p>{t('newProducts')}</p></div>
                 <div className="d-flex">
                     <div className="d-none d-md-block" style={{marginTop: '-40px'}}>
                         {/*<Sidebar/>*/}
@@ -156,15 +160,15 @@ const Homes = () => {
                 {/*tin moi nhat*/}
                 <div className="w-100  mb-5">
                     <div className="text-center">
-                        <p className="fs-4 fw-bold">Tin mới nhất</p>
-                        <p>Nơi cập nhật những xu hướng thời trang mới nhất cho bạn</p>
+                        <p className="fs-4 fw-bold">{t('latestNews')}</p>
+                        <p>{t('fashionTrends')}</p>
                     </div>
                     <div className="container">
                         <div className="row">
                             {/*bang do size giay*/}
                             <div className="col-lg-8 col-md-12">
                                 <div className="ms-lg-5">
-                                    <p className="fs-5 fw-bold">Bảng đo size giày</p>
+                                    <p className="fs-5 fw-bold">{t('shoeSizeChart')}</p>
                                     <div className="row gx-3">
                                         <div className="col-6">
                                             <img
@@ -181,17 +185,15 @@ const Homes = () => {
                                             />
                                         </div>
                                     </div>
-                                    <p className="fw-bold fs-4">Lưu ý</p>
-                                    <p>Chiều dài thực của bàn chân (Centimet).</p>
-                                    <p>– Thời gian tốt nhất để đo cỡ giày của bạn là vào lúc cuối ngày, khi đôi chân của
-                                        bạn được thư giãn hoàn toàn.</p>
-                                    <p>– Nếu có sai số giữa hai bàn chân, bạn hãy chọn đôi giày có cỡ bằng với chân lớn
-                                        hơn của bạn.</p>
+                                    <p className="fw-bold fs-4">{t('note')}</p>
+                                    <p>{t('footLength')}</p>
+                                    <p>{t('bestTimeToMeasure')}</p>
+                                    <p>{t('sizeDifferenceAdvice')}</p>
                                 </div>
                             </div>
                             {/*khuyen mai*/}
                             <div className="col-lg-4 col-md-12">
-                                <p className="ms-4 fs-4 fw-bold">Khuyến Mãi</p>
+                                <p className="ms-4 fs-4 fw-bold">{t('promotion')}</p>
                                 <div className="ms-lg-4 mt-4 mt-lg-0 row">
                                     <div className="col-6">
                                         <img
@@ -199,7 +201,7 @@ const Homes = () => {
                                             className="img-fluid h-50 w-100"
                                             alt="off 30%"
                                         />
-                                        <p className="fw-bold">Giảm 50% khi mua 3 sản phẩm</p>
+                                        <p className="fw-bold">{t('discount50For3')}</p>
                                     </div>
                                     <div className="col-6">
                                         <img
@@ -207,7 +209,7 @@ const Homes = () => {
                                             className="img-fluid h-50 w-100"
                                             alt="sale giua nam"
                                         />
-                                        <p className="fw-bold">Adidas sale giữa năm</p>
+                                        <p className="fw-bold">{t('adidasMidYearSale')}</p>
                                     </div>
                                 </div>
                                 <div className="ms-lg-4 mt-lg-0 row">
@@ -217,7 +219,7 @@ const Homes = () => {
                                             className="img-fluid w-100 h-50"
                                             alt="off 30%"
                                         />
-                                        <p className="fw-bold">Bùng nổ ưu đãi</p>
+                                        <p className="fw-bold">{t('explosiveDeals')}</p>
                                     </div>
                                     <div className="col-6">
                                         <img
@@ -225,7 +227,7 @@ const Homes = () => {
                                             className="img-fluid w-100 h-50"
                                             alt="sale giua nam"
                                         />
-                                        <p className="fw-bold">Sale 50% cuối tháng</p>
+                                        <p className="fw-bold">{t('endOfMonthSale')}</p>
                                     </div>
                                 </div>
                             </div>
@@ -235,9 +237,8 @@ const Homes = () => {
                 {/*Thương hiệu nổi tiếng*/}
                 <div className="multi-carousel w-75 mb-5" data-mdb-multi-carousel-init="">
                     <div className="text-center">
-                        <p className="fs-4 fw-bold">Thương hiệu nổi tiếng</p>
-                        <p>Chúng tôi luôn đem đến khách hàng những thương hiệu hàng đầu thế
-                            giới</p>
+                        <p className="fs-4 fw-bold">{t('brandTitle')}</p>
+                        <p>{t('brandDesc')}</p>
                     </div>
                     <div className="multi-carousel-inner d-flex border bg-white h-50">
                         <div

@@ -66,16 +66,17 @@ const ProductDetails = () => {
     const getProduct = async (id) => {
         setLoading(true);
         try {
-            const response = await fetch(`http://localhost:8080/api/product/${id}`);
-            if (!response.ok) {
-                throw new Error("Sản phẩm không tồn tại");
-            }
-            const data = await response.json();
+            const res = await fetch(`http://localhost:8080/api/product/${id}`);
+            const data = await res.json();
+
+            if (!res.ok) throw new Error(data.message || "Sản phẩm không tồn tại");
+
             setProduct(data);
-        } catch (error) {
-            console.error("Lỗi khi lấy dữ liệu sản phẩm:", error);
+        } catch (err) {
+            console.error("Lỗi khi lấy dữ liệu sản phẩm:", err.message);
+        } finally {
+            setLoading(false);
         }
-        setLoading(false);
     };
 
 
@@ -132,18 +133,22 @@ const ProductDetails = () => {
 
         const [selectedSize, setSelectedSize] = useState(null);
         useEffect(() => {
-            localStorage.setItem("selectedColor", selectedColor);
+            if (selectedColor) {
+                localStorage.setItem("selectedColor", JSON.stringify(selectedColor));
+            }
         }, [selectedColor]);
 
         useEffect(() => {
-             localStorage.setItem("selectedSize", selectedSize);
+            if (selectedSize) {
+                localStorage.setItem("selectedSize", JSON.stringify(selectedSize));
+            }
         }, [selectedSize]);
 
-        const handleColorClick = (tint) => {
-            setSelectedColor(tint);
+        const handleColorClick = (colorObj) => {
+            setSelectedColor(colorObj);
         };
-        const handleColorClickSize = (size) => {
-            setSelectedSize(size);
+        const handleColorClickSize = (sizeObj) => {
+            setSelectedSize(sizeObj);
         };
 
         const [comments, setComments] = useState([]);
@@ -165,44 +170,51 @@ const ProductDetails = () => {
         const handleClick = (index) => {
             setRating(index + 1);
         };
-        const handleAddToCart =async ({id, name, img, des, price}, selectedSize, selectedColor, selectedQuantity) => {
+        const handleAddToCart =async ({id, name, img,  price}, selectedSize, selectedColor, selectedQuantity) => {
 
             if (selectedColor !== null && selectedSize !== null) {
                 const product = {
                     id,
                     name,
                     img,
-                    des,
                     price,
                     size: selectedSize,
                     color: selectedColor,
                     quantity: selectedQuantity
                 };
-                dispatch(addCart({
-                    id,
-                    name,
-                    img,
-                    des,
-                    price,
-                    size: selectedSize,
-                    color: selectedColor,
-                    quantity: selectedQuantity
-                }));
-                try {
-                    const response = await axios.post('http://localhost:8080/api/cart/add', {
-                        username: currentUser.username,
-                        product
-                    });
+                dispatch(addCart(product));
 
-                    if (response.status === 200) {
-                        console.log('Thêm sản phẩm vào giỏ hàng thành công');
-                        // Các xử lý khác nếu cần
-                    } else {
-                        console.error('Thêm sản phẩm vào giỏ hàng thất bại');
+                    const token = localStorage.getItem("jwtToken"); // hoặc từ redux store nếu có
+                    const user = JSON.parse(sessionStorage.getItem("currentUser")); // chứa userId
+
+                    const requestBody = {
+                        productId: product.id,
+                        sizeId: selectedSize.id,    // đảm bảo selectedSize là object { id, name }
+                        colorId: selectedColor.id,  // tương tự, { id, name }
+                        quantity: selectedQuantity,
+                        userId: user.id             // hoặc user.userId tuỳ backend
+                    };
+
+                    console.log(requestBody);
+                    try {
+                        const response = await fetch("http://localhost:8080/api/cart/add", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${token}`
+                            },
+                            body: JSON.stringify(requestBody)
+                        });
+
+                        if (response.ok) {
+                            alert("Đã thêm sản phẩm vào giỏ hàng!");
+                        } else {
+                            alert("Không thể thêm sản phẩm vào giỏ hàng!");
+                        }
+                    } catch (error) {
+                        console.error("Lỗi khi thêm vào giỏ hàng:", error);
+                        alert("Đã xảy ra lỗi.");
                     }
-                } catch (error) {
-                    console.error('Lỗi khi thêm sản phẩm vào giỏ hàng:', error);
-                }
 
                 alert("Đã thêm sản phẩm vào giỏ hàng");
 
@@ -292,7 +304,7 @@ const ProductDetails = () => {
                                                                  style={{color: 'red'}}>{formattedPrice}</p>
                       </h5>
                       <div className="ms-3">
-                          <h5 className="fw-bold">Thương hiệu: {product.type} </h5>
+                          <h5 className="fw-bold">Thương hiệu: {product.category?.category} </h5>
                       </div>
                   </div>
 
@@ -301,37 +313,33 @@ const ProductDetails = () => {
                       <div className="d-flex">
                           <p className="fw-bold mt-2">Màu Sắc</p>
                           <div className="ms-4" role="group" aria-label="First group">
-                              {Array.isArray(product.tint) && product.tint.map((tint, index) => (
+                              {Array.isArray(product.colors) && product.colors.map((color, index) => (
                                   <button
                                       key={index}
                                       type="button"
-                                      className={`btn ${selectedColor === tint ? "btn-white" : "btn-outline-secondary"} me-2`}
-                                      onClick={() => handleColorClick(tint)}
+                                      className={`btn ${selectedColor?.id === color.id ? "btn-white" : "btn-outline-secondary"} me-2`}
+                                      onClick={() => handleColorClick(color)}
                                   >
-                                      {tint}
+                                      {color.name}
                                   </button>
                               ))}
                           </div>
                       </div>
 
-                      <div className="d-flex">
-                          <p className="fw-bold mt-2">Chọn Size</p>
-                          <div className="ms-3 row g-1" role="group" aria-label="First group"
-                               style={{marginTop: '-5px'}}>
-                              {Array.isArray(product.size) && product.size.map((size, index) => (
-                                  <div key={index} className="col-6 col-md-3 mb-2">
-                                      <button
-                                          // key={index}
-                                          type="button"
-                                          className={`btn ${selectedSize === size ? "btn-primary" : "btn-outline-secondary"} w-100`}
-                                          onClick={() => handleColorClickSize(size)}
-                                      >
-                                          {size}
-                                      </button>
-                                  </div>
-                              ))}
-                          </div>
+                      <div className="d-flex align-items-center mb-2">
+                          <p className="fw-bold mb-0 me-3">Chọn Size</p>
+                          {Array.isArray(product.sizes) && product.sizes.map((size, index) => (
+                              <button
+                                  key={index}
+                                  type="button"
+                                  className={`btn btn-sm ${selectedSize?.id === size.id ? "btn-primary" : "btn-outline-secondary"} me-2`}
+                                  onClick={() => handleColorClickSize(size)}
+                              >
+                                  {size.value}
+                              </button>
+                          ))}
                       </div>
+
 
                       <div className="" style={{marginLeft: '-16px'}}>
                           <div className="quantity buttons_added d-flex">
@@ -413,15 +421,15 @@ const ProductDetails = () => {
                   <p className="fw-bold">Thông tin</p>
                   <div className="d-flex">
                       <p className="fw-bold mt-2">Màu Sắc: </p>
-                      {Array.isArray(product.tint) && product.tint.map((tint, index) => (
-                          <p className="mt-2 ms-3 pe-2" key={index}>{tint}</p>
+                      {Array.isArray(product.colors) && product.colors.map((color, index) => (
+                          <p className="mt-2 ms-3 pe-2" key={index}>{color.name}</p>
                       ))}
                   </div>
 
                   <div className="d-flex">
                       <p className="fw-bold">Size:</p>
-                      {Array.isArray(product.size) && product.size.map((size, index) => (
-                          <p className="ms-3 pe-2" key={index}>{size}</p>
+                      {Array.isArray(product.sizes) && product.sizes.map((size, index) => (
+                          <p className="ms-3 pe-2" key={index}>{size.value}</p>
                       ))}
                   </div>
                   <p className="fw-bold">Mô tả</p>

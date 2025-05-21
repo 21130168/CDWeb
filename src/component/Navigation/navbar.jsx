@@ -1,262 +1,273 @@
-import React, { useState } from 'react';
-import 'mdb-react-ui-kit/dist/css/mdb.min.css';
-import * as mdb from 'mdb-ui-kit'; // lib
-import { Dropdown, Collapse, initMDB, Ripple } from "mdb-ui-kit";
-import {Link, useLocation, useNavigate} from "react-router-dom";
-import {CartInfo} from "../cart/CartInfo";
-import {AccountInfo} from "../account/AccountInfo";
+import React, { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
+import { useTranslation } from "react-i18next";
+
+import {
+    Dropdown,
+    Collapse,
+    Ripple,
+    initMDB
+} from "mdb-ui-kit";
+
+// Styles & assets
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
+import "mdb-ui-kit/css/mdb.min.css";
 import "../Styles/Register.css";
 import "../Styles/Navbar.css";
-import {useDispatch, useSelector} from "react-redux";
-import {loginSuccess, logout} from "../../store/Action";
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'mdb-ui-kit/css/mdb.min.css';
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import "../Styles/dark.css";
 
-import dark from "../Styles/dark.css"
-import Search from "../search/search";
+import { CartInfo } from "../cart/CartInfo";
+import { logout } from "../../store/Action";
 
+// Initialize MDB once
+initMDB({ Dropdown, Collapse, Ripple });
 
-initMDB({ Dropdown, Ripple });
-initMDB({ Dropdown, Collapse });
-window.mdb = mdb;
-
+/**
+ * Navbar component (fixed‑top)
+ */
 const Navbar = () => {
+    /* ─────────────────────────────────── React Router & Redux */
     const location = useLocation();
-    const dispatch = useDispatch();
     const navigate = useNavigate();
-    const [query, setQuery] = useState('');
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
+    const dispatch = useDispatch();
+    const currentUser = useSelector((state) => state.currentUser);
+
+    /* ─────────────────────────────────── State */
+    const [query, setQuery] = useState("");
     const [showSearch, setShowSearch] = useState(false);
+    const [isDark, setIsDark] = useState(false);
 
-    const currentUser = useSelector(state => state.currentUser);
-    const logoutFunction  = ()=>{
-        dispatch(logout());
-        navigate('/');
-        window.location.reload();
-    }
-    // eslint-disable-next-line no-undef
-    const [isChecked, setIsChecked] = useState(false);
+    /* ─────────────────────────────────── i18n */
+    const { t, i18n } = useTranslation();
 
-    const handleToggle = () => {
-        setIsChecked(!isChecked);
-    };
-    document.body.className = isChecked ? 'dark-mode' : '';
+    /* ─────────────────────────────────── Handlers */
+    const scrollTop = () => window.scrollTo(0, 0);
 
-    // // Xử lý khi thay đổi nội dung ô tìm kiếm
-
-    const handleSubmit = async (e) => {
+    const handleSearchSubmit = (e) => {
         e.preventDefault();
-        navigate(`/search?query=${query}`);
-    };
-
-    const handleInputChange = (e) => {
-        setQuery(e.target.value);
-    };
-
-
-
-
-
-    const toggleSearch = () => {
-        setShowSearch(true);
-    };
-    const handleClose = () => {
+        navigate(`/search?query=${encodeURIComponent(query)}`);
         setShowSearch(false);
-        setQuery("");
     };
 
+    const handleLogout = async () => {
+        try {
+            const user = JSON.parse(sessionStorage.getItem("currentUser"));
+            if (user?.username) {
+                await axios.post(
+                    `http://localhost:8080/api/auth/logout?username=${user.username}`
+                );
+            }
+            dispatch(logout());
+            navigate("/");
+        } catch (err) {
+            console.error("Logout error:", err);
+            alert("Đăng xuất thất bại");
+        }
+    };
 
+    const toggleDarkMode = () => {
+        document.body.classList.toggle("dark-mode", !isDark);
+        setIsDark(!isDark);
+    };
 
+    /* ─────────────────────────────────── Render */
     return (
-        <div className="shadow-1-secondary" style={{marginBottom:'89px'}}>
-            {/*<nav className="navbar navbar-expand-md navbar-expand-lg navbar-light bg-white py-3 shadow-sm">*/}
-            <nav className="navbar navbar-expand-md navbar-expand-lg py-3 shadow-lg fixed-top bg-white">
-                <div className="container ">
-                    <div className="d-flex" style={{marginLeft:'-30px'}}>
-                        <img src="https://bizweb.dktcdn.net/100/485/982/collections/image-1244.png?v=1695028302150"
-                             alt="logo" style={{width: '100px', height: '80px', marginTop:'-10px'}}/>
-                        <a className="navbar-brand fw-bold fs-4 text-uppercase fw-bold" style={{marginTop:'-14px' }} href="#">Shop Sneaker</a>
-                    </div>
+        <header className="shadow-1-secondary mb-5">
+            <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top py-3">
+                <div className="container">
+                    {/* Brand */}
+                    <Link to="/" className="navbar-brand d-flex align-items-center" onClick={scrollTop}>
+                        <img
+                            src="https://bizweb.dktcdn.net/100/485/982/collections/image-1244.png?v=1695028302150"
+                            alt="logo"
+                            width="100"
+                            height="80"
+                            className="me-2"
+                        />
+                        <span className="fw-bold text-uppercase">Shop&nbsp;Sneaker</span>
+                    </Link>
 
-                    <div>
-                    <button className="navbar-toggler bg-primary" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                                aria-expanded="false" aria-label="Toggle navigation">
-                            <i className="navbar-toggler-icon"></i>
+                    {/* Language Switch */}
+                    <div className="d-flex align-items-center me-2">
+                        <button
+                            type="button"
+                            className="btn btn-link p-0 me-1"
+                            onClick={() => i18n.changeLanguage("vi")}
+                            title="Tiếng Việt"
+                        >
+                            🇻🇳
                         </button>
-
+                        <button
+                            type="button"
+                            className="btn btn-link p-0"
+                            onClick={() => i18n.changeLanguage("en")}
+                            title="English"
+                        >
+                            🇺🇸
+                        </button>
                     </div>
 
+                    {/* Hamburger */}
+                    <button
+                        className="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation"
+                    >
+                        <span className="navbar-toggler-icon" />
+                    </button>
 
+                    {/* Navbar Content */}
                     <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                        {/*<Search></Search>*/}
-                        <div className="d-flex flex-column order-1 order-md-2 mt-2 mt-md-0 ">
-                            <div className="d-flex w-100">
-                                    <>
-                                        {showSearch && (
-                                            <div
-                                                className="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-start"
-                                                style={{
-                                                    backgroundColor: 'rgba(0, 0, 0, 0.4)',
-                                                    zIndex: 1050,
-                                                    paddingTop: '100px',
-                                                }}
-                                            >
-                                                <form
-                                                    className="d-flex position-relative w-50 bg-white p-3 rounded shadow"
-                                                    role="search"
-                                                    onSubmit={handleSubmit}
-                                                >
-                                                    <input
-                                                        className="form-control"
-                                                        type="search"
-                                                        placeholder="Search"
-                                                        aria-label="Search"
-                                                        value={query}
-                                                        onChange={handleInputChange}
-                                                        autoFocus
-                                                    />
-                                                    <button className="btn btn-primary ms-2" type="submit">
-                                                        <i className="fa fa-search"></i>
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        className="btn btn-secondary ms-2"
-                                                        onClick={handleClose}
-                                                    >
-                                                        <i className="fa fa-times"></i>
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        )}
-
-                                        {!showSearch && (
-                                            <button type="button"
-                                                    className="bg-white"
-                                                    onClick={toggleSearch}
-                                                    style={{width: '40px', border: 'none'}}>
-                                                <i className="fa fa-search fa-lg d-flex justify-content-center mb-3 "></i>
-                                            </button>
-                                        )}
-                                    </>
-
-
-                                <li className="nav-item dropdown d-none d-md-block text-black" style={{listStyle: 'none'}}>
-                                    <a
-                                        data-mdb-dropdown-init=""
-                                        className="nav-link dropdown-toggle d-flex align-items-center"
-                                        href="#"
-                                        id="navbarDropdownMenuLink"
-                                        role="button"
-                                        data-bs-toggle="dropdown"
-                                        // data-mdb-toggle="dropdown"
-                                        aria-expanded="false"
-                                    >
-                                        <i className="fa fa-user fa-lg mt-3 text-black"></i>
-                                        <span className="ms-2">{currentUser ? currentUser.username : ''}</span>
-                                    </a>
-                                    <ul className="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                        {currentUser ? (
-                                            <>
-                                                <li>
-                                                    <a className="dropdown-item" href="#">Tài khoản của tôi</a>
-                                                </li>
-                                                <li className="dropdown-item">
-                                                    <Link to="/reset-password/:username" className="text-reset"> Đổi mật
-                                                        khẩu </Link>
-                                                </li>
-                                                <li>
-                                                    <a className="dropdown-item" onClick={logoutFunction}>
-                                                        Đăng xuất
-                                                    </a>
-                                                </li>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <li>
-                                                    <a className="dropdown-item">
-                                                        <Link to="/login" className="text-reset fs-6">Đăng nhập</Link>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a className="dropdown-item">
-                                                        <Link to="/register" className="text-reset fs-6">Đăng ký</Link>
-                                                    </a>
-                                                </li>
-                                            </>
-                                        )}
-                                    </ul>
-                                </li>
-                                <li style={{listStyle: 'none'}}>
-                                    <div className="position-relative d-inline-block">
-                                        <i className="fa fa-heart fa-lg  mt-3 ms-2 d-inline-flex"
-                                           style={{color: 'red'}}></i>
-                                        <p  style={{
-                                            position: "absolute",
-                                            top: '0',
-                                            left: '50%',
-                                            transform: 'translate(-50%, -50%)',
-                                            margin: '10px 0 0 20px',
-                                            fontWeight: 'bold',
-                                            color: "black",
-                                            fontSize: '16px',
-                                        }}>
-                                            1
-                                        </p>
-
-                                    </div>
-
-                                </li>
-
-
-                                <div className="wrapper">
-                                    <div className="toggle">
-                                        <input className="toggle-input" type="checkbox" checked={isChecked}
-                                               onChange={handleToggle}/>
-                                        <div className="toggle-bg" title="dark mode"></div>
-                                        <div className="toggle-switch" title="dark mode"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <ul className="navbar-nav mx-auto mb-2 mb-lg-0" onClick={() => window.scrollTo(0, 0)}>
-                            <li className="nav-item ">
-                                <Link className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
-                                      aria-current="page" to="/" onClick={() => window.scrollTo(0, 0)} >Trang chủ</Link>
-                            </li>
-
-                            <li className="nav-item dropdown">
-                                <Link
-                                    className={`nav-link ${location.pathname.includes("list-product") ? 'active' : ''}`}
-                                    to="/list-product" >Sản Phẩm</Link>
-                            </li>
-
+                        {/* ── Center Nav links */}
+                        <ul className="navbar-nav mx-auto mb-2 mb-lg-0" onClick={scrollTop}>
                             <li className="nav-item">
-                                <Link className={`nav-link ${location.pathname === '/cart' ? 'active' : ''}`}
-                                      to="/cart">
-                                    <div className="d-flex">
-                                        <i className="fa fa-cart-plus d-inline-flex"></i>
-                                        <CartInfo></CartInfo>
-                                    </div>
+                                <Link
+                                    className={`nav-link ${location.pathname === "/" ? "active" : ""}`}
+                                    to="/"
+                                >
+                                    {t("home")}
                                 </Link>
                             </li>
 
-                            <li className="nav-item dropdown">
+                            <li className="nav-item">
                                 <Link
-                                    className={`nav-link ${location.pathname.includes("about") ? 'active' : ''}`}
-                                    to="/about">Giới Thiệu</Link>
+                                    className={`nav-link ${location.pathname.includes("list-product") ? "active" : ""}`}
+                                    to="/list-product"
+                                >
+                                    {t("product")}
+                                </Link>
+                            </li>
+
+                            <li className="nav-item">
+                                <Link
+                                    className={`nav-link ${location.pathname.includes("promotion") ? "active" : ""}`}
+                                    to="/promotion"
+                                >
+                                    {t("promotion")}
+                                </Link>
+                            </li>
+
+                            <li className="nav-item">
+                                <Link className={`nav-link ${location.pathname === "/cart" ? "active" : ""}`} to="/cart">
+                                    <i className="fa fa-cart-plus me-1" />
+                                    <CartInfo />
+                                </Link>
                             </li>
                         </ul>
+
+                        {/* ── Right controls */}
+                        <div className="d-flex ms-auto align-items-center gap-3">
+                            {/* Search button / overlay */}
+                            {showSearch ? (
+                                <div className="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-flex justify-content-center align-items-start pt-5" style={{ zIndex: 1050 }}>
+                                    <form className="d-flex bg-white p-3 rounded shadow w-50" onSubmit={handleSearchSubmit}>
+                                        <input
+                                            type="search"
+                                            className="form-control"
+                                            placeholder="Search"
+                                            value={query}
+                                            onChange={(e) => setQuery(e.target.value)}
+                                            autoFocus
+                                        />
+                                        <button className="btn btn-primary ms-2" type="submit">
+                                            <i className="fa fa-search" />
+                                        </button>
+                                        <button className="btn btn-secondary ms-2" type="button" onClick={() => setShowSearch(false)}>
+                                            <i className="fa fa-times" />
+                                        </button>
+                                    </form>
+                                </div>
+                            ) : (
+                                <button
+                                    type="button"
+                                    className="btn btn-link text-reset"
+                                    onClick={() => setShowSearch(true)}
+                                >
+                                    <i className="fa fa-search fa-lg" />
+                                </button>
+                            )}
+
+                            {/* Wishlist icon */}
+                            <div className="position-relative">
+                                <i className="fa fa-heart fa-lg text-danger" />
+                                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-light text-dark">
+                  1
+                </span>
+                            </div>
+
+                            {/* Dark‑mode toggle */}
+                            <div className="form-check form-switch m-0">
+                                <input
+                                    className="form-check-input"
+                                    type="checkbox"
+                                    role="switch"
+                                    id="darkModeSwitch"
+                                    checked={isDark}
+                                    onChange={toggleDarkMode}
+                                />
+                            </div>
+
+                            {/* Account dropdown */}
+                            <li className="nav-item dropdown list-unstyled m-0">
+                                <a
+                                    className="nav-link dropdown-toggle d-flex align-items-center"
+                                    href="#"
+                                    id="accountDropdown"
+                                    role="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                >
+                                    <i className="fa fa-user fa-lg" />
+                                    {currentUser && <span className="ms-1">{currentUser.username}</span>}
+                                </a>
+                                <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="accountDropdown">
+                                    {currentUser ? (
+                                        <>
+                                            <li>
+                                                <Link className="dropdown-item" to="#">
+                                                    {t("myAccount")}
+                                                </Link>
+                                            </li>
+                                            <li>
+                                                <Link className="dropdown-item" to="/reset-password/:username">
+                                                    {t("changePassword")}
+                                                </Link>
+                                            </li>
+                                            <li>
+                                                <button className="dropdown-item" onClick={handleLogout} type="button">
+                                                    {t("logout")}
+                                                </button>
+                                            </li>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <li>
+                                                <Link className="dropdown-item" to="/login">
+                                                    {t("login")}
+                                                </Link>
+                                            </li>
+                                            <li>
+                                                <Link className="dropdown-item" to="/register">
+                                                    {t("register")}
+                                                </Link>
+                                            </li>
+                                        </>
+                                    )}
+                                </ul>
+                            </li>
+                        </div>
                     </div>
                 </div>
             </nav>
-        </div>
-
+        </header>
     );
-}
+};
+
 export default Navbar;

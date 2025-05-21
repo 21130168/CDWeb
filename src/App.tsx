@@ -15,7 +15,9 @@ import Slideshow from "./component/Slideshow/slideshow";
 import Footers from "./component/Footer/Footers";
 import 'mdb-react-ui-kit'
 import Homes from "./component/Home/Homes";
+
 // import {Outlet} from "react-router-dom";
+//import './i18n/i18n';
 
 
 function App() {

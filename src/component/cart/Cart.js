@@ -44,12 +44,26 @@ const Cart = () => {
     const productsOfCart = cart.products;
     const handleRemoveFromCart = async (product) => {
         dispatch(delCart(product));
+        const user = JSON.parse(sessionStorage.getItem("currentUser")); // chứa userId
+        const token = localStorage.getItem("jwtToken"); // hoặc từ redux store nếu có
 
+        const requestBody = {
+            productId: product.id,
+            sizeId: product.size.id,    // đảm bảo selectedSize là object { id, name }
+            colorId: product.color.id,  // tương tự, { id, name }
+            quantity: 1,
+            userId: user.id             // hoặc user.userId tuỳ backend
+        };
         try {
-            const response = await axios.post('http://localhost:5000/api/cart/delete', {
-                username: currentUser.username,
-                product
+            const response = await fetch("http://localhost:8080/api/cart/delete", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(requestBody)
             });
+
 
             if (response.status === 200) {
                 console.log('Xóa sản phẩm thành công');
@@ -66,10 +80,24 @@ const Cart = () => {
     const handleDecreasement = async (product) => {
         if (product.quantity > 1) {
             dispatch(decreasement(product));
+            const user = JSON.parse(sessionStorage.getItem("currentUser")); // chứa userId
+            const token = localStorage.getItem("jwtToken"); // hoặc từ redux store nếu có
+
+            const requestBody = {
+                productId: product.id,
+                sizeId: product.size.id,    // đảm bảo selectedSize là object { id, name }
+                colorId: product.color.id,  // tương tự, { id, name }
+                quantity: 1,
+                userId: user.id             // hoặc user.userId tuỳ backend
+            };
             try {
-                const response = await axios.post('http://localhost:5000/api/cart/decrease', {
-                    username: currentUser.username,
-                    product
+                const response = await fetch("http://localhost:8080/api/cart/decrease", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify(requestBody)
                 });
 
                 if (response.status === 200) {
@@ -86,13 +114,27 @@ const Cart = () => {
     };
     const handleIncreasement = async (product) => {
         dispatch(increaseCart(product));
+        const user = JSON.parse(sessionStorage.getItem("currentUser")); // chứa userId
+        const token = localStorage.getItem("jwtToken"); // hoặc từ redux store nếu có
+
+        const requestBody = {
+            productId: product.id,
+            sizeId: product.size.id,    // đảm bảo selectedSize là object { id, name }
+            colorId: product.color.id,  // tương tự, { id, name }
+            quantity: 1,
+            userId: user.id             // hoặc user.userId tuỳ backend
+        };
         try {
-            const response = await axios.post('http://localhost:5000/api/cart/increase', {
-                username: currentUser.username,
-                product
+            const response = await fetch("http://localhost:8080/api/cart/add", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(requestBody)
             });
 
-            if (response.status === 200) {
+            if (response.ok) {
                 console.log('Increase success');
                 // Các xử lý khác nếu cần
             } else {
@@ -123,7 +165,7 @@ const Cart = () => {
                                     currency: 'VND'
                                 }).format(totalPrice);
 
-                                return (<MDBCol md="4" lg="3" key={product.id}>
+                                return (<MDBCol md="4" lg="3"  key={`${product.id}-${product.size.id}-${product.color.id}`}>
                                     <MDBCard className="product-card">
                                         <MDBCardImage src={product.img} alt={product.name} position="top"/>
                                         <MDBCardBody>
@@ -131,9 +173,9 @@ const Cart = () => {
                                             <MDBCardTitle className="fs-6 fw-bold pe-2">{product.name}</MDBCardTitle>
                                             {/*<MDBCardText className="truncate-description">{product.des}</MDBCardText>*/}
                                             <div className="detail-product">
-                                                <p>Màu sắc: {product.color}</p>
+                                                <p>Màu sắc: {product.color.name}</p>
                                                 <p>Giá: {formattedPrice}</p>
-                                                <p>Kích thước: {product.size}</p>
+                                                <p>Kích thước: {product.size.value}</p>
 
                                             </div>
                                             <div className="container-quantity mt-lg-1">
