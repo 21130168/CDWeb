@@ -14,6 +14,7 @@ import {addCart} from "../../store/Action";
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import {flicker} from "../Styles/flicker.css"
 import axios from "axios";
+import RandomProductList from "./RandomProductList";
 
 
 
@@ -95,15 +96,7 @@ const ProductDetails = () => {
         const [showPopover, setShowPopover] = useState(false);
         const formattedPrice = new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND'}).format(product.price);
         const displayedProducts = products.slice(0, 8);
-        const shuffleArray = (array) => {
-            let shuffledArray = array.slice(); // Tạo một bản sao của mảng gốc
-            for (let i = shuffledArray.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [shuffledArray[i], shuffledArray[j]] = [shuffledArray[j], shuffledArray[i]];
-            }
-            return shuffledArray;
-        };
-        const randomProducts = shuffleArray(products).slice(0, 4);
+
 
         const [selectedImage, setSelectedImage] = useState(product.img);
 
@@ -465,20 +458,6 @@ const ProductDetails = () => {
                               )}
                           </div>
 
-                          {/*<div className="col-12 col-lg-6">*/}
-                          {/*    {Array.isArray(product.descriptionImgL) &&*/}
-                          {/*        product.descriptionImgL.map((descriptionImgL, index) => (*/}
-                          {/*            <img*/}
-                          {/*                key={index}*/}
-                          {/*                src={descriptionImgL}*/}
-                          {/*                alt={`${product.name} ${index + 1}`}*/}
-                          {/*                className="img-fluid mb-3"*/}
-                          {/*                style={{width: '100%', maxHeight: '500px'}}*/}
-                          {/*            />*/}
-                          {/*        ))}*/}
-                          {/*</div>*/}
-
-
                           <div className="col-12 col-lg-6">
                               {Array.isArray(product.descriptionImgR) &&
                                   product.descriptionImgR.map((descriptionImgR, index) => (
@@ -588,51 +567,7 @@ const ProductDetails = () => {
                   </div>
               </div>
               <hr/>
-              <div className="mb-5">
-                  <p className="fw-bold fs-5 text-center">CÓ THỂ BẠN CŨNG THÍCH</p>
-                  <div className="container">
-                      <div className="row">
-                          {randomProducts.map((product) => (
-                              <div className="col-3 col-6 col-sm-6 col-lg-3 pb-lg-2 mb-3" key={product.id}>
-                                  <div className="card ms-3 h-100 border">
-                                      <div className="bg-image hover-overlay ripple" data-mdb-ripple-color="light">
-                                          <NavLink to={`/product/${product.id}`}
-                                                   style={{display: 'block', overflow: 'hidden'}}>
-                                              <img
-                                                  src={product.img}
-                                                  alt={product.title}
-                                                  className="img-fluid w-100"
-                                                  style={{transition: 'transform 0.3s ease'}}
-                                                  onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.15)'}
-                                                  onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
-                                              />
-                                          </NavLink>
-                                      </div>
-                                      <div className="card-body text-center">
-                                          <h5 className=" fs-6 h-50">{product.name}</h5>
-                                          <div className="d-flex justify-content-center">
-                                              <div className="btn-group shadow-0 mt-3 flex-column"
-                                                   role="group"
-                                                   aria-label="Basic example">
-                                                  <p className="btn btn-outline fs-5 me-md-1 mb-2 mb-md-0"
-                                                     data-mdb-color="dark" data-mdb-ripple-init="">{formattedPrice}
-                                                  </p>
-                                                  <NavLink to={`/product/${product.id}`} className="w-100 text-center">
-                                                      <button type="button"
-                                                              className="btn btn-danger d-flex align-items-center justify-content-center ms-2 mb-2 mb-md-0"
-                                                              data-mdb-color="dark" data-mdb-ripple-init="">Xem chi tiết
-                                                          {/*<i className="fa fa-cart-plus me-2" aria-hidden="true"></i>*/}
-                                                      </button>
-                                                  </NavLink>
-                                              </div>
-                                          </div>
-                                      </div>
-                                  </div>
-                              </div>
-                          ))}
-                      </div>
-                  </div>
-              </div>
+              <RandomProductList></RandomProductList>
               <hr/>
 
           </>

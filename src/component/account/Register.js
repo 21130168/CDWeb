@@ -68,9 +68,9 @@ const Register = () => {
                      style={{ height:'500px'}}>
                     <div className="text1"  >
                         <div className="float-start position-absolute d-flex"
-                             style={{width:'650px', height:'300px',marginTop: '14px', marginLeft: '5px'}}>
+                             style={{width:'650px', height:'450px',marginTop: '14px', marginLeft: '5px'}}>
                             <img className="w-100 h-100"
-                                 src="https://bizweb.dktcdn.net/100/449/472/themes/854535/assets/banner1.jpg?1731575865034"
+                                 src="https://insieutoc.vn/wp-content/uploads/2021/03/poster-quang-cao-giay-bitis-1536x1029.jpg"
                                  alt=""/>
                         </div>
                         <div className="float-end text-black font-weight-bold" style={{ width:'360px'}}>

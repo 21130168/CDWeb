@@ -47,32 +47,11 @@ const Navbar = () => {
 
     // // Xử lý khi thay đổi nội dung ô tìm kiếm
 
-    // const handleSubmit = async (e) => {
-    //     e.preventDefault();
-    //     navigate(`/search?query=${query}`);
-    // };
-
-
-    // Xử lý khi nhấn nút search
-
-
     const handleSubmit = async (e) => {
-        e.preventDefault(); // Ngăn reload trang
-        console.log('Giá trị query hiện tại:', query);
-
-        if (!query.trim()) return;
-
-        try {
-            const response = await fetch(`http://localhost:8080/api/product?search=${query}`);
-            if (!response.ok) {
-                throw new Error("Không thể tìm kiếm sản phẩm.");
-            }
-            const data = await response.json();
-            setProducts(data); // ← kết quả hiện ra sau khi fetch
-        } catch (error) {
-            setError(error.message);
-        }
+        e.preventDefault();
+        navigate(`/search?query=${query}`);
     };
+
     const handleInputChange = (e) => {
         setQuery(e.target.value);
     };
@@ -119,44 +98,47 @@ const Navbar = () => {
                                     <>
                                         {showSearch && (
                                             <div
-                                                className="search-popup position-fixed top-5 start-50 w-50 h-25 d-flex justify-content-center align-items-center"
-                                                style={{}}>
-                                                <form className="d-flex position-relative w-50 mt-3"
-                                                      role="search"
-                                                      onSubmit={handleSubmit}
-                                                      style={{
-                                                          backgroundColor: '#fff',
-                                                          padding: '20px',
-                                                          borderRadius: '10px',
-                                                          boxShadow: '5px 15px 30px'
-                                                      }}>
-                                                    <input className="form-control"
-                                                           type="search"
-                                                           placeholder="Search"
-                                                           aria-label="Search"
-                                                           value={query}
-                                                           onChange={handleInputChange}
-                                                           autoFocus
-                                                           style={{transition: 'width 0.3s ease-in-out'}}/>
-                                                    <button className="btn btn-primary" type="submit"
-                                                            style={{width: '40px', marginLeft: '10px'}}>
-                                                        <i className="fa fa-search fa-lg d-flex justify-content-center"></i>
+                                                className="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-start"
+                                                style={{
+                                                    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+                                                    zIndex: 1050,
+                                                    paddingTop: '100px',
+                                                }}
+                                            >
+                                                <form
+                                                    className="d-flex position-relative w-50 bg-white p-3 rounded shadow"
+                                                    role="search"
+                                                    onSubmit={handleSubmit}
+                                                >
+                                                    <input
+                                                        className="form-control"
+                                                        type="search"
+                                                        placeholder="Search"
+                                                        aria-label="Search"
+                                                        value={query}
+                                                        onChange={handleInputChange}
+                                                        autoFocus
+                                                    />
+                                                    <button className="btn btn-primary ms-2" type="submit">
+                                                        <i className="fa fa-search"></i>
                                                     </button>
-                                                    <button type="button"
-                                                            className="btn btn-secondary"
-                                                            onClick={handleClose}
-                                                            style={{width: '40px', marginLeft: '10px'}}>
-                                                        <i className="fa fa-times fa-lg d-flex justify-content-center"></i>
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-secondary ms-2"
+                                                        onClick={handleClose}
+                                                    >
+                                                        <i className="fa fa-times"></i>
                                                     </button>
                                                 </form>
                                             </div>
                                         )}
+
                                         {!showSearch && (
                                             <button type="button"
                                                     className="bg-white"
                                                     onClick={toggleSearch}
                                                     style={{width: '40px', border: 'none'}}>
-                                                <i className="fa fa-search fa-lg d-flex justify-content-center "></i>
+                                                <i className="fa fa-search fa-lg d-flex justify-content-center mb-3 "></i>
                                             </button>
                                         )}
                                     </>
@@ -242,16 +224,16 @@ const Navbar = () => {
                         </div>
 
 
-                        <ul className="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <ul className="navbar-nav mx-auto mb-2 mb-lg-0" onClick={() => window.scrollTo(0, 0)}>
                             <li className="nav-item ">
                                 <Link className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
-                                      aria-current="page" to="/">Trang chủ</Link>
+                                      aria-current="page" to="/" onClick={() => window.scrollTo(0, 0)} >Trang chủ</Link>
                             </li>
 
                             <li className="nav-item dropdown">
                                 <Link
                                     className={`nav-link ${location.pathname.includes("list-product") ? 'active' : ''}`}
-                                    to="/list-product">Sản Phẩm</Link>
+                                    to="/list-product" >Sản Phẩm</Link>
                             </li>
 
                             <li className="nav-item">
