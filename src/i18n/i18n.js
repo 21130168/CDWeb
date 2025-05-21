@@ -7,7 +7,7 @@ i18n.use(initReactI18next).init({
             translation: {
                 home: 'Home',
                 product: 'Products',
-                promotion: 'Promotions',
+                about: 'About',
                 cart: 'Cart',
                 login: 'Login',
                 register: 'Register',
@@ -45,7 +45,7 @@ i18n.use(initReactI18next).init({
             translation: {
                 home: 'Trang chủ',
                 product: 'Sản phẩm',
-                promotion: 'Khuyến mãi',
+                about: 'Giới thiệu',
                 cart: 'Giỏ hàng',
                 login: 'Đăng nhập',
                 register: 'Đăng ký',
