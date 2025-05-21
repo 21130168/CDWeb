@@ -13,6 +13,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import {User} from "../models/User";
 import {loginSuccess} from "../../store/Action";
+import { useTranslation } from "react-i18next";
 
 
 const Login = () => {
@@ -24,6 +25,7 @@ const Login = () => {
     const [message, setMessage] = useState('');
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
+    const { t, i18n } = useTranslation();
 
 
     const handleChange = (e) => {
@@ -88,11 +90,11 @@ const Login = () => {
                         <img className="w-100 h-100" src="https://file.hstatic.net/1000230642/collection/banner-x-shoes_9b30016f237d41ffafa1e6016541b544.jpg" alt=""/>
                     </div>
                     <div className="float-end text-black" style={{ width:'360px', marginTop:'10px'}}>
-                        <h2 className="text-center text-uppercase text-reset">Login</h2>
+                        <h2 className="text-center text-uppercase text-reset">{t('login')}</h2>
                         <div className="ms-5">
                             <form onSubmit={handleSubmit}>
                                 <div>
-                                    <label className="d-flex">Username</label>
+                                    <label className="d-flex">{t('username')}</label>
                                     <input
                                         minLength={5}
                                         type="text"
@@ -104,7 +106,7 @@ const Login = () => {
                                 </div>
 
                                 <div style={{position: "relative"}}>
-                                    <label className="d-flex">Password</label>
+                                    <label className="d-flex">{t('password')}</label>
                                     <input
                                         minLength={8}
                                         type={showPassword ? "text" : "password"}
@@ -132,16 +134,15 @@ const Login = () => {
 
 
                                 <button className="button-submit" type="submit">
-                                    Đăng nhập
+                                    {t('login')}
                                 </button>
                                 {message && <p className="error-mess mt-1">{message}</p>}
                                 <br/>
                                 <p style={{textAlign: "center", marginTop: '2px'}}>
-                                    <Link to="/forgot-password" className="register-link">Quên mật khẩu</Link>
+                                    <Link to="/forgot-password" className="register-link">{t('forgetPsw')}</Link>
                                 </p>
                                 <p style={{textAlign: 'center', marginTop: '-12px', marginLeft: '-15px'}}>
-                                    Bạn mới biết đến Shop Sneaker ? <Link to="/register" className="register-link">Đăng
-                                    ký </Link>
+                                    {t('newToShop')} <Link to="/register" className="register-link">{t('register')} </Link>
                                 </p>
                             </form>
                         </div>

@@ -6,6 +6,8 @@ import React, { useState } from 'react';
  import Navbar from "../Navigation/navbar";
  import Footers from "../Footer/Footers";
  import "../Styles/Register.css"
+import { useTranslation } from "react-i18next";
+
 const Register = () => {
     // const [username, setUsername] = useState('');
     // const [email, setEmail] = useState('');
@@ -13,7 +15,9 @@ const Register = () => {
     // const [numberphone, setNumberphone] = useState('');
     // const [address, setAddress] = useState('');
     //
-     const [message, setMessage] = useState('');
+    const { t, i18n } = useTranslation();
+
+    const [message, setMessage] = useState('');
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
     const [formData, setFormData] = useState({
@@ -74,12 +78,12 @@ const Register = () => {
                                  alt=""/>
                         </div>
                         <div className="float-end text-black font-weight-bold" style={{ width:'360px'}}>
-                            <h2 className="text-center text-uppercase mt-1">Register</h2>
+                            <h2 className="text-center text-uppercase mt-1">{t('register')}</h2>
                             <div className="ms-5">
 
                                 <form onSubmit={handleRegister}>
                                     <div>
-                                        <label>Username</label>
+                                        <label>{t('username')}</label>
                                         <input minLength={5}
                                                name="username"
                                                type="text"
@@ -100,7 +104,7 @@ const Register = () => {
                                         />
                                     </div>
                                     <div className="">
-                                        <label>Number phone</label>
+                                        <label>{t('numberPhone')}</label>
                                         <input
                                             type="text"
                                             name="numberphone"
@@ -110,7 +114,7 @@ const Register = () => {
                                         />
                                     </div>
                                     <div className="">
-                                        <label>Address</label>
+                                        <label>{t('address')}</label>
                                         <input
                                             type="text"
                                             name="address"
@@ -121,7 +125,7 @@ const Register = () => {
                                     </div>
 
                                     <div style={{position: "relative"}}>
-                                        <label className="">Password</label>
+                                        <label className="">{t('password')}</label>
                                         <input
                                             minLength={8}
                                             type={showPassword ? "text" : "password"}
@@ -149,12 +153,11 @@ const Register = () => {
                                     </div>
 
 
-                                    <button className="button-submit" type="submit">Đăng ký</button>
+                                    <button className="button-submit" type="submit">{t('register')}</button>
                                     {/*{message && <p>{message}</p>}*/}
                                     {message && <p className="error-mess">{message}</p>}
                                     <p className="text-center mt-3">
-                                        Bạn đã có tài khoản ? <Link to="/login" className="register-link">Đăng
-                                        nhập </Link>
+                                        {t('haveAccount')} <Link to="/login" className="register-link">{t('login')} </Link>
                                     </p>
                                 </form>
                             </div>
