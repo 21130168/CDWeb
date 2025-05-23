@@ -6,20 +6,23 @@ import '../Styles/ProductListStyles.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { addCart } from "../../store/Action";
 import axios from 'axios';
+import FilterPage from "../../FilterPage/FilterPage";
+
 
 export default function ProductList() {
-    const [products, setProducts] = useState([]);
+    const [product, setProducts] = useState([]);
 
     useEffect(() => {
-        fetch("http://localhost:8080/api/product")
+        fetch('http://localhost:8080/api/product')
             .then((response) => response.json())
             .then((data) => setProducts(data));
     }, []);
 
     return (
         <MDBContainer className="" style={{marginTop: '150px'}}>
+            {/*<FilterPage></FilterPage>*/}
             <MDBRow>
-                {products.map((product, index) => (
+                {product.map((product, index) => (
                     <Product
                         key={product.id}
                         id={product.id}
@@ -27,7 +30,7 @@ export default function ProductList() {
                         img={product.img}
                         des={product.des}
                         price={product.price}
-                        size={product.size}
+                        size={product.sizes}
                         tint={product.tint}
                         index={index}
                     />
@@ -164,8 +167,16 @@ const Product = ({ id, name, img, des, price, size, tint, index }) => {
 
                             <MDBCardBody>
                                 <MDBCardTitle className="truncate-name truncate-text">{name}</MDBCardTitle>
-                                <MDBCardText className="truncate-size truncate-text"><b>Size:</b> {size.join(', ')}</MDBCardText>
-                                <MDBCardText className="truncate-tint truncate-text"><b>Màu sắc:</b> {tint.join(', ')}</MDBCardText>
+                                <MDBCardText className="truncate-size truncate-text">
+                                    <b>Size:</b> {Array.isArray(size) && size.length > 0 ? size.map(s => typeof s === 'object' ? s.value || s : s).join(', ') : 'Không có size'}
+                                </MDBCardText>
+
+                                <MDBCardText className="truncate-size truncate-text">
+                                    <b>Màu sắc:</b> {Array.isArray(tint) && tint.length > 0 ? tint.map(c => typeof c === 'object' ? c.name || c : c).join(', ') : 'Không có màu sắc'}
+                                </MDBCardText>
+
+                                {/*<MDBCardText className="truncate-size truncate-text"><b>Size:</b> {size.join(', ')}</MDBCardText>*/}
+                                {/*<MDBCardText className="truncate-tint truncate-text"><b>Màu sắc:</b> {tint.join(', ')}</MDBCardText>*/}
                             </MDBCardBody>
                             <div className="card-footer">
                                 <span className="text-price">{formattedPrice}</span>
@@ -248,6 +259,7 @@ const Product = ({ id, name, img, des, price, size, tint, index }) => {
                         </div>
                     </div>
                 </div>
+
             )}
         </>
     );

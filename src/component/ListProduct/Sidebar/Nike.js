@@ -20,21 +20,37 @@ export default function Nike() {
     const [genderFilterChanged, setGenderFilterChanged] = useState(false);
     const [initialLoad, setInitialLoad] = useState(true);
 
+
     useEffect(() => {
-        fetch("http://localhost:8080/api/product")
+        fetch('http://localhost:8080/api/product')
             .then((response) => response.json())
             .then((data) => {
-                const nikeProducts = data.filter(product => product.type === "Nike");
+                const nikeProducts = data.filter(products => products.category === 'Nike');
                 setProducts(nikeProducts);
+                setInitialLoad(false);
+            })
+            .catch(error => {
+                console.error('Error fetching products:', error);
                 setInitialLoad(false);
             });
     }, []);
+
+
+    // useEffect(() => {
+    //     fetch('http://localhost:8080/api/product')
+    //         .then((response) => response.json())
+    //         .then((data) => {
+    //             const nikeProducts = data.filter(product => product.category === "Nike");
+    //             setProducts(nikeProducts);
+    //             setInitialLoad(false);
+    //         });
+    // }, []);
 
     useEffect(() => {
         if (!initialLoad) {
             setSizeFilterChanged(true);
         }
-    }, [filterValues.nike.size]);
+    }, [filterValues.nike.sizes]);
 
     useEffect(() => {
         if (!initialLoad) {

@@ -82,7 +82,7 @@ const Products = ({product}) => {
             }));
 
             try {
-                const response = await axios.post('http://localhost:5000/api/cart/add', {
+                const response = await axios.post('http://localhost:8080/api/cart/add', {
                     username: currentUser.username,
                     product
                 });
@@ -243,102 +243,124 @@ const Products = ({product}) => {
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     handlePopUp(product);
-                                                    changeButtonColor(product.id); // Đổi màu khi nhấp chuột
+                                                    // changeButtonColor(product.id); // Đổi màu khi nhấp chuột
                                                     // handleToggleCart(product.id);
                                                     // handleRemoveFromCart(product.id);
                                                 }}>
                                                 <i className="fa fa-cart-plus me-2" aria-hidden="true"></i>
                                                 {inCart ? 'Xóa' : 'Thêm'}
                                             </button>
-                                            {showPopup && selectedProduct && (
-                                                <div id="popup" className="text-center" style={{boxShadow: 'none'}}>
-                                                    <div className="popup-content">
-                                                        <div
-                                                            className="d-flex flex-column flex-lg-row align-items-center">
-                                                            <p className="fw-bold mt-2 mt-lg-0">Chọn Size</p>
-                                                            <div className="ms-0 ms-lg-3 mb-3 mb-lg-0" role="group"
-                                                                 aria-label="First group">
-                                                                {Array.isArray(selectedProduct.size) && selectedProduct.size.map((size, index) => (
-                                                                    <button
-                                                                        key={index}
-                                                                        type="button"
-                                                                        className={`btn ${selectedSize === size ? "btn-primary" : "btn-outline-black"} me-2`}
-                                                                        onClick={() => handleColorClickSize(size)}
-                                                                    >
-                                                                        {size}
-                                                                    </button>
-
-                                                                ))}
-                                                            </div>
-                                                        </div>
-                                                        <div
-                                                            className="d-flex flex-column flex-lg-row align-items-center">
-                                                            <p className="fw-bold mt-2 mb-lg-0">Màu Sắc</p>
-                                                            <div className="ms-0 ms-lg-4 mb-3 mb-lg-0" role="group"
-                                                                 aria-label="">
-                                                                {Array.isArray(selectedProduct.tint) && selectedProduct.tint.map((tint, index) => (
-                                                                    <button
-                                                                        key={index}
-                                                                        type="button"
-                                                                        className={`btn ${selectedColor === tint ? "btn-primary" : "btn-outline-black"} me-2`}
-                                                                        onClick={() => handleColorClick(tint)}
-                                                                    >
-                                                                        {tint}
-                                                                    </button>
-                                                                ))}
-                                                            </div>
-                                                        </div>
-                                                        <div
-                                                            className="d-flex flex-column flex-lg-row align-items-center mt-lg-2">
-                                                            <p className="fw-bold mb-lg-0">Số Lượng</p>
-                                                            <div className="quantity buttons_added ms-3">
-                                                                <input type="button" value="-"
-                                                                       className="minus button is-form"
-                                                                       onClick={handleDecrement}/>
-                                                                <input type="number" id="quantity"
-                                                                       className="input-text qty text" step="1"
-                                                                       min="1" max="9999" name="quantity"
-                                                                       value={selectedQuantity} title="SL" size="4"
-                                                                       inputMode="numeric" onChange={handleChange}
-                                                                       style={{
-                                                                           textAlign: 'center',
-                                                                           marginLeft: '0px'
-                                                                       }}/>
-                                                                <input style={{marginLeft: '0px'}} type="button"
-                                                                       value="+" className="plus button is-form"
-                                                                       onClick={handleIncrement}/>
-                                                            </div>
-
-                                                        </div>
-                                                        <div className="card-footer">
-                                                            <button className="custom-button-pl" onClick={(e) => {
-                                                                e.stopPropagation();
-                                                                if (currentUser != null) {
-                                                                    if (selectedSize != null && selectedColor != null) {
-                                                                        handleAddToCart(selectedProduct, selectedSize, selectedColor, selectedQuantity);
-                                                                    } else {
-                                                                        alert("Bạn hãy chọn đầy đủ kích thước và màu sắc");
-                                                                    }
-                                                                } else {
-                                                                    alert("Bạn phải đăng nhập");
-
-                                                                }
-                                                            }}>Thêm
-                                                            </button>
-                                                            <button className="custom-button-pl" onClick={(e) => {
-                                                                e.stopPropagation();
-                                                                handleClosePopup();
-                                                            }}>Đóng
-                                                            </button>
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            )}
                                         </div>
                                     </div>
                                 </div>
                             </div>
+
+                            {showPopup && selectedProduct && (
+                                <div id="popup" className="text-center shadow " >
+                                    <div className="popup-content">
+                                        <button
+                                            onClick={() => setShowPopup(false)}
+                                            style={{
+                                                position: "absolute",
+                                                top: "10px",
+                                                right: "10px",
+                                                background: "transparent",
+                                                border: "none",
+                                                fontSize: "24px",
+                                                fontWeight: "bold",
+                                                cursor: "pointer",
+                                                lineHeight: "1",
+                                            }}
+                                            aria-label="Close popup"
+                                        >
+                                            &times;
+                                        </button>
+                                        <div className="d-flex align-items-center mb-3">
+                                            <p className="fw-bold mb-0">Chọn Size:</p>
+                                            <div className="ms-3 d-flex flex-wrap" role="group"
+                                                 aria-label="Chọn kích thước">
+                                                {selectedProduct.sizes.map((size) => (
+                                                    <button
+                                                        key={size.id}
+                                                        onClick={() => setSelectedSize(size.id)}
+                                                        className={`btn me-2 mb-2 ${selectedSize === size.id ? "btn-primary" : "btn-outline-dark"}`}
+                                                    >
+                                                        {size.value}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        {/* Chọn Màu sắc */}
+                                        <div className="d-flex align-items-center mb-3">
+                                            <p className="fw-bold mb-0">Màu sắc:</p>
+                                            <div className="ms-3 d-flex flex-wrap" role="group"
+                                                 aria-label="Chọn màu sắc">
+                                                {selectedProduct.colors.map((color) => (
+                                                    <button
+                                                        key={color.id}
+                                                        type="button"
+                                                        className={`btn me-2 mb-2 ${selectedColor === color.id ? "btn-primary" : "btn-outline-dark"}`}
+                                                        onClick={() => setSelectedColor(color.id)}
+                                                    >
+                                                        {color.name}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        <div className="d-flex align-items-center mb-4">
+                                            <p className="fw-bold mb-0">Số lượng:</p>
+                                            <div className="ms-3 quantity buttons_added">
+                                                <input type="button" value="-"
+                                                       className="minus button is-form"
+                                                       style={{width: '20px', marginRight: '-8px'}}
+                                                       onClick={handleDecrement}/>
+                                                <input
+                                                    type="number"
+                                                    id="quantity"
+                                                    className="input-text qty text mx-2"
+                                                    step="1"
+                                                    min="1"
+                                                    max="9999"
+                                                    name="quantity"
+                                                    value={selectedQuantity}
+                                                    title="Số lượng"
+                                                    inputMode="numeric"
+                                                    onChange={handleChange}
+                                                    style={{width: '60px', textAlign: 'center'}}
+                                                />
+                                                <input type="button" value="+"
+                                                       className="plus button is-form"
+                                                       style={{
+                                                           width: '20px',
+                                                           textAlign: 'center',
+                                                           padding: 0,
+                                                           marginLeft: '-8px'
+                                                       }}
+                                                       onClick={handleIncrement}/>
+                                            </div>
+                                        </div>
+                                        <div className="card-footer d-flex justify-content-center">
+                                            <button className="custom-button-pl" onClick={(e) => {
+                                                e.stopPropagation();
+                                                if (currentUser != null) {
+                                                    if (selectedSize != null && selectedColor != null) {
+                                                        handleAddToCart(selectedProduct, selectedSize, selectedColor, selectedQuantity);
+                                                    } else {
+                                                        alert("Bạn hãy chọn đầy đủ kích thước và màu sắc");
+                                                    }
+                                                } else {
+                                                    alert("Bạn phải đăng nhập");
+
+                                                }
+                                            }}>Thêm
+                                            </button>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
                         </div>
                     );
                 })}
