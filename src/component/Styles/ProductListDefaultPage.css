@@ -22,4 +22,10 @@
         padding: 15px;
     }
 }
+.error-mess {
+    font-size: 14px;
+    font-weight: 500;
+    color: #dc3545;
+    text-align: center;
+}
 

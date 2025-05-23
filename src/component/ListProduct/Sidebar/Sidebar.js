@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { MDBContainer, MDBListGroup, MDBListGroupItem, MDBRadio } from 'mdb-react-ui-kit';
 import '../../Styles/Sidebar.css';
+import {useTranslation} from "react-i18next";
 
 const SidebarItem = ({ label, itemKey, selectedItem, expandedItem, onItemClick, radioValues, onRadioChange }) => {
     const [expandedSubItems, setExpandedSubItems] = useState({
@@ -11,6 +12,7 @@ const SidebarItem = ({ label, itemKey, selectedItem, expandedItem, onItemClick, 
     });
 
     const childRef = useRef(null);
+    const { t } = useTranslation();
 
     useEffect(() => {
         const childElement = childRef.current;
@@ -41,7 +43,7 @@ const SidebarItem = ({ label, itemKey, selectedItem, expandedItem, onItemClick, 
                 </Link>
                 <div ref={childRef} className={`child-item ${expandedItem === itemKey ? 'expand' : ''}`}>
                     <div className="sub-item-box">
-                        <div className="sub-item-heading" onClick={() => handleSubItemClick('price')}>Giá tiền</div>
+                        <div className="sub-item-heading" onClick={() => handleSubItemClick('price')}>{t('price')}</div>
                         {expandedSubItems.price && (
                             <>
                                 <MDBRadio
@@ -64,7 +66,7 @@ const SidebarItem = ({ label, itemKey, selectedItem, expandedItem, onItemClick, 
                         )}
                     </div>
                     <div className="sub-item-box">
-                        <div className="sub-item-heading" onClick={() => handleSubItemClick('size')}>Kích thước</div>
+                        <div className="sub-item-heading" onClick={() => handleSubItemClick('size')}>{t('size')}</div>
                         {expandedSubItems.size && (
                             <>
                                 <MDBRadio
@@ -126,6 +128,8 @@ const SidebarItem = ({ label, itemKey, selectedItem, expandedItem, onItemClick, 
 const Sidebar = ({ onFilterChange }) => {
     const [selectedItem, setSelectedItem] = useState(null);
     const [expandedItem, setExpandedItem] = useState(null);
+    const { t } = useTranslation();
+
     const [radioValues, setRadioValues] = useState({
         nike: { price: '', size: '', gender: '' },
         adidas: { price: '', size: '', gender: '' },

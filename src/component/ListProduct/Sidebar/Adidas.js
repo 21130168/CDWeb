@@ -113,8 +113,8 @@ const Adidas = () => {
                             img={product.img}
                             price={product.price}
                             gender={product.gender}
-                            size={product.size}
-                            tint={product.tint}
+                            size={product.sizes}
+                            color={product.colors}
                             index={index}
                             sizeFilterChanged={sizeFilterChanged}
                             priceFilterChanged={priceFilterChanged}
@@ -144,6 +144,7 @@ const Product = ({ id, name, img, des, price, size, gender, tint, index, sizeFil
     const currentUser = useSelector(state => state.currentUser);
     const [buttonColors, setButtonColors] = useState({});
 
+    const [message, setMessage] = useState("");
 
 
 
@@ -168,29 +169,28 @@ const Product = ({ id, name, img, des, price, size, gender, tint, index, sizeFil
         setShowPopup(true);
 
     }
-    const [selectedColor, setSelectedColor] = useState(
-        localStorage.getItem("selectedColor") || null
-    );
+    const [selectedColor, setSelectedColor] = useState(null);
+
     useEffect(() => {
-        localStorage.setItem("selectedColor", selectedColor);
+        if (selectedColor) {
+            localStorage.setItem("selectedColor", JSON.stringify(selectedColor));
+        }
     }, [selectedColor]);
 
-    const [selectedSize, setSelectedSize] = useState(
-        localStorage.getItem("selectedSize") || null
-    );
+    const [selectedSize, setSelectedSize] = useState(null);
     useEffect(() => {
-        localStorage.setItem("selectedSize", selectedSize);
+        if (selectedSize) {
+            localStorage.setItem("selectedSize", JSON.stringify(selectedSize));
+        }
     }, [selectedSize]);
-    const handleColorClick = (tint) => {
-        setSelectedColor(tint);
+    const handleColorClick = (colorObj) => {
+        setSelectedColor(colorObj);
     };
-    const handleColorClickSize = (size) => {
-        setSelectedSize(size);
+    const handleColorClickSize = (sizeObj) => {
+        setSelectedSize(sizeObj);
     };
 
-    useEffect(() => {
-        localStorage.setItem("selectedSize", selectedSize);
-    }, [selectedSize]);
+
     const [selectedQuantity, setQuantity] = useState(() => {
         const savedQuantity = localStorage.getItem('selectedQuantity');
         return savedQuantity ? parseInt(savedQuantity, 10) : 1;
@@ -212,41 +212,54 @@ const Product = ({ id, name, img, des, price, size, gender, tint, index, sizeFil
         setQuantity(value);
     };
     const handleAddToCart = async () => {
-        const product = {
-            id,
-            name,
-            img,
-            des,
-            price,
-            size: selectedSize,
-            color: selectedColor,
-            quantity: selectedQuantity
-        };
-        dispatch(addCart({
-            id,
-            name,
-            img,
-            des,
-            price,
-            size: selectedSize,
-            color: selectedColor,
-            quantity: selectedQuantity
-        }));
-        try {
-            const response = await axios.post('http://localhost:5000/api/cart/add', {
-                username: currentUser.username,
-                product
-            });
+        if (selectedColor !== null && selectedSize !== null) {
+            const product = {
+                id,
+                name,
+                img,
+                price,
+                size: selectedSize,
+                color: selectedColor,
+                quantity: selectedQuantity
+            };
+            dispatch(addCart(product));
+            const token = localStorage.getItem("jwtToken"); // hoặc từ redux store nếu có
+            const user = JSON.parse(sessionStorage.getItem("currentUser")); // chứa userId
 
-            if (response.status === 200) {
-                console.log('Thêm sản phẩm vào giỏ hàng thành công');
-                // Các xử lý khác nếu cần
-            } else {
-                console.error('Thêm sản phẩm vào giỏ hàng thất bại');
+            const requestBody = {
+                productId: product.id,
+                sizeId: selectedSize.id,    // đảm bảo selectedSize là object { id, name }
+                colorId: selectedColor.id,  // tương tự, { id, name }
+                quantity: selectedQuantity,
+                userId: user.id             // hoặc user.userId tuỳ backend
+            };
+            try {
+                const response = await fetch("http://localhost:8080/api/cart/add", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (response.ok) {
+                    alert("Đã thêm sản phẩm vào giỏ hàng!");
+                } else {
+                    alert("Không thể thêm sản phẩm vào giỏ hàng!");
+                }
+            }  catch (error) {
+                console.error("Lỗi khi thêm vào giỏ hàng:", error);
+                alert("Đã xảy ra lỗi.");
             }
-        } catch (error) {
-            console.error('Lỗi khi thêm sản phẩm vào giỏ hàng:', error);
+            alert("Đã thêm sản phẩm vào giỏ hàng");
+
+        }else {
+
+
         }
+
+
     };
     return (
         <>
