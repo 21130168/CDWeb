@@ -37,6 +37,7 @@ const Navbar = () => {
     const [isDark, setIsDark] = useState(false);
 
     const currentUser = useSelector(state => state.currentUser);
+    const [currentLang, setCurrentLang] = useState(i18n.language || "vi");
     const logoutFunction = () => {
         dispatch(logout());
         navigate('/');
@@ -89,6 +90,24 @@ const Navbar = () => {
 
 
 
+    const handleLanguageChange = (lang) => {
+        i18n.changeLanguage(lang);
+        setCurrentLang(lang);
+    };
+
+    const getFlagUrl = (lang) => {
+        switch (lang) {
+            case "en":
+                return "https://flagcdn.com/w40/us.png";
+            case "vi":
+                return "https://flagcdn.com/w40/vn.png";
+            default:
+                return "https://flagcdn.com/w40/us.png";
+        }
+    };
+
+
+
 
     return (
         <div className="shadow-1-secondary" style={{marginBottom: '89px'}}>
@@ -123,51 +142,80 @@ const Navbar = () => {
                                             style={{
                                                 backgroundColor: 'rgba(0, 0, 0, 0.4)',
                                                 zIndex: 1050,
-                                                paddingTop: '100px',
+                                                paddingTop: window.innerWidth < 576 ? '50px' : '100px',
                                             }}
                                         >
-                                            <form className="d-flex position-relative w-50 mt-3"
-                                                  role="search"
-                                                  onSubmit={handleSubmit}
-                                                  style={{
-                                                      backgroundColor: '#fff',
-                                                      padding: '20px',
-                                                      borderRadius: '10px',
-                                                      boxShadow: '5px 15px 30px'
-                                                  }}>
-                                                <input className="form-control"
-                                                       type="search"
-                                                       placeholder="Search"
-                                                       aria-label="Search"
-                                                       value={query}
-                                                       onChange={handleInputChange}
-                                                       autoFocus
-                                                       style={{transition: 'width 0.3s ease-in-out'}}/>
-                                                <button className="btn btn-primary" type="submit"
-                                                        style={{width: '40px', marginLeft: '10px'}}>
-                                                    <i className="fa fa-search fa-lg d-flex justify-content-center"></i>
+                                            <form
+                                                className="d-flex position-relative mt-3"
+                                                role="search"
+                                                onSubmit={handleSubmit}
+                                                style={{
+                                                    backgroundColor: '#fff',
+                                                    padding: '20px',
+                                                    borderRadius: '10px',
+                                                    boxShadow: '5px 15px 30px',
+                                                    width: window.innerWidth < 576 ? '90%' : '50%',
+                                                    maxWidth: '450px',
+                                                }}
+                                            >
+                                                <input
+                                                    className="form-control"
+                                                    type="search"
+                                                    placeholder="Search"
+                                                    aria-label="Search"
+                                                    value={query}
+                                                    onChange={handleInputChange}
+                                                    autoFocus
+                                                    style={{
+                                                        flexGrow: 1,
+                                                        minWidth: 0,
+                                                        fontSize: '1rem',
+                                                        padding: '8px 12px',
+                                                        transition: 'width 0.3s ease-in-out',
+                                                    }}
+                                                />
+                                                <button
+                                                    className="btn btn-primary"
+                                                    type="submit"
+                                                    style={{
+                                                        width: '40px',
+                                                        marginLeft: '8px',
+                                                        flexShrink: 0,
+                                                    }}
+                                                >
+                                                    <i className="fa fa-search fa-lg"></i>
                                                 </button>
-                                                <button type="button"
-                                                        className="btn btn-secondary"
-                                                        onClick={handleClose}
-                                                        style={{width: '40px', marginLeft: '10px'}}>
-                                                    <i className="fa fa-times fa-lg d-flex justify-content-center"></i>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-secondary"
+                                                    onClick={handleClose}
+                                                    style={{
+                                                        width: '40px',
+                                                        marginLeft: '8px',
+                                                        flexShrink: 0,
+                                                    }}
+                                                >
+                                                    <i className="fa fa-times fa-lg"></i>
                                                 </button>
                                             </form>
+
                                         </div>
                                     )}
                                     {!showSearch && (
                                         <button type="button"
                                                 className="bg-white"
                                                 onClick={toggleSearch}
-                                                style={{width: '40px', border: 'none'}}>
+                                                style={{
+                                                    width: '40px',
+                                                    border: 'none',
+                                                }}>
                                             <i className="fa fa-search fa-lg d-flex justify-content-center mb-3 "></i>
                                         </button>
                                     )}
                                 </>
 
 
-                                <li className="nav-item dropdown d-none d-md-block text-black"
+                                <li className="nav-item dropdown text-black"
                                     style={{listStyle: 'none'}}>
                                     <a
                                         data-mdb-dropdown-init=""
@@ -215,55 +263,56 @@ const Navbar = () => {
                                         )}
                                     </ul>
                                 </li>
-                                <li style={{listStyle: 'none'}}>
-                                    <div className="position-relative d-inline-block, me-3">
-                                        <i className="fa fa-heart fa-lg  mt-3 ms-2 d-inline-flex"
-                                           style={{color: 'red'}}></i>
-                                        <p style={{
-                                            position: "absolute",
-                                            top: '0',
-                                            left: '50%',
-                                            transform: 'translate(-50%, -50%)',
-                                            margin: '10px 0 0 20px',
-                                            fontWeight: 'bold',
-                                            color: "black",
-                                            fontSize: '16px',
-                                        }}>
-                                            1
-                                        </p>
-
-                                    </div>
-
-                                </li>
 
 
-                                <div className="d-flex align-items-center" >
+                                <div className="dropdown ms-1" style={{marginRight: '-60px'}}>
                                     <button
+                                        className="btn btn-link dropdown-toggle p-0"
                                         type="button"
-                                        className="btn btn-link p-0 me-1"
-                                        onClick={() => i18n.changeLanguage("vi")}
-                                        title="Tiếng Việt"
+                                        id="languageDropdown"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false"
                                     >
                                         <img
-                                            src="https://flagcdn.com/w40/vn.png"
-                                            alt="Vietnam Flag"
+                                            src={getFlagUrl(currentLang)}
+                                            alt="Current Language"
                                             width="30"
                                             height="22"
                                         />
                                     </button>
-                                    <button
-                                        type="button"
-                                        className="btn btn-link p-0"
-                                        onClick={() => i18n.changeLanguage("en")}
-                                        title="English"
-                                    >
-                                        <img
-                                            src="https://flagcdn.com/w40/us.png"
-                                            alt="English Flag"
-                                            width="30"
-                                            height="22"
-                                        />
-                                    </button>
+
+                                    <ul className="dropdown-menu" aria-labelledby="languageDropdown">
+                                        <li>
+                                            <button
+                                                className="dropdown-item d-flex align-items-center"
+                                                onClick={() => handleLanguageChange("vi")}
+                                            >
+                                                <img
+                                                    src="https://flagcdn.com/w40/vn.png"
+                                                    alt="Vietnamese"
+                                                    width="30"
+                                                    height="22"
+                                                    className="me-2"
+                                                />
+                                                Tiếng Việt
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button
+                                                className="dropdown-item d-flex align-items-center"
+                                                onClick={() => handleLanguageChange("en")}
+                                            >
+                                                <img
+                                                    src="https://flagcdn.com/w40/us.png"
+                                                    alt="English"
+                                                    width="30"
+                                                    height="22"
+                                                    className="me-2"
+                                                />
+                                                English
+                                            </button>
+                                        </li>
+                                    </ul>
                                 </div>
 
 
@@ -280,7 +329,7 @@ const Navbar = () => {
 
 
                         <ul className="navbar-nav mx-auto mb-2 mb-lg-0" onClick={() => window.scrollTo(0, 0)}>
-                            <li className="nav-item">
+                            <li className="nav-item flex-nowrap">
                                 <Link className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
                                       aria-current="page" to="/"
                                       onClick={() => window.scrollTo(0, 0)}>{t("home")}</Link>

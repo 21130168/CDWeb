@@ -21,6 +21,7 @@ import AboutPage from "../component/Policy/AboutPage";
 import Warranty from "../component/Policy/Warranty";
 import Security from "../component/Policy/Security";
 import Rules from "../component/Policy/Rules";
+import FilterPage from "../FilterPage/FilterPage";
 
 
 
@@ -55,6 +56,7 @@ const Router = () => (
             <Route path="warranty" element={<Warranty />} />
             <Route path="security" element={<Security/>} />
             <Route path="rules" element={<Rules/>} />
+            <Route path="filter" element={<FilterPage/>}/>
 
 
 
