@@ -72,3 +72,9 @@
 #quantity{
     width: 50px;
 }
+.error-mess {
+    font-size: 14px;
+    font-weight: 500;
+    color: #dc3545;
+    text-align: center;
+}

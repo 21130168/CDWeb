@@ -56,6 +56,31 @@ i18n.use(initReactI18next).init({
                 numberPhone: 'Number phone',
                 address: 'Address',
                 haveAccount: 'Already have an account?',
+                next: 'Next',
+                previous: 'Previous',
+                price:'Price',
+                all:'All',
+                prices: {
+                    under1m: "Under 1,000,000",
+                    from1to2m: "1,000,000 – 2,000,000",
+                    from2to3m: "2,000,000 – 3,000,000",
+                    above3m: "Above 3,000,000"
+                },
+                size: 'Size',
+                sizes:{
+                    under35:"Under 35",
+                    from35to38:"35 - 38",
+                    from39to42:"39 - 42",
+                    above42:"Above 42",
+
+                },
+                add:"Add",
+                quantity:"Quantity",
+                color:"Color",
+                youMust:'You must',
+                cartEmpty:'Your cart is empty',
+                delete:'Delete',
+                order:'Order',
             },
         },
         vi: {
@@ -111,6 +136,31 @@ i18n.use(initReactI18next).init({
                 numberPhone: 'Số điện thoại',
                 address: 'Địa chỉ',
                 haveAccount: 'Bạn đã có tài khoản?',
+                next: 'Sau',
+                previous: 'Trước',
+                price:'Giá',
+                all:'Tất cả',
+                prices: {
+                    under1m: "Dưới 1.000.000",
+                    from1to2m: "1.000.000 – 2.000.000",
+                    from2to3m: "2.000.000 – 3.000.000",
+                    above3m: "Trên 3.000.000"
+                },
+                size: 'Kích thước',
+                sizes:{
+                    under35:"Dưới 35",
+                    from35to38:"35 - 38",
+                    from39to42:"39 - 42",
+                    above42:"Trên 42",
+
+                },
+                add:"Thêm",
+                quantity:"Số lượng",
+                color:"Màu sắc",
+                youMust:'Bạn phải',
+                cartEmpty:'Giỏ hàng của bạn trống',
+                delete:'Xóa',
+                order:'Đặt hàng',
 
             },
         },

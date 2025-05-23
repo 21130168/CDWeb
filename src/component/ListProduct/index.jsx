@@ -7,7 +7,8 @@ import "../Styles/ProductListDefaultPage.css";
 import {Link} from "react-router-dom";
 import {addCart} from "../../store/Action";
 import axios from "axios";
-import {useDispatch} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
+import {useTranslation} from "react-i18next";
 
 function ProductListDefaultPage() {
     const [products, setProducts] = useState([]);
@@ -15,9 +16,12 @@ function ProductListDefaultPage() {
     const [selectedPriceRange, setSelectedPriceRange] = useState("");
     // const [selectedSize, setSelectedSize] = useState("");
 
+    //add to cart
     const [selectedSize, setSelectedSize] = useState(null);
     const [selectedColor, setSelectedColor] = useState(null);
 
+    const [selectSize, setSelectSize] = useState(null);
+    const [selectColor, setSelectColor] = useState(null);
 
     const [filteredProducts, setFilteredProducts] = useState([]);
 
@@ -27,8 +31,10 @@ function ProductListDefaultPage() {
     const dispatch = useDispatch();
     const [tint, setTint] = useState([]); // hoặc mảng các màu
     const [selectedQuantity, setSelectedQuantity] = useState(1);
-    const currentUser = { id: 1, name: "Test" }; // Giả sử bạn có user đăng nhập
+    const currentUser = useSelector(state => state.currentUser);
 
+    const { t } = useTranslation();
+    const [message, setMessage] = useState("");
 
 
     const handlePopUp = () => {
@@ -39,13 +45,7 @@ function ProductListDefaultPage() {
     };
 
 
-    const handleColorClickSize = (size) => {
-        setSelectedSize(size);
-    };
 
-    const handleColorClick = (color) => {
-        setSelectedColor(color);
-    };
 
     const handleDecrement = () => {
         setSelectedQuantity((prev) => Math.max(1, prev - 1));
@@ -61,49 +61,89 @@ function ProductListDefaultPage() {
             setSelectedQuantity(value);
         }
     };
-    const handleAddToCart =async ({id, name, img, des, price}, selectedSize, selectedColor, selectedQuantity) => {
+    useEffect(() => {
+        if (selectedColor) {
+            localStorage.setItem("selectedColor", JSON.stringify(selectedColor));
+        }
+    }, [selectedColor]);
+    useEffect(() => {
+        if (selectedSize) {
+            localStorage.setItem("selectedSize", JSON.stringify(selectedSize));
+        }
+    }, [selectedSize]);
+    const handleColorClick = (colorObj) => {
+        setSelectedColor(colorObj);
+    };
+    const handleColorClickSize = (sizeObj) => {
+        setSelectedSize(sizeObj);
+    };
+
+    const handleAddToCart =async ({id, name, img,  price}, selectedSize, selectedColor, selectedQuantity) => {
 
         if (selectedColor !== null && selectedSize !== null) {
             const product = {
                 id,
                 name,
                 img,
-                des,
                 price,
                 size: selectedSize,
                 color: selectedColor,
                 quantity: selectedQuantity
             };
-            dispatch(addCart({
-                id, name, img, des, price, size: selectedSize, color: selectedColor, quantity: selectedQuantity
-            }));
+            console.log(selectedSize, product, selectedColor, selectedQuantity);
 
+            dispatch(addCart(product));
+            const token = localStorage.getItem("jwtToken"); // hoặc từ redux store nếu có
+            const user = JSON.parse(sessionStorage.getItem("currentUser")); // chứa userId
+
+            const requestBody = {
+                productId: product.id,
+                sizeId: selectedSize.id,    // đảm bảo selectedSize là object { id, name }
+                colorId: selectedColor.id,  // tương tự, { id, name }
+                quantity: selectedQuantity,
+                userId: user.id             // hoặc user.userId tuỳ backend
+            };
             try {
-                const response = await axios.post('http://localhost:8080/api/cart/add', {
-                    username: currentUser.username,
-                    product
+                const response = await fetch("http://localhost:8080/api/cart/add", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify(requestBody)
                 });
 
-                if (response.status === 200) {
-                    console.log('Thêm sản phẩm vào giỏ hàng thành công');
-                    // Các xử lý khác nếu cần
+                if (response.ok) {
+
+                    alert("Đã thêm sản phẩm vào giỏ hàng");
                 } else {
-                    console.error('Thêm sản phẩm vào giỏ hàng thất bại');
+                    alert("Không thể thêm sản phẩm vào giỏ hàng!");
                 }
             } catch (error) {
-                console.error('Lỗi khi thêm sản phẩm vào giỏ hàng:', error);
+                console.error("Lỗi khi thêm vào giỏ hàng:", error);
+                alert("Đã xảy ra lỗi.");
             }
+
+
 
             alert("Đã thêm sản phẩm vào giỏ hàng");
 
 
         } else {
-            alert("Vui lòng chọn đầy đủ kích thước, màu sắc và số lượng trước khi thêm vào giỏ hàng");
+
+
         }
 
     };
 
 
+
+
+    useEffect(() => {
+        if (selectedColor && selectedSize) {
+            setMessage("");
+        }
+    }, [selectedColor, selectedSize]);
 
 
     useEffect(() => {
@@ -141,10 +181,10 @@ function ProductListDefaultPage() {
         }
 
         // 3. Size
-        if (selectedSize) {
+        if (selectSize) {
             filtered = filtered.filter((p) =>
                 p.sizes.some(({value}) => {
-                    switch (selectedSize) {
+                    switch (selectSize) {
                         case "under35":
                             return value < 35;
                         case "35-38":
@@ -161,7 +201,7 @@ function ProductListDefaultPage() {
         }
 
         setFilteredProducts(filtered);
-    }, [products, selectedCategory, selectedPriceRange, selectedSize]);
+    }, [products, selectedCategory, selectedPriceRange, selectSize]);
 
 
     return (
@@ -173,13 +213,13 @@ function ProductListDefaultPage() {
                     <MDBCol md="3">
                         <div className="filter-sidebar">
                             {/* CATEGORY */}
-                            <h5 className="mb-3 mt-2 fw-bold">Danh mục</h5>
+                            <h5 className="mb-3 mt-2 fw-bold">{t('category')}</h5>
                             <select
                                 className="form-select mb-4"
                                 value={selectedCategory}
                                 onChange={(e) => setSelectedCategory(e.target.value)}
                             >
-                                <option value="">Tất cả</option>
+                                <option value="">{t('all')}</option>
                                 <option value="Nike">Nike</option>
                                 <option value="Adidas">Adidas</option>
                                 <option value="Bitis">Bitis</option>
@@ -187,14 +227,14 @@ function ProductListDefaultPage() {
                             </select>
 
                             {/* PRICE */}
-                            <h5 className="mb-3 fw-bold">Khoảng giá</h5>
+                            <h5 className="mb-3 fw-bold">{t('price')}</h5>
                             <div className="d-flex flex-column mb-4" onClick={() => window.scrollTo(0, 0)}>
                                 {[
-                                    {v: "", label: "Tất cả"},
-                                    {v: "under1m", label: "Dưới 1.000.000"},
-                                    {v: "1m-2m", label: "1.000.000 – 2.000.000"},
-                                    {v: "2m-3m", label: "2.000.000 – 3.000.000"},
-                                    {v: "above3m", label: "Trên 3.000.000"},
+                                    {v: "", label: t('all')},
+                                    { v: "under1m", label: t('prices.under1m') },
+                                    { v: "1m-2m", label: t('prices.from1to2m') },
+                                    { v: "2m-3m", label: t('prices.from2to3m') },
+                                    { v: "above3m", label: t('prices.above3m') },
                                 ].map(({v, label}) => (
                                     <label key={v} className="form-check mb-2">
                                         <input
@@ -211,14 +251,14 @@ function ProductListDefaultPage() {
                             </div>
 
                             {/* SIZE */}
-                            <h5 className="mb-3 fw-bold">Size</h5>
+                            <h5 className="mb-3 fw-bold">{t('size')}</h5>
                             <div className="d-flex flex-column" onClick={() => window.scrollTo(0, 0)}>
                                 {[
-                                    {v: "", label: "Tất cả"},
-                                    {v: "under35", label: "Dưới 35"},
-                                    {v: "35-38", label: "35 – 38"},
-                                    {v: "39-42", label: "39 – 42"},
-                                    {v: "above42", label: "Trên 42"},
+                                    {v: "", label: t('all')},
+                                    {v: "under35", label: t('sizes.under35') },
+                                    {v: "35-38", label: t('sizes.from35to38')},
+                                    {v: "39-42", label: t('sizes.from39to42')},
+                                    {v: "above42", label: t('sizes.above42')},
                                 ].map(({v, label}) => (
                                     <label key={v} className="form-check mb-2">
                                         <input
@@ -226,8 +266,8 @@ function ProductListDefaultPage() {
                                             className="form-check-input me-2"
                                             name="sizes"
                                             value={v}
-                                            checked={selectedSize === v}
-                                            onChange={(e) => setSelectedSize(e.target.value)}
+                                            checked={selectSize === v}
+                                            onChange={(e) => setSelectSize(e.target.value)}
                                         />
                                         {label}
                                     </label>
@@ -248,9 +288,9 @@ function ProductListDefaultPage() {
                                             <Link to={`/product/${p.id}`}><img src={p.img} alt={p.name}
                                                                                className="img-fluid mb-3"/></Link>
                                             <h6 className="fw-bold" style={{fontSize: '14px'}}>{p.name}</h6>
-                                            <p className="mb-1">Giá: {p.price.toLocaleString()} ₫</p>
-                                            <p className="mb-1">Danh mục: {p.category.category}</p>
-                                            <p className="mb-0">Size: {p.sizes.map(size => size.value).join(", ")}</p>
+                                            <p className="mb-1">{t('price')}: {p.price.toLocaleString()} ₫</p>
+                                            <p className="mb-1">{t('category')}: {p.category.category}</p>
+                                            <p className="mb-0">{t('size')}: {p.sizes.map(size => size.value).join(", ")}</p>
                                             <hr/>
                                             <div className="d-flex justify-content-center"
                                                  style={{marginBottom: '-20px', marginTop: '-10px'}}>
@@ -261,9 +301,10 @@ function ProductListDefaultPage() {
                                                             setShowPopup(true);
                                                             setSelectedSize(null);   // reset size và màu khi mở popup
                                                             setSelectedColor(null);
+                                                            setMessage("");
                                                         }}
                                                 >
-                                                    Thêm
+                                                    {t('add')}
                                                 </button>
                                             </div>
                                         </div>
@@ -296,13 +337,13 @@ function ProductListDefaultPage() {
                                     &times;
                                 </button>
                                 <div className="d-flex align-items-center mb-3">
-                                    <p className="fw-bold mb-0">Chọn Size:</p>
+                                    <p className="fw-bold mb-0">{t('size')}: </p>
                                     <div className="ms-3 d-flex flex-wrap" role="group" aria-label="Chọn kích thước">
                                         {selectedProduct.sizes.map((size) => (
                                             <button
                                                 key={size.id}
-                                                onClick={() => setSelectedSize(size.id)}
-                                                className={`btn me-2 mb-2 ${selectedSize === size.id ? "btn-primary" : "btn-outline-dark"}`}
+                                                onClick={() => handleColorClickSize(size)}
+                                                className={`btn me-2 mb-2 ${selectedSize?.id === size.id ? "btn-primary" : "btn-outline-dark"}`}
                                             >
                                                 {size.value}
                                             </button>
@@ -312,14 +353,14 @@ function ProductListDefaultPage() {
 
                                 {/* Chọn Màu sắc */}
                                 <div className="d-flex align-items-center mb-3">
-                                    <p className="fw-bold mb-0">Màu sắc:</p>
+                                    <p className="fw-bold mb-0">{t('color')}: </p>
                                     <div className="ms-3 d-flex flex-wrap" role="group" aria-label="Chọn màu sắc">
                                         {selectedProduct.colors.map((color) => (
                                             <button
                                                 key={color.id}
                                                 type="button"
-                                                className={`btn me-2 mb-2 ${selectedColor === color.id ? "btn-primary" : "btn-outline-dark"}`}
-                                                onClick={() => setSelectedColor(color.id)}
+                                                className={`btn me-2 mb-2 ${selectedColor?.id === color.id ? "btn-primary" : "btn-outline-dark"}`}
+                                                onClick={() => handleColorClick(color)}
                                             >
                                                 {color.name}
                                             </button>
@@ -329,7 +370,7 @@ function ProductListDefaultPage() {
 
                                 {/* Chọn Số lượng */}
                                 <div className="d-flex align-items-center mb-4">
-                                    <p className="fw-bold mb-0">Số lượng:</p>
+                                    <p className="fw-bold mb-0">{t('quantity')}: </p>
                                     <div className="ms-3 quantity buttons_added">
                                         <input type="button" value="-" className="minus button is-form"
                                                style={{width: '20px', marginRight: '-8px'}}
@@ -360,23 +401,26 @@ function ProductListDefaultPage() {
                                 </div>
 
                                 {/* Footer với nút Thêm và Đóng */}
-                                <div className="card-footer d-flex justify-content-center">
-                                    <button
-                                        className="custom-button-pl" style={{marginBottom: '-10px'}}
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            if (currentUser != null) {
-                                                if (selectedSize != null && selectedColor != null) {
-                                                    handleAddToCart(selectedProduct, selectedSize, selectedColor, selectedQuantity);
-                                                } else {
-                                                    alert("Bạn hãy chọn đầy đủ kích thước và màu sắc");
-                                                }
-                                            } else {
-                                                alert("Bạn phải đăng nhập");
+                                <div className="card-footer d-flex flex-column align-items-center">
+                                    {message && (
+                                        <span className="error-mess text-danger mb-2 text-center">
+                                                    {message}
+                                                </span>
+                                    )}
+                                    <button className="custom-button-pl" onClick={(e) => {
+                                        e.stopPropagation();
+                                        if (currentUser != null) {
+                                            if (selectedSize != null && selectedColor != null) {
 
-                                            }}}
-                                    >
-                                        Thêm
+                                                handleAddToCart(selectedProduct, selectedSize, selectedColor, selectedQuantity);
+                                            } else {
+                                                setMessage("Bạn phải chọn màu sắc và kích thước !");
+                                            }
+                                        } else {
+                                            setMessage("Bạn phải đăng nhập !");
+                                        }
+                                    }}>
+                                        {t('add')}
                                     </button>
                                 </div>
 

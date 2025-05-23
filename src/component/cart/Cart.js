@@ -9,6 +9,7 @@ import Footers from "../Footer/Footers";
 import "../Styles/CartInfo.css";
 import axios from "axios";
 import { useNavigate } from 'react-router-dom';
+import {useTranslation} from "react-i18next";
 
 const loadCart=()=>{
     return JSON.parse(localStorage.getItem('cart'))??[];
@@ -22,6 +23,8 @@ const Cart = () => {
     const cart = useSelector(state => state.cart);
     const currentUser = useSelector(state => state.currentUser);
     const navigate = useNavigate();
+    const { t } = useTranslation();
+
     if(currentUser == null){
         return (
         <div className="page-wrapper">
@@ -29,7 +32,7 @@ const Cart = () => {
             <div className="" style={{marginTop: '110px'}}>
                 <MDBContainer className=""  >
                     <MDBRow className="">
-                        <p>Bạn phải <Link to="/login">Đăng nhập </Link></p>
+                        <p>{t('youMust')}<Link to="/login">{t('login')}</Link></p>
                     </MDBRow>
                 </MDBContainer>
             </div>
@@ -156,7 +159,7 @@ const Cart = () => {
             <MDBContainer className="my-5">
                 <MDBRow className="" style={{marginTop:'130px'}}>
                     {productsOfCart.length === 0 ? (
-                        <p>Giỏ hàng của bạn trống</p>
+                        <p>{t('cartEmpty')}</p>
                     ) : (
                         productsOfCart.map(product => {
                                 const totalPrice = product.price * product.quantity;
@@ -173,9 +176,9 @@ const Cart = () => {
                                             <MDBCardTitle className="fs-6 fw-bold pe-2">{product.name}</MDBCardTitle>
                                             {/*<MDBCardText className="truncate-description">{product.des}</MDBCardText>*/}
                                             <div className="detail-product">
-                                                <p>Màu sắc: {product.color.name}</p>
-                                                <p>Giá: {formattedPrice}</p>
-                                                <p>Kích thước: {product.size.value}</p>
+                                                <p>{t('color')}: {product.color.name}</p>
+                                                <p>{t('price')}: {formattedPrice}</p>
+                                                <p>{t('size')}: {product.size.value}</p>
 
                                             </div>
                                             <div className="container-quantity mt-lg-1">
@@ -198,13 +201,13 @@ const Cart = () => {
                                                     className="custom-button-remove"
                                                     onClick={() => handleRemoveFromCart(product)}
                                                 >
-                                                    Xóa
+                                                    {t('delete')}
                                                 </button>
                                                 <button
                                                     className="custom-button-order"
                                                     onClick={() => handleOrder(product)}
                                                 >
-                                                    Đặt hàng
+                                                    {t('order')}
                                                 </button>
                                             </div>
 

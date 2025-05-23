@@ -8,6 +8,8 @@ import Navbar from "./navbar";
 import Footers from "../Footer/Footers";
 import flicker from "../Styles/flicker.css";
 import axios from "axios";
+import {useTranslation} from "react-i18next";
+
 
 const Products = ({product}) => {
     const [productList, setProductList] = useState([]);
@@ -21,7 +23,9 @@ const Products = ({product}) => {
     const cart = useSelector(state => state.cart);
     const currentUser = useSelector(state => state.currentUser);
     const [buttonColors, setButtonColors] = useState({});
+    const [message, setMessage] = useState("");
 
+    const { t } = useTranslation();
 
     useEffect(() => {
         axios.get("http://localhost:8080/api/product")
@@ -33,11 +37,11 @@ const Products = ({product}) => {
             });
     }, []);
 
-
     if(currentUser != null){
 
         const productsOfCart = cart.products;
     }
+
     useEffect(() => {
         // Lấy màu sắc từ localStorage khi component được render
         const storedColors = JSON.parse(localStorage.getItem('buttonColors')) || {};
@@ -64,44 +68,59 @@ const Products = ({product}) => {
 
 
     const [isAddedToCart, setIsAddedToCart] = useState(false);
-    const handleAddToCart =async ({id, name, img, des, price}, selectedSize, selectedColor, selectedQuantity) => {
+    const handleAddToCart =async ({id, name, img, price}, selectedSize, selectedColor, selectedQuantity) => {
 
+        console.log(message);
         if (selectedColor !== null && selectedSize !== null) {
             const product = {
                 id,
                 name,
                 img,
-                des,
                 price,
                 size: selectedSize,
                 color: selectedColor,
                 quantity: selectedQuantity
             };
-            dispatch(addCart({
-                id, name, img, des, price, size: selectedSize, color: selectedColor, quantity: selectedQuantity
-            }));
+            dispatch(addCart(product));
+            const token = localStorage.getItem("jwtToken"); // hoặc từ redux store nếu có
+            const user = JSON.parse(sessionStorage.getItem("currentUser")); // chứa userId
+
+            const requestBody = {
+                productId: product.id,
+                sizeId: selectedSize.id,    // đảm bảo selectedSize là object { id, name }
+                colorId: selectedColor.id,  // tương tự, { id, name }
+                quantity: selectedQuantity,
+                userId: user.id             // hoặc user.userId tuỳ backend
+            };
+            console.log(selectedSize, product, selectedColor, selectedQuantity);
 
             try {
-                const response = await axios.post('http://localhost:8080/api/cart/add', {
-                    username: currentUser.username,
-                    product
+                const response = await fetch("http://localhost:8080/api/cart/add", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify(requestBody)
                 });
 
-                if (response.status === 200) {
-                    console.log('Thêm sản phẩm vào giỏ hàng thành công');
-                    // Các xử lý khác nếu cần
+                if (response.ok) {
+                    alert("Đã thêm sản phẩm vào giỏ hàng!");
                 } else {
-                    console.error('Thêm sản phẩm vào giỏ hàng thất bại');
+                    alert("Không thể thêm sản phẩm vào giỏ hàng!");
                 }
             } catch (error) {
-                console.error('Lỗi khi thêm sản phẩm vào giỏ hàng:', error);
+                console.error("Lỗi khi thêm vào giỏ hàng:", error);
+                alert("Đã xảy ra lỗi.");
             }
+
 
             alert("Đã thêm sản phẩm vào giỏ hàng");
 
 
         } else {
-            alert("Vui lòng chọn đầy đủ kích thước, màu sắc và số lượng trước khi thêm vào giỏ hàng");
+
+
         }
 
     };
@@ -159,29 +178,29 @@ const Products = ({product}) => {
         setSelectedColor(null);
         setQuantity(1);
     }
-    const [selectedColor, setSelectedColor] = useState(
-        localStorage.getItem("selectedColor") || null
-    );
+    const [selectedColor, setSelectedColor] = useState(null);
+
     useEffect(() => {
-        localStorage.setItem("selectedColor", selectedColor);
+        if (selectedColor) {
+            localStorage.setItem("selectedColor", JSON.stringify(selectedColor));
+        }
     }, [selectedColor]);
 
-    const [selectedSize, setSelectedSize] = useState(
-        localStorage.getItem("selectedSize") || null
-    );
-    useEffect(() => {
-        localStorage.setItem("selectedSize", selectedSize);
-    }, [selectedSize]);
-    const handleColorClick = (tint) => {
-        setSelectedColor(tint);
-    };
-    const handleColorClickSize = (size) => {
-        setSelectedSize(size);
-    };
+    const [selectedSize, setSelectedSize] = useState(null);
 
     useEffect(() => {
-        localStorage.setItem("selectedSize", selectedSize);
+        if (selectedSize) {
+            localStorage.setItem("selectedSize", JSON.stringify(selectedSize));
+        }
     }, [selectedSize]);
+    const handleColorClick = (colorObj) => {
+        setSelectedColor(colorObj);
+    };
+    const handleColorClickSize = (sizeObj) => {
+        setSelectedSize(sizeObj);
+    };
+
+
     const [selectedQuantity, setQuantity] = useState(() => {
         const savedQuantity = localStorage.getItem('selectedQuantity');
         return savedQuantity ? parseInt(savedQuantity, 10) : 1;
@@ -202,6 +221,12 @@ const Products = ({product}) => {
         const value = Math.max(1, Math.min(parseInt(event.target.value, 10) || 1, 9999));
         setQuantity(value);
     };
+
+    useEffect(() => {
+        if (selectedColor && selectedSize) {
+            setMessage("");
+        }
+    }, [selectedColor, selectedSize]);
 
     return (
         <div>
@@ -248,7 +273,7 @@ const Products = ({product}) => {
                                                     // handleRemoveFromCart(product.id);
                                                 }}>
                                                 <i className="fa fa-cart-plus me-2" aria-hidden="true"></i>
-                                                {inCart ? 'Xóa' : 'Thêm'}
+                                                {inCart ? 'Xóa' : t('add')}
                                             </button>
                                         </div>
                                     </div>
@@ -276,14 +301,14 @@ const Products = ({product}) => {
                                             &times;
                                         </button>
                                         <div className="d-flex align-items-center mb-3">
-                                            <p className="fw-bold mb-0">Chọn Size:</p>
+                                            <p className="fw-bold mb-0">{t('size')}:</p>
                                             <div className="ms-3 d-flex flex-wrap" role="group"
                                                  aria-label="Chọn kích thước">
                                                 {selectedProduct.sizes.map((size) => (
                                                     <button
                                                         key={size.id}
-                                                        onClick={() => setSelectedSize(size.id)}
-                                                        className={`btn me-2 mb-2 ${selectedSize === size.id ? "btn-primary" : "btn-outline-dark"}`}
+                                                        onClick={() => handleColorClickSize(size)}
+                                                        className={`btn me-2 mb-2 ${selectedSize?.id === size.id ? "btn-primary" : "btn-outline-dark"}`}
                                                     >
                                                         {size.value}
                                                     </button>
@@ -293,15 +318,15 @@ const Products = ({product}) => {
 
                                         {/* Chọn Màu sắc */}
                                         <div className="d-flex align-items-center mb-3">
-                                            <p className="fw-bold mb-0">Màu sắc:</p>
+                                            <p className="fw-bold mb-0">{t('color')}</p>
                                             <div className="ms-3 d-flex flex-wrap" role="group"
                                                  aria-label="Chọn màu sắc">
                                                 {selectedProduct.colors.map((color) => (
                                                     <button
                                                         key={color.id}
                                                         type="button"
-                                                        className={`btn me-2 mb-2 ${selectedColor === color.id ? "btn-primary" : "btn-outline-dark"}`}
-                                                        onClick={() => setSelectedColor(color.id)}
+                                                        className={`btn me-2 mb-2 ${selectedColor?.id === color.id ? "btn-primary" : "btn-outline-dark"}`}
+                                                        onClick={() => handleColorClick(color)}
                                                     >
                                                         {color.name}
                                                     </button>
@@ -309,7 +334,7 @@ const Products = ({product}) => {
                                             </div>
                                         </div>
                                         <div className="d-flex align-items-center mb-4">
-                                            <p className="fw-bold mb-0">Số lượng:</p>
+                                            <p className="fw-bold mb-0">{t('quantity')}</p>
                                             <div className="ms-3 quantity buttons_added">
                                                 <input type="button" value="-"
                                                        className="minus button is-form"
@@ -339,25 +364,34 @@ const Products = ({product}) => {
                                                        }}
                                                        onClick={handleIncrement}/>
                                             </div>
+
                                         </div>
-                                        <div className="card-footer d-flex justify-content-center">
+
+
+                                        <div className="card-footer d-flex flex-column align-items-center">
+                                            {message && (
+                                                <span className="error-mess text-danger mb-2 text-center">
+                                                    {message}
+                                                </span>
+                                            )}
                                             <button className="custom-button-pl" onClick={(e) => {
                                                 e.stopPropagation();
                                                 if (currentUser != null) {
                                                     if (selectedSize != null && selectedColor != null) {
+
                                                         handleAddToCart(selectedProduct, selectedSize, selectedColor, selectedQuantity);
                                                     } else {
-                                                        alert("Bạn hãy chọn đầy đủ kích thước và màu sắc");
+                                                        setMessage("Bạn phải chọn màu sắc và kích thước !");
                                                     }
                                                 } else {
-                                                    alert("Bạn phải đăng nhập");
-
+                                                    setMessage("Bạn phải đăng nhập !");
                                                 }
-                                            }}>Thêm
+                                            }}>
+                                                {t('add')}
                                             </button>
-
-
                                         </div>
+
+
                                     </div>
                                 </div>
                             )}
@@ -371,7 +405,7 @@ const Products = ({product}) => {
                 <nav aria-label="Page navigation example">
                     <ul className="pagination">
                         <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
-                            <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>Previous
+                            <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>{t('previous')}
                             </button>
                         </li>
                         {Array.from({length: totalPages}, (_, index) => (
@@ -381,7 +415,7 @@ const Products = ({product}) => {
                             </li>
                         ))}
                         <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
-                            <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>Next
+                            <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>{t('next')}
                             </button>
                         </li>
                     </ul>
