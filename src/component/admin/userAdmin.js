@@ -26,7 +26,6 @@ const UsersAdmin = () => {
                     <tr>
                         <th>ID</th>
                         <th>Name</th>
-                        {/*<th>Giới tính</th>*/}
                         <th>Password</th>
                         <th>Email</th>
                         <th>Số Điện Thoại</th>
@@ -41,7 +40,7 @@ const UsersAdmin = () => {
                             <td>{user.username}</td>
                             <td>{user.password}</td>
                             <td>{user.email}</td>
-                            <td>{user.numberphone}</td>
+                            <td>{user.phone}</td>
                             <td>{user.address}</td>
                             <td>
                                 <button className="btn btn-sm btn-warning me-2">Sửa</button>

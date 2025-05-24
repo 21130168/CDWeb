@@ -22,6 +22,7 @@ import Warranty from "../component/Policy/Warranty";
 import Security from "../component/Policy/Security";
 import Rules from "../component/Policy/Rules";
 import FilterPage from "../FilterPage/FilterPage";
+import CategoryAdmin from "../component/admin/categoryAdmin";
 
 
 
@@ -52,6 +53,7 @@ const Router = () => (
             <Route path="admin" element={<SidebarAdmin/>} />
             <Route path="useradmin" element={<UserAdmin/>} />
             <Route path="productadmin" element={<ProductAdmin/>} />
+            <Route path="categoryadmin" element={<CategoryAdmin/>} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="warranty" element={<Warranty />} />
             <Route path="security" element={<Security/>} />

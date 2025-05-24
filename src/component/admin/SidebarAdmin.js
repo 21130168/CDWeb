@@ -10,7 +10,7 @@ const SidebarAdmin = () => {
                     <Link className="nav-link text-white" to="/useradmin">Quản lý người dùng </Link>
                 </li>
                 <li className="nav-item">
-                    <Link className="nav-link text-white" to="/productadmin">Quản lý danh mục</Link>
+                    <Link className="nav-link text-white" to="/categoryadmin">Quản lý danh mục</Link>
                 </li>
                 <li className="nav-item">
                     <Link className="nav-link text-white" to="/productadmin">Quản lý sản phẩm</Link>

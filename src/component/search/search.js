@@ -11,8 +11,7 @@ const Search = () => {
     const [products, setProduct] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
-
-    const cartItems = useSelector(state => state.cart); // Giả sử bạn lưu giỏ hàng trong redux state.cart
+    const cartItems = useSelector(state => (state.cart && Array.isArray(state.cart.items)) ? state.cart.items : []);
     const dispatch = useDispatch();
 
     const [showPopup, setShowPopup] = useState(false);
@@ -37,6 +36,7 @@ const Search = () => {
         };
         fetchSearchResults();
     }, [query]);
+
 
     const isInCart = (productId) => {
         return cartItems.some(item => item.id === productId);

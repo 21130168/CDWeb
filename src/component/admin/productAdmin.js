@@ -79,11 +79,20 @@ const ProductAdmin = () => {
                         <tr key={index}>
                             <td>{product.id}</td>
                             <td>{product.name}</td>
-                            <td>{product.category1}</td>
+                            <td>{product.category?.category || 'Không có danh mục'}</td>
                             <td><img src={product.img} style={{width: " 90px", height: "90px"}} alt="product"/></td>
                             <td>{product.price}</td>
-                            <td>{product.size.join(' ')}</td>
-                            <td>{product.tint.join(' ')}</td>
+                            <td>
+                                {Array.isArray(product.sizes)
+                                    ? product.sizes.map(size => size.value).join(', ')
+                                    : 'Không có size'}
+                            </td>
+
+                            <td>
+                                {Array.isArray(product.colors)
+                                    ? product.colors.map(color => color.name).join(', ')
+                                    : 'Không có màu'}
+                            </td>
                             <td>{product.description && typeof product.description === 'string' ? product.description.split('.')[0] : 'No description available.'}</td>
 
                             <td>
