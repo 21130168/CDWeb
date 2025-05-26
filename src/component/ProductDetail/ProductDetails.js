@@ -16,6 +16,7 @@ import {flicker} from "../Styles/flicker.css"
 import axios from "axios";
 import RandomProductList from "./RandomProductList";
 
+import {useTranslation} from "react-i18next";
 
 
 
@@ -30,6 +31,7 @@ const ProductDetails = () => {
     const currentUser = useSelector(state => state.currentUser);
     const imageIndex = 1; // ví dụ lấy ảnh thứ 2
     // const selectedImage = product.additionalImages[imageIndex];
+    const { t } = useTranslation();
 
     if(currentUser != null){
         const productsOfCart = cart.products;
@@ -43,7 +45,7 @@ const ProductDetails = () => {
     const changeButtonColor = (productId) => {
         if (buttonColors[productId]) {
             // Nếu nút đã được nhấn, hiển thị thông báo
-            alert('Sản phẩm này đã có trong giỏ hàng bạn có muốn thêm vào không!');
+          //  alert('Sản phẩm này đã có trong giỏ hàng bạn có muốn thêm vào không!');
         } else {
             // Nếu nút chưa được nhấn, thay đổi màu sắc và lưu vào localStorage
             const newColors = {
@@ -97,8 +99,9 @@ const ProductDetails = () => {
         const [showPopover, setShowPopover] = useState(false);
         const formattedPrice = new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND'}).format(product.price);
         const displayedProducts = products.slice(0, 8);
+        const { t } = useTranslation();
 
-
+        const [message, setMessage] = useState("");
         const [selectedImage, setSelectedImage] = useState(product.img);
 
         const handleImageClick = (image) => {
@@ -207,7 +210,7 @@ const ProductDetails = () => {
                         });
 
                         if (response.ok) {
-                            alert("Đã thêm sản phẩm vào giỏ hàng!");
+                            alert(t('added'));
                         } else {
                             alert("Không thể thêm sản phẩm vào giỏ hàng!");
                         }
@@ -216,11 +219,11 @@ const ProductDetails = () => {
                         alert("Đã xảy ra lỗi.");
                     }
 
-                alert("Đã thêm sản phẩm vào giỏ hàng");
+               // alert("Đã thêm sản phẩm vào giỏ hàng");
 
 
             } else {
-                alert("Vui lòng chọn đầy đủ kích thước, màu sắc và số lượng trước khi thêm vào giỏ hàng");
+             //   alert("Vui lòng chọn đầy đủ kích thước, màu sắc và số lượng trước khi thêm vào giỏ hàng");
             }
 
         };
@@ -236,7 +239,11 @@ const ProductDetails = () => {
 
         }
 
-        
+        useEffect(() => {
+            if (selectedColor && selectedSize) {
+                setMessage("");
+            }
+        }, [selectedColor, selectedSize]);
 
 
         return(
@@ -300,18 +307,18 @@ const ProductDetails = () => {
                       </ul>
                   </div>
                   <div className="d-flex">
-                      <h5 className="fw-bold d-flex">Giá bán: <p className="ms-1 blink"
+                      <h5 className="fw-bold d-flex">{t('price')}: <p className="ms-1 blink"
                                                                  style={{color: 'red'}}>{formattedPrice}</p>
                       </h5>
                       <div className="ms-3">
-                          <h5 className="fw-bold">Thương hiệu: {product.category?.category} </h5>
+                          <h5 className="fw-bold">{t('category')}: {product.category} </h5>
                       </div>
                   </div>
 
 
                   <div className="">
                       <div className="d-flex">
-                          <p className="fw-bold mt-2">Màu Sắc</p>
+                          <p className="fw-bold mt-2">{t('color')}</p>
                           <div className="ms-4" role="group" aria-label="First group">
                               {Array.isArray(product.colors) && product.colors.map((color, index) => (
                                   <button
@@ -327,7 +334,7 @@ const ProductDetails = () => {
                       </div>
 
                       <div className="d-flex align-items-center mb-2">
-                          <p className="fw-bold mb-0 me-3">Chọn Size</p>
+                          <p className="fw-bold mb-0 me-3">{t('size')}</p>
                           {Array.isArray(product.sizes) && product.sizes.map((size, index) => (
                               <button
                                   key={index}
@@ -343,7 +350,7 @@ const ProductDetails = () => {
 
                       <div className="" style={{marginLeft: '-16px'}}>
                           <div className="quantity buttons_added d-flex">
-                              <p className="fw-bold mt-2 ms-3 me-4">Số lượng</p>
+                              <p className="fw-bold mt-2 ms-3 me-4">{t('quantity')}</p>
                               <input style={{width: '25px', height: '30px'}} type="button" value="-"
                                      className="minus button is-form"
                                      onClick={handleDecrement}/>
@@ -356,7 +363,11 @@ const ProductDetails = () => {
                                      className="plus button is-form"
                                      onClick={handleIncrement}/>
                           </div>
-                          <NavLink to="">
+                          {message && (
+                              <span className="error-mess text-danger mb-2 text-center">
+                                                    {message}
+                                                </span>
+                          )}
                               <button type="button"
                                       className="btn btn-danger d-flex align-items-center ms-2 mb-2 mb-md-0"
                                       data-mdb-color="dark" data-mdb-ripple-init="" onClick={(e) => {
@@ -365,18 +376,18 @@ const ProductDetails = () => {
                                       if (selectedSize != null && selectedColor != null) {
                                           handleAddToCart(product, selectedSize, selectedColor, selectedQuantity);
                                       } else {
-                                          alert("Bạn hãy chọn đầy đủ kích thước và màu sắc");
+                                          setMessage(t('mustSelectColorSize'));
+
                                       }
                                   } else {
-                                      alert("Bạn cần đăng nhập")
+                                      setMessage(t('mustLogin'));
                                   }
 
                                   changeButtonColor(product.id)
                               }}>
-                                  <i className="fa fa-cart-plus me-2" aria-hidden="true"></i> Thêm vào giỏ hàng
+                                  <i className="fa fa-cart-plus me-2" aria-hidden="true"></i> {t('add')}
 
                               </button>
-                          </NavLink>
 
 
                       </div>
@@ -390,7 +401,7 @@ const ProductDetails = () => {
                           <MDBPopoverBody
                               onClick={() => setShowPopover(!showPopover)}
                           ><span className="blink"><i
-                              className="fa fa-bookmark-o me-2 "></i>Hướng dẫn chọn size giày</span>
+                              className="fa fa-bookmark-o me-2 "></i>{t('sizeGuide')}</span>
                               {showPopover && (
                                   <div style={{zIndex: 1, marginTop: '-10px', width: '500px', position: 'relative'}}>
                                       <MDBPopoverBody className="">
@@ -409,30 +420,30 @@ const ProductDetails = () => {
                       </div>
 
                       <div>
-                          <span><i className="fa fa-phone me-1"></i>  Hotline: 0973 711 868</span><br/>
-                          <span><i className="fa fa-undo me-2"></i>Đổi hàng 30 ngày, bảo hành 6 tháng</span><br/>
-                          <span><i className="fa fa-truck me-2"></i>Miễn phí giao hàng với đơn từ 1.000.000Đ</span>
+                          <span><i className="fa fa-phone me-1"></i>{t('hotline')}</span><br/>
+                          <span><i className="fa fa-undo me-2"></i>{t('returnAndWarranty')}</span><br/>
+                          <span><i className="fa fa-truck me-2"></i>{t('freeShipping')}</span>
                       </div>
                       {/*<hr/>*/}
                   </div>
               </div>
               <hr/>
               <div className="fs-5 ">
-                  <p className="fw-bold">Thông tin</p>
+                  <p className="fw-bold">{t('information')}</p>
                   <div className="d-flex">
-                      <p className="fw-bold mt-2">Màu Sắc: </p>
+                      <p className="fw-bold mt-2">{t('color')}: </p>
                       {Array.isArray(product.colors) && product.colors.map((color, index) => (
                           <p className="mt-2 ms-3 pe-2" key={index}>{color.name}</p>
                       ))}
                   </div>
 
                   <div className="d-flex">
-                      <p className="fw-bold">Size:</p>
+                      <p className="fw-bold">{t('size')}:</p>
                       {Array.isArray(product.sizes) && product.sizes.map((size, index) => (
                           <p className="ms-3 pe-2" key={index}>{size.value}</p>
                       ))}
                   </div>
-                  <p className="fw-bold">Mô tả</p>
+                  <p className="fw-bold">{t('description')}</p>
                   <div className="container">
                       <div className="row">
                           <div className="col-12 col-lg-8 mb-3" style={{marginLeft: '-60px'}}>
@@ -478,22 +489,21 @@ const ProductDetails = () => {
                                       />
                                   ))}
                               <div>
-                                  <p className="text-danger">Shop Shoes cam kết</p>
-                                  <p className="fw-bold">{product.name} CHÍNH HÃNG 100%.</p>
-                                  <p>Phát hiện hàng Fake đền tiền gấp 2 lần giá sản phẩm.</p>
+                                  <p className="text-danger">{t('shopCommitment')}</p>
+                                  <p className="fw-bold">{product.name} {t('genuine100')}.</p>
+                                  <p> {t('fakeCompensation')}.</p>
                                   <p>
-                                      Shop Shoes miễn phí giao hàng toàn quốc (với đơn hàng từ 500.000 vnđ).
+                                      {t('freeShipping500k')}.
                                   </p>
                                   <p>
-                                      Đổi hàng trong 30 ngày. (Áp dụng với sản phẩm chưa sử dụng, nguyên
-                                      vẹn như khi nhận hàng)
+                                      {t('returnPolicy30')}
                                   </p>
-                                  <p className="text-danger">Cách thức mua hàng</p>
+                                  <p className="text-danger">{t('howToBuy')}</p>
                                   <p>
-                                      Khách hàng MUA HÀNG tại các showroom hoặc trên website{' '}
-                                      <a href="">https://Shop Shoes.vn</a> hoặc gọi
-                                      điện tới Hotline: <span className="blink">0982.997.698</span> để được
-                                      tư vấn.
+                                      {t('purchaseInstructions.buyAt')}{' '}
+                                      <a href="">https://Shop Shoes.vn</a> {t('purchaseInstructions.call')}
+                                      <span className="blink">0982.997.698</span>  {t('purchaseInstructions.advised')}
+
                                   </p>
                               </div>
                           </div>
@@ -504,11 +514,11 @@ const ProductDetails = () => {
               <hr/>
               <div>
                   <div>
-                      <h5 className="fw-bold fs-5 text-center">Bình luận và đánh giá </h5>
+                      <h5 className="fw-bold fs-5 text-center">{t('review.title')} </h5>
                   </div>
                   <div className="d-flex mt-3">
                       <div className="me-3 w-100">
-                          <h5 className="fw-bold">Bình luận:</h5>
+                          <h5 className="fw-bold">{t('review.commentLabel')}:</h5>
                           {comments.length > 0 ? (
                               comments.map((comment, index) => (
                                   <div key={index} className="border p-2 mb-2 mt-5">
@@ -516,12 +526,12 @@ const ProductDetails = () => {
                                   </div>
                               ))
                           ) : (
-                              <p>Chưa có bình luận nào.</p>
+                              <p>{t('review.noComment')}.</p>
                           )}
                       </div>
                       <div className="w-100">
                           <div className="d-flex">
-                              <h5 className="fw-bold me-3">Đánh giá:</h5>
+                              <h5 className="fw-bold me-3">{t('review.ratingLabel')}:</h5>
                               <ul className="rating "
                                   style={{
                                       listStyle: 'none',
@@ -559,8 +569,7 @@ const ProductDetails = () => {
                           </div>
                           <form onSubmit={handleCommentSubmit}>
                               <div className="mb-3">
-                                  <label htmlFor="comment" className="form-label fw-bold">Viết bình luận của
-                                      bạn:</label>
+                                  <label htmlFor="comment" className="form-label fw-bold">{t('review.writeComment')}:</label>
                                   <textarea
                                       id="comment"
                                       className="form-control w-100"
@@ -569,7 +578,7 @@ const ProductDetails = () => {
                                       onChange={handleCommentChange}
                                   ></textarea>
                               </div>
-                              <button type="submit" className="btn btn-primary mb-2 float-end">Gửi bình luận</button>
+                              <button type="submit" className="btn btn-primary mb-2 float-end">{t('review.sendComment')}</button>
                           </form>
                       </div>
                   </div>

@@ -414,10 +414,10 @@ function ProductListDefaultPage() {
 
                                                 handleAddToCart(selectedProduct, selectedSize, selectedColor, selectedQuantity);
                                             } else {
-                                                setMessage("Bạn phải chọn màu sắc và kích thước !");
+                                                setMessage(t('mustSelectColorSize'));
                                             }
                                         } else {
-                                            setMessage("Bạn phải đăng nhập !");
+                                            setMessage(t('mustLogin'));
                                         }
                                     }}>
                                         {t('add')}
