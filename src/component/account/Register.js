@@ -17,6 +17,7 @@ const Register = () => {
     //
     const { t, i18n } = useTranslation();
 
+    const [messageKey, setMessageKey] = useState(null);
     const [message, setMessage] = useState('');
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
@@ -55,15 +56,64 @@ const Register = () => {
                 alert("Đăng ký thành công!");
 
             } else {
-                const errorData = await response.text();
-                setMessage(errorData);
+                const errorKey = await response.text();
+                setMessageKey(errorKey);
             }
         } catch (error) {
             console.error("Lỗi kết nối tới API:", error);
             alert("Lỗi khi kết nối tới API.");
         }
     };
+    const handleInvalid = (e) => {
+        setCustomValidationMessage(e);
 
+    };
+
+    const handleInput = (e) => {
+        setCustomValidationMessage(e);
+    };
+    const handleInvalid2 = (e) => {
+        setCustomValidationMessage2(e);
+
+    };
+
+    const handleInput2 = (e) => {
+        setCustomValidationMessage2(e);
+    };
+
+    const setCustomValidationMessage = (e) => {
+        const validity = e.target.validity;
+      //  const value = e.target.value.normalize("NFC");
+
+        if (validity.valid) {
+            e.target.setCustomValidity('');
+        } else if (validity.valueMissing) {
+            e.target.setCustomValidity(t('form.required'));
+        } else if (validity.tooShort) {
+            e.target.setCustomValidity(t('form.passwordShort'));
+
+        }else  if (validity.typeMismatch) {
+            e.target.setCustomValidity(t('form.email'));
+        }
+        else {
+            e.target.setCustomValidity('');
+        }
+    };
+    const setCustomValidationMessage2 = (e) => {
+        const validity = e.target.validity;
+        //  const value = e.target.value.normalize("NFC");
+
+        if (validity.valid) {
+            e.target.setCustomValidity('');
+        } else if (validity.valueMissing) {
+            e.target.setCustomValidity(t('form.required'));
+        } else if (validity.tooShort) {
+            e.target.setCustomValidity(t('form.passwordShort'));
+
+        } else {
+            e.target.setCustomValidity('');
+        }
+    };
     return (
         <div className="page-wrapper">
                         <Navbar/>
@@ -85,11 +135,16 @@ const Register = () => {
                                     <div>
                                         <label>{t('username')}</label>
                                         <input minLength={5}
+                                               maxLength={50}
                                                name="username"
                                                type="text"
+                                               required
+
                                                value={formData.username}
                                                onChange={handleChange}
-                                               title={"Nhập UserName"}
+                                               onInvalid={handleInvalid}
+                                               onInput={handleInput}
+                                               title={t('username')}
                                         />
                                     </div>
                                     <div className="email-container">
@@ -99,6 +154,8 @@ const Register = () => {
                                             name="email"
                                             value={formData.email}
                                             onChange={handleChange}
+                                            onInvalid={handleInvalid}
+                                            onInput={handleInput}
                                             title={"Nhập địa chỉ email"}
                                             required
                                         />
@@ -106,11 +163,17 @@ const Register = () => {
                                     <div className="">
                                         <label>{t('numberPhone')}</label>
                                         <input
+                                            maxLength={15}
                                             type="text"
                                             name="numberphone"
                                             value={formData.numberphone}
-                                            onChange={handleChange}
-                                            title={"Nhập số điện thoại"}
+                                            onChange={(e) => {
+                                                // Chỉ cho phép số
+                                                const value = e.target.value;
+                                                if (/^\d*$/.test(value)) {
+                                                    handleChange(e);
+                                                }
+                                            }}                                            title={"Nhập số điện thoại"}
                                         />
                                     </div>
                                     <div className="">
@@ -132,6 +195,8 @@ const Register = () => {
                                             name="password"
                                             value={formData.password}
                                             onChange={handleChange}
+                                            onInvalid={handleInvalid2}
+                                            onInput={handleInput2}
                                             style={{paddingRight: "40px"}}
                                             title={"Nhập password"}
                                             required
@@ -156,6 +221,8 @@ const Register = () => {
                                     <button className="button-submit" type="submit">{t('register')}</button>
                                     {/*{message && <p>{message}</p>}*/}
                                     {message && <p className="error-mess">{message}</p>}
+                                    {messageKey && <p className="error-mess mt-1">{t(messageKey)}</p>}
+
                                     <p className="text-center mt-3">
                                         {t('haveAccount')} <Link to="/login" className="register-link">{t('login')} </Link>
                                     </p>

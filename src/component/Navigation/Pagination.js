@@ -105,7 +105,7 @@ const Products = ({product}) => {
                 });
 
                 if (response.ok) {
-                    alert("Đã thêm sản phẩm vào giỏ hàng!");
+                    alert(t('added'));
                 } else {
                     alert("Không thể thêm sản phẩm vào giỏ hàng!");
                 }
@@ -115,7 +115,7 @@ const Products = ({product}) => {
             }
 
 
-            alert("Đã thêm sản phẩm vào giỏ hàng");
+            //alert("Đã thêm sản phẩm vào giỏ hàng");
 
 
         } else {
@@ -148,7 +148,7 @@ const Products = ({product}) => {
     const changeButtonColor = (productId) => {
         if (buttonColors[productId]) {
             // Nếu nút đã được nhấn, hiển thị thông báo
-            alert('Sản phẩm này đã có trong giỏ hàng bạn có muốn thêm vào không!');
+          //  alert('Sản phẩm này đã có trong giỏ hàng bạn có muốn thêm vào không!');
         } else {
             // Nếu nút chưa được nhấn, thay đổi màu sắc và lưu vào localStorage
             const newColors = {
@@ -381,10 +381,10 @@ const Products = ({product}) => {
 
                                                         handleAddToCart(selectedProduct, selectedSize, selectedColor, selectedQuantity);
                                                     } else {
-                                                        setMessage("Bạn phải chọn màu sắc và kích thước !");
+                                                        setMessage(t('mustSelectColorSize'));
                                                     }
                                                 } else {
-                                                    setMessage("Bạn phải đăng nhập !");
+                                                    setMessage(t('mustLogin'));
                                                 }
                                             }}>
                                                 {t('add')}

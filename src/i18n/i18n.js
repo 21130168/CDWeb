@@ -74,13 +74,54 @@ i18n.use(initReactI18next).init({
                     above42:"Above 42",
 
                 },
-                add:"Add",
+                add:"Add to cart",
                 quantity:"Quantity",
                 color:"Color",
                 youMust:'You must',
                 cartEmpty:'Your cart is empty',
                 delete:'Delete',
                 order:'Order',
+                "logins.success": "Login successful",
+                "logins.failed": "Invalid username or password",
+                "register.email": "This email is already in use",
+                "register.username": "This username is already taken",
+                form: {
+                    required: "Please fill out this field.",
+                    short: "Please enter a username with at least 5 characters.",
+                    invalid:"Invalid data",
+                    email:"Invalid email address",
+                    passwordShort: "Password must be at least 8 characters.",
+                },
+                sizeGuide: 'Shoe Size Guide',
+                hotline: "Hotline: 0973 711 868",
+                returnAndWarranty: "30-day return, 6-month warranty",
+                information:'Information',
+                description:'Description',
+                shopCommitment:  "Shop Shoes Commitment",
+                genuine100:'100% Genuine',
+                fakeCompensation: "If fake products are found, we will refund double the product's price.",
+                freeShipping500k: "Free nationwide shipping for orders from 500,000 VND.",
+                returnPolicy30: "30-day product exchange. (Applicable for unused items in original condition upon receipt)",
+                howToBuy: "How to purchase",
+                purchaseInstructions: {
+                    buyAt: 'Customers buy goods at showrooms or on the website',
+                    call: 'or call the hotline:',
+                    advised: 'for advice.'
+                },
+                review: {
+                    title: "Reviews and Ratings",
+                    commentLabel: "Comments:",
+                    noComment: "No comments yet.",
+                    ratingLabel: "Rating:",
+                    writeComment: "Write your comment:",
+                    sendComment:"Send your comment",
+                },
+                added: "Product has been added to the cart",
+                mustLogin: "You must be logged in!",
+                mustSelectColorSize: "You must select color and size!"
+
+
+
             },
         },
         vi: {
@@ -154,13 +195,54 @@ i18n.use(initReactI18next).init({
                     above42:"Trên 42",
 
                 },
-                add:"Thêm",
+                add:"Thêm vào giỏ hàng",
                 quantity:"Số lượng",
                 color:"Màu sắc",
                 youMust:'Bạn phải',
                 cartEmpty:'Giỏ hàng của bạn trống',
                 delete:'Xóa',
                 order:'Đặt hàng',
+                "logins.success": "Đăng nhập thành công",
+                "logins.failed": "Sai tên đăng nhập hoặc mật khẩu",
+                "register.email": "Email này đã được sử dụng",
+                "register.username": "Username đã được sử dụng",
+                form: {
+                    required: "Vui lòng điền vào trường này.",
+                    short: "Tên đăng nhập phải có ít nhất 5 ký tự",
+                    invalid: "Dữ liệu không hợp lệ",
+                    email:"Email không hợp lệ",
+                    passwordShort: "Mật khẩu phải có ít nhất 8 ký tự",
+
+                },
+                sizeGuide: 'Hướng dẫn chọn size giày',
+                hotline: "Hotline: 0973 711 868",
+
+                returnAndWarranty: "Đổi hàng 30 ngày, bảo hành 6 tháng",
+                information:'Thông tin',
+                description:'Mô tả',
+                shopCommitment: "Shop Shoes cam kết",
+                genuine100:'CHÍNH HÃNG 100%.',
+                fakeCompensation: "Phát hiện hàng Fake đền tiền gấp 2 lần giá sản phẩm.",
+                freeShipping500k: "Shop Shoes miễn phí giao hàng toàn quốc (với đơn hàng từ 500.000 vnđ).",
+                returnPolicy30: "Đổi hàng trong 30 ngày. (Áp dụng với sản phẩm chưa sử dụng, nguyên vẹn như khi nhận hàng)",
+                howToBuy: "Cách thức mua hàng",
+                purchaseInstructions: {
+                    buyAt:'Khách hàng MUA HÀNG tại các showroom hoặc trên website',
+                    call:'hoặc gọi điện tới Hotline:',
+                    advised: 'để được tư vấn.'
+                },
+                review: {
+                    title: "Bình luận và đánh giá",
+                    commentLabel: "Bình luận:",
+                    noComment: "Chưa có bình luận nào.",
+                    ratingLabel: "Đánh giá:",
+                    writeComment: "Viết bình luận của bạn:",
+                    sendComment:'Gửi bình luận'
+                },
+                added: "Đã thêm sản phẩm vào giỏ hàng",
+                mustLogin: "Bạn phải đăng nhập!",
+                mustSelectColorSize: "Bạn phải chọn màu sắc và kích thước!"
+
 
             },
         },
