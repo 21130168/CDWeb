@@ -1,3 +1,5 @@
+import {createContext} from "react";
+
 export const loadProduct=(data)=>{
     return {
         type:'product/load',
@@ -83,3 +85,4 @@ export  const selectOrder = (order)=>{
         payload:order
     }
 }
+
