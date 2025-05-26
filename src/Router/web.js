@@ -23,6 +23,7 @@ import Security from "../component/Policy/Security";
 import Rules from "../component/Policy/Rules";
 import FilterPage from "../FilterPage/FilterPage";
 import CategoryAdmin from "../component/admin/categoryAdmin";
+import Comment from "../component/ProductDetail/Comment";
 
 
 
@@ -59,6 +60,7 @@ const Router = () => (
             <Route path="security" element={<Security/>} />
             <Route path="rules" element={<Rules/>} />
             <Route path="filter" element={<FilterPage/>}/>
+            <Route path="comment" element={<Comment/>}/>
 
 
 
