@@ -115,7 +115,7 @@ function ProductListDefaultPage() {
 
                 if (response.ok) {
 
-                    alert("Đã thêm sản phẩm vào giỏ hàng");
+                    alert(t('added'));
                 } else {
                     alert("Không thể thêm sản phẩm vào giỏ hàng!");
                 }
@@ -126,7 +126,7 @@ function ProductListDefaultPage() {
 
 
 
-            alert("Đã thêm sản phẩm vào giỏ hàng");
+          //  alert("Đã thêm sản phẩm vào giỏ hàng");
 
 
         } else {

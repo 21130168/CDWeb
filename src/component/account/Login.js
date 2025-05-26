@@ -23,6 +23,8 @@ const Login = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [message, setMessage] = useState('');
+    const [messageKey, setMessageKey] = useState(null);
+
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
     const { t, i18n } = useTranslation();
@@ -62,18 +64,19 @@ const Login = () => {
               //  localStorage.setItem("cart", JSON.stringify(cart));
                 dispatch(loginSuccess(user, cart));
              //   alert("Đăng nhập thành công!");
-                setMessage('Đăng nhập thành công!');
+                setMessage(t(data.message));
                 //dispatch(loginSuccess(user, cart));
                 navigate('/'); // Redirect tới trang dashboard
             } else {
               //  alert("Đăng nhập thất bại!");
-                const errorData = await response.text();
-                setMessage(errorData);            }
+                const errorKey = await response.text();
+                setMessageKey(errorKey);
+            }
         } catch (error) {
             if (error.response && error.response.data) {
                 setMessage(error.response.data.message);
             } else {
-                setMessage('Đăng nhập thất bại. Vui lòng thử lại.');
+             //   setMessage('Đăng nhập thất bại. Vui lòng thử lại.');
             }
         }
     };
@@ -137,6 +140,8 @@ const Login = () => {
                                     {t('login')}
                                 </button>
                                 {message && <p className="error-mess mt-1">{message}</p>}
+                                {messageKey && <p className="error-mess mt-1">{t(messageKey)}</p>}
+
                                 <br/>
                                 <p style={{textAlign: "center", marginTop: '2px'}}>
                                     <Link to="/forgot-password" className="register-link">{t('forgetPsw')}</Link>
