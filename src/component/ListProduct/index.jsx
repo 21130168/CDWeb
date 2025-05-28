@@ -9,6 +9,7 @@ import {addCart} from "../../store/Action";
 import axios from "axios";
 import {useDispatch, useSelector} from "react-redux";
 import {useTranslation} from "react-i18next";
+import Paginations from "../Navigation/Paginations";
 
 function ProductListDefaultPage() {
     const [products, setProducts] = useState([]);
@@ -35,6 +36,13 @@ function ProductListDefaultPage() {
 
     const { t } = useTranslation();
     const [message, setMessage] = useState("");
+    //phan trang
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 12;
+    const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+    const startIdx   = (currentPage - 1) * itemsPerPage;
+    const endIdx     = startIdx + itemsPerPage;
+    const pageProducts = filteredProducts.slice(startIdx, endIdx);
 
 
     const handlePopUp = () => {
@@ -201,7 +209,10 @@ function ProductListDefaultPage() {
         }
 
         setFilteredProducts(filtered);
+        setCurrentPage(1);
     }, [products, selectedCategory, selectedPriceRange, selectSize]);
+
+
 
 
     return (
@@ -278,16 +289,16 @@ function ProductListDefaultPage() {
 
                     {/* PRODUCT LIST */}
                     <MDBCol md="9" style={{marginTop: '-10px'}}>
-                        {filteredProducts.length === 0 ? (
+                        {pageProducts.length === 0 ? (
                             <p style={{marginTop: '50px', textAlign: "center"}}>Không có sản phẩm phù hợp</p>
                         ) : (
                             <MDBRow className="g-4">
-                                {filteredProducts.map((p) => (
-                                    <div className="col-6 col-md-4 col-lg-3" key={p.id}>
+                                {pageProducts.map((p) => (
+                                    <div className="col-6 col-md-4 col-lg-4" key={p.id}>
                                         <div className="product-card border rounded p-1 h-100">
                                             <Link to={`/product/${p.id}`}><img src={p.img} alt={p.name}
                                                                                className="img-fluid mb-3"/></Link>
-                                            <h6 className="fw-bold" style={{fontSize: '14px'}}>{p.name}</h6>
+                                            <h6 className="fw-bold" style={{fontSize: '14px', height: '30px'}}>{p.name}</h6>
                                             <p className="mb-1">{t('price')}: {p.price.toLocaleString()} ₫</p>
                                             <p className="mb-1">{t('category')}: {p.category.category}</p>
                                             <p className="mb-0">{t('size')}: {p.sizes.map(size => size.value).join(", ")}</p>
@@ -323,7 +334,7 @@ function ProductListDefaultPage() {
                                     onClick={() => setShowPopup(false)}
                                     style={{
                                         position: "absolute",
-                                        top: "10px",
+                                        top: "-5px",
                                         right: "10px",
                                         background: "transparent",
                                         border: "none",
@@ -336,7 +347,7 @@ function ProductListDefaultPage() {
                                 >
                                     &times;
                                 </button>
-                                <div className="d-flex align-items-center mb-3">
+                                <div className="d-flex align-items-center">
                                     <p className="fw-bold mb-0">{t('size')}: </p>
                                     <div className="ms-3 d-flex flex-wrap" role="group" aria-label="Chọn kích thước">
                                         {selectedProduct.sizes.map((size) => (
@@ -352,7 +363,7 @@ function ProductListDefaultPage() {
                                 </div>
 
                                 {/* Chọn Màu sắc */}
-                                <div className="d-flex align-items-center mb-3">
+                                <div className="d-flex align-items-center ">
                                     <p className="fw-bold mb-0">{t('color')}: </p>
                                     <div className="ms-3 d-flex flex-wrap" role="group" aria-label="Chọn màu sắc">
                                         {selectedProduct.colors.map((color) => (
@@ -430,9 +441,16 @@ function ProductListDefaultPage() {
                 </MDBRow>
             </MDBContainer>
 
-
+            <Paginations
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={(page) => {
+                    if (page < 1 || page > totalPages) return;
+                    setCurrentPage(page);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+            />
             <hr/>
-
 
             <Footers/>
         </div>
