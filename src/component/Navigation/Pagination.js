@@ -9,17 +9,20 @@ import Footers from "../Footer/Footers";
 import flicker from "../Styles/flicker.css";
 import axios from "axios";
 import {useTranslation} from "react-i18next";
+import Paginations from "./Paginations";
+import {t} from "i18next";
 
 
 const Products = ({product}) => {
     const [productList, setProductList] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
-    const [productsPerPage] = useState(20); // Số sản phẩm mỗi trang
+    const [productsPerPage] = useState(12); // Số sản phẩm mỗi trang
     const dispatch = useDispatch();
 
     const [selectedProduct, setSelectedProduct] = useState(null);
-    // Tính toán số lượng trang dựa trên số lượng sản phẩm và số sản phẩm mỗi trang
+    const [currentProducts, setCurrentProducts] = useState([]);
     const totalPages = Math.ceil(productList.length / productsPerPage);
+
     const cart = useSelector(state => state.cart);
     const currentUser = useSelector(state => state.currentUser);
     const [buttonColors, setButtonColors] = useState({});
@@ -47,22 +50,34 @@ const Products = ({product}) => {
         const storedColors = JSON.parse(localStorage.getItem('buttonColors')) || {};
         setButtonColors(storedColors);
     }, []);
+
+
+
+    // Lấy dữ liệu từ API
+    useEffect(() => {
+        axios.get("http://localhost:8080/api/product")
+            .then(response => {
+                setProductList(response.data);
+            })
+            .catch(error => {
+                console.error("Lỗi khi gọi API sản phẩm:", error);
+            });
+    }, []);
+
+    // Cập nhật danh sách sản phẩm của trang hiện tại
     useEffect(() => {
         const startIndex = (currentPage - 1) * productsPerPage;
         const endIndex = startIndex + productsPerPage;
-        const currentProducts = productList.slice(startIndex, endIndex);
-
-        // Cắt lấy danh sách sản phẩm cho trang hiện tại
-        // const startIndex = (currentPage - 1) * productsPerPage;
-        // const endIndex = startIndex + productsPerPage;
-        // const currentProducts = product.slice(startIndex, endIndex);
-        // setProductList(currentProducts);
-    }, [currentPage]);
+        setCurrentProducts(productList.slice(startIndex, endIndex));
+    }, [currentPage, productList]);
 
     const handlePageChange = (page) => {
+        if (page < 1 || page > totalPages) return;  // tránh vượt quá giới hạn trang
         setCurrentPage(page);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
+
+
 
     //thay doi mau btn
 
@@ -231,7 +246,7 @@ const Products = ({product}) => {
     return (
         <div>
             <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3">
-                {productList.map((product) => {
+                {currentProducts.map((product) => {
                     const formattedPrice = new Intl.NumberFormat('vi-VN', {
                         style: 'currency',
                         currency: 'VND'
@@ -281,7 +296,7 @@ const Products = ({product}) => {
                             </div>
 
                             {showPopup && selectedProduct && (
-                                <div id="popup" className="text-center shadow " >
+                                <div id="popup" className="text-center shadow ">
                                     <div className="popup-content">
                                         <button
                                             onClick={() => setShowPopup(false)}
@@ -399,24 +414,25 @@ const Products = ({product}) => {
                     );
                 })}
             </div>
-
+            {/*<Paginations></Paginations>*/}
 
             <div className="d-flex justify-content-center mt-4">
                 <nav aria-label="Page navigation example">
                     <ul className="pagination">
                         <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
-                            <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>{t('previous')}
-                            </button>
+                            <button className="page-link"
+                                    onClick={() => handlePageChange(currentPage - 1)}>{t('previous')}</button>
                         </li>
                         {Array.from({length: totalPages}, (_, index) => (
                             <li key={index} className={`page-item ${currentPage === index + 1 ? 'active' : ''}`}>
-                                <button className="page-link"
-                                        onClick={() => handlePageChange(index + 1)}>{index + 1}</button>
+                                <button className="page-link" onClick={() => handlePageChange(index + 1)}>
+                                    {index + 1}
+                                </button>
                             </li>
                         ))}
                         <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
-                            <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>{t('next')}
-                            </button>
+                            <button className="page-link"
+                                    onClick={() => handlePageChange(currentPage + 1)}>{t('next')}</button>
                         </li>
                     </ul>
                 </nav>

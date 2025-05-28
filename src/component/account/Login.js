@@ -105,6 +105,7 @@ const Login = () => {
                                         value={userForm.username}
                                         onChange={handleChange}
                                         title={"Nhập username"}
+                                        style={{border: '1px solid'}}
                                     />
                                 </div>
 

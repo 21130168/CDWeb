@@ -24,6 +24,8 @@ import Rules from "../component/Policy/Rules";
 import FilterPage from "../FilterPage/FilterPage";
 import CategoryAdmin from "../component/admin/categoryAdmin";
 import Comment from "../component/ProductDetail/Comment";
+import Paginations from "../component/Navigation/Paginations";
+import HomeAdmin from "../component/admin/HomeAdmin";
 
 
 
@@ -51,7 +53,7 @@ const Router = () => (
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="search" element={<Search/>}/>
             <Route path="productdetails" element={<ProductDetails/>} />
-            <Route path="admin" element={<SidebarAdmin/>} />
+            <Route path="admin" element={<HomeAdmin/>} />
             <Route path="useradmin" element={<UserAdmin/>} />
             <Route path="productadmin" element={<ProductAdmin/>} />
             <Route path="categoryadmin" element={<CategoryAdmin/>} />
@@ -61,6 +63,7 @@ const Router = () => (
             <Route path="rules" element={<Rules/>} />
             <Route path="filter" element={<FilterPage/>}/>
             <Route path="comment" element={<Comment/>}/>
+            <Route path="paginations" element={<Paginations/>}/>
 
 
 
