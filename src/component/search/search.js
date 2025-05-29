@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Navbar from '../Navigation/navbar';
 import Footers from "../Footer/Footers";
 import { addCart } from "../../store/Action";
+import {t} from "i18next";
 
 const Search = () => {
     const location = useLocation();
@@ -18,7 +19,10 @@ const Search = () => {
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [selectedColor, setSelectedColor] = useState(null);
     const [selectedSize, setSelectedSize] = useState(null);
-    const [selectedQuantity, setSelectedQuantity] = useState(1);
+    // const [selectedQuantity, setSelectedQuantity] = useState(1);
+
+    const currentUser = useSelector(state => state.currentUser);
+    const [message, setMessage] = useState("");
 
     useEffect(() => {
         if (!query) return;
@@ -42,32 +46,118 @@ const Search = () => {
         return cartItems.some(item => item.id === productId);
     };
 
-    const handlePopUp = (product) => {
+    const handlePopUp = (product) =>{
         setShowPopup(true);
         setSelectedProduct(product);
-        setSelectedColor(null);
         setSelectedSize(null);
-        setSelectedQuantity(1);
-    };
+        setSelectedColor(null);
+        setQuantity(1);
+    }
 
     const handleClosePopup = () => {
         setShowPopup(false);
     };
 
-    const handleAddToCart = () => {
-        if (selectedProduct && selectedColor && selectedSize) {
-            dispatch(addCart({
-                ...selectedProduct,
+
+
+    const handleAddToCart =async ({id, name, img, price}, selectedSize, selectedColor, selectedQuantity) => {
+
+        console.log(message);
+        if (selectedColor !== null && selectedSize !== null) {
+            const product = {
+                id,
+                name,
+                img,
+                price,
                 size: selectedSize,
                 color: selectedColor,
                 quantity: selectedQuantity
-            }));
+            };
+            dispatch(addCart(product));
+            const token = localStorage.getItem("jwtToken"); // hoặc từ redux store nếu có
+            const user = JSON.parse(sessionStorage.getItem("currentUser")); // chứa userId
+
+            const requestBody = {
+                productId: product.id,
+                sizeId: selectedSize.id,    // đảm bảo selectedSize là object { id, name }
+                colorId: selectedColor.id,  // tương tự, { id, name }
+                quantity: selectedQuantity,
+                userId: user.id             // hoặc user.userId tuỳ backend
+            };
+            console.log(selectedSize, product, selectedColor, selectedQuantity);
+
+            try {
+                const response = await fetch("http://localhost:8080/api/cart/add", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (response.ok) {
+                    alert("Đã thêm sản phẩm vào giỏ hàng!");
+                } else {
+                    alert("Không thể thêm sản phẩm vào giỏ hàng!");
+                }
+            } catch (error) {
+                console.error("Lỗi khi thêm vào giỏ hàng:", error);
+                alert("Đã xảy ra lỗi.");
+            }
+
+
             alert("Đã thêm sản phẩm vào giỏ hàng");
-            setShowPopup(false);
+
+
         } else {
-            alert("Vui lòng chọn đầy đủ kích thước, màu sắc và số lượng");
+
+
         }
+
     };
+
+
+    useEffect(() => {
+        if (selectedSize) {
+            localStorage.setItem("selectedSize", JSON.stringify(selectedSize));
+        }
+    }, [selectedSize]);
+    const handleColorClick = (colorObj) => {
+        setSelectedColor(colorObj);
+    };
+    const handleColorClickSize = (sizeObj) => {
+        setSelectedSize(sizeObj);
+    };
+
+
+    const [selectedQuantity, setQuantity] = useState(() => {
+        const savedQuantity = localStorage.getItem('selectedQuantity');
+        return savedQuantity ? parseInt(savedQuantity, 10) : 1;
+    });
+    useEffect(() => {
+        localStorage.setItem('selectedQuantity', selectedQuantity);
+    }, [selectedQuantity]);
+
+    const handleIncrement = () => {
+        setQuantity((prevQuantity) => Math.min(prevQuantity + 1, 9999));
+    };
+
+    const handleDecrement = () => {
+        setQuantity((prevQuantity) => Math.max(prevQuantity - 1, 1));
+    };
+
+    const handleChange = (event) => {
+        const value = Math.max(1, Math.min(parseInt(event.target.value, 10) || 1, 9999));
+        setQuantity(value);
+    };
+
+    useEffect(() => {
+        if (selectedColor && selectedSize) {
+            setMessage("");
+        }
+    }, [selectedColor, selectedSize]);
+
 
 
     return (
@@ -127,50 +217,118 @@ const Search = () => {
                 })}
             </div>
 
-            {/* Popup modal */}
             {showPopup && selectedProduct && (
-                <div className="popup-overlay" style={{
-                    position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh',
-                    backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center',
-                    zIndex: 9999
-                }}>
-                    <div className="popup-content bg-white p-4 rounded" style={{ width: '400px' }}>
-                        <h5>{selectedProduct.name}</h5>
-                        {/* Color options */}
-                        <div>
-                            <p>Chọn màu sắc:</p>
-                            {selectedProduct.colors && selectedProduct.colors.map(color => (
-                                <button key={color}
-                                        className={`btn btn-sm me-2 ${selectedColor === color ? 'btn-primary' : 'btn-outline-primary'}`}
-                                        onClick={() => setSelectedColor(color)}>
-                                    {color}
-                                </button>
-                            ))}
+                <div id="popup" className="text-center shadow ">
+                    <div className="popup-content">
+                        <button
+                            onClick={() => setShowPopup(false)}
+                            style={{
+                                position: "absolute",
+                                top: "10px",
+                                right: "10px",
+                                background: "transparent",
+                                border: "none",
+                                fontSize: "24px",
+                                fontWeight: "bold",
+                                cursor: "pointer",
+                                lineHeight: "1",
+                            }}
+                            aria-label="Close popup"
+                        >
+                            &times;
+                        </button>
+                        <div className="d-flex align-items-center mb-3">
+                            <p className="fw-bold mb-0">{t('size')}:</p>
+                            <div className="ms-3 d-flex flex-wrap" role="group"
+                                 aria-label="Chọn kích thước">
+                                {selectedProduct.sizes.map((size) => (
+                                    <button
+                                        key={size.id}
+                                        onClick={() => handleColorClickSize(size)}
+                                        className={`btn me-2 mb-2 ${selectedSize?.id === size.id ? "btn-primary" : "btn-outline-dark"}`}
+                                    >
+                                        {size.value}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
-                        {/* Size options */}
-                        <div className="mt-3">
-                            <p>Chọn kích thước:</p>
-                            {selectedProduct.sizes && selectedProduct.sizes.map(size => (
-                                <button key={size}
-                                        className={`btn btn-sm me-2 ${selectedSize === size ? 'btn-primary' : 'btn-outline-primary'}`}
-                                        onClick={() => setSelectedSize(size)}>
-                                    {size}
-                                </button>
-                            ))}
+
+                        {/* Chọn Màu sắc */}
+                        <div className="d-flex align-items-center mb-3">
+                            <p className="fw-bold mb-0">{t('color')}</p>
+                            <div className="ms-3 d-flex flex-wrap" role="group"
+                                 aria-label="Chọn màu sắc">
+                                {selectedProduct.colors.map((color) => (
+                                    <button
+                                        key={color.id}
+                                        type="button"
+                                        className={`btn me-2 mb-2 ${selectedColor?.id === color.id ? "btn-primary" : "btn-outline-dark"}`}
+                                        onClick={() => handleColorClick(color)}
+                                    >
+                                        {color.name}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
-                        {/* Quantity */}
-                        <div className="mt-3 d-flex align-items-center">
-                            <button className="btn btn-secondary" onClick={() => setSelectedQuantity(q => Math.max(1, q - 1))}>-</button>
-                            <input type="number" value={selectedQuantity} onChange={(e) => {
-                                const val = Math.max(1, Math.min(9999, parseInt(e.target.value) || 1));
-                                setSelectedQuantity(val);
-                            }} className="form-control mx-2" style={{width: '60px'}} />
-                            <button className="btn btn-secondary" onClick={() => setSelectedQuantity(q => Math.min(9999, q + 1))}>+</button>
+                        <div className="d-flex align-items-center mb-4">
+                            <p className="fw-bold mb-0">{t('quantity')}</p>
+                            <div className="ms-3 quantity buttons_added">
+                                <input type="button" value="-"
+                                       className="minus button is-form"
+                                       style={{width: '20px', marginRight: '-8px'}}
+                                       onClick={handleDecrement}/>
+                                <input
+                                    type="number"
+                                    id="quantity"
+                                    className="input-text qty text mx-2"
+                                    step="1"
+                                    min="1"
+                                    max="9999"
+                                    name="quantity"
+                                    value={selectedQuantity}
+                                    title="Số lượng"
+                                    inputMode="numeric"
+                                    onChange={handleChange}
+                                    style={{width: '60px', textAlign: 'center'}}
+                                />
+                                <input type="button" value="+"
+                                       className="plus button is-form"
+                                       style={{
+                                           width: '20px',
+                                           textAlign: 'center',
+                                           padding: 0,
+                                           marginLeft: '-8px'
+                                       }}
+                                       onClick={handleIncrement}/>
+                            </div>
+
                         </div>
-                        <div className="mt-3 d-flex justify-content-between">
-                            <button className="btn btn-primary" onClick={handleAddToCart}>Thêm vào giỏ</button>
-                            <button className="btn btn-danger" onClick={handleClosePopup}>Đóng</button>
+
+
+                        <div className="card-footer d-flex flex-column align-items-center">
+                            {message && (
+                                <span className="error-mess text-danger mb-2 text-center">
+                                                    {message}
+                                                </span>
+                            )}
+                            <button className="custom-button-pl" onClick={(e) => {
+                                e.stopPropagation();
+                                if (currentUser != null) {
+                                    if (selectedSize != null && selectedColor != null) {
+
+                                        handleAddToCart(selectedProduct, selectedSize, selectedColor, selectedQuantity);
+                                    } else {
+                                        setMessage("Bạn phải chọn màu sắc và kích thước !");
+                                    }
+                                } else {
+                                    setMessage("Bạn phải đăng nhập !");
+                                }
+                            }}>
+                                {t('add')}
+                            </button>
                         </div>
+
+
                     </div>
                 </div>
             )}
