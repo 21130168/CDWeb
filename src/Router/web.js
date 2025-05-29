@@ -26,6 +26,7 @@ import CategoryAdmin from "../component/admin/categoryAdmin";
 import Comment from "../component/ProductDetail/Comment";
 import Paginations from "../component/Navigation/Paginations";
 import HomeAdmin from "../component/admin/HomeAdmin";
+import ProtectedRoute from "./protectedRoute";
 
 
 
@@ -53,10 +54,28 @@ const Router = () => (
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="search" element={<Search/>}/>
             <Route path="productdetails" element={<ProductDetails/>} />
-            <Route path="admin" element={<HomeAdmin/>} />
-            <Route path="useradmin" element={<UserAdmin/>} />
-            <Route path="productadmin" element={<ProductAdmin/>} />
-            <Route path="categoryadmin" element={<CategoryAdmin/>} />
+            {/*<Route path="admin" element={<HomeAdmin/>} />*/}
+            <Route
+                path="/useradmin"
+                element={<ProtectedRoute element={HomeAdmin} rolesAllowed={["ADMIN"]} />}
+            />
+            {/*<Route path="useradmin" element={<UserAdmin/>} />*/}
+            <Route
+                path="/useradmin"
+                element={<ProtectedRoute element={UserAdmin} rolesAllowed={["ADMIN"]} />}
+            />
+
+            {/*<Route path="productadmin" element={<ProductAdmin/>} />*/}
+            <Route
+                path="/useradmin"
+                element={<ProtectedRoute element={ProductAdmin} rolesAllowed={["ADMIN"]} />}
+            />
+
+            {/*<Route path="categoryadmin" element={<CategoryAdmin/>} />*/}
+            <Route
+                path="/useradmin"
+                element={<ProtectedRoute element={CategoryAdmin} rolesAllowed={["ADMIN"]} />}
+            />
             <Route path="/about" element={<AboutPage />} />
             <Route path="warranty" element={<Warranty />} />
             <Route path="security" element={<Security/>} />
