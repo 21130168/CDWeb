@@ -204,7 +204,7 @@ const Cart = () => {
                                                     {t('delete')}
                                                 </button>
                                                 <button
-                                                    className="custom-button-order"
+                                                    className="custom-button-order  "
                                                     onClick={() => handleOrder(product)}
                                                 >
                                                     {t('order')}
