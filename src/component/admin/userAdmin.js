@@ -3,11 +3,23 @@ import SidebarAdmin from "./SidebarAdmin";
 
 const UsersAdmin = () => {
     const [users, setUsers] = useState([]);
+    const user = JSON.parse(sessionStorage.getItem("currentUser")); // chứa userId
+    const token = localStorage.getItem("jwtToken"); // hoặc từ redux store nếu có
 
     useEffect(() => {
-        // Gọi API lấy danh sách người dùng
-        fetch('http://localhost:8080/api/user')
-            .then(response => response.json())
+        fetch('http://localhost:8080/api/user', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            }
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Không thể truy cập API, có thể token sai hoặc hết hạn");
+                }
+                return response.json();
+            })
             .then(data => {
                 setUsers(data); // Cập nhật danh sách user
             })
@@ -15,6 +27,7 @@ const UsersAdmin = () => {
                 console.error("Lỗi khi fetch người dùng:", error);
             });
     }, []);
+
     return (
         <div className="d-flex">
             <SidebarAdmin/>
@@ -40,8 +53,8 @@ const UsersAdmin = () => {
                             <td>{user.username}</td>
                             <td>{user.password}</td>
                             <td>{user.email}</td>
-                            <td>{user.phone}</td>
-                            <td>{user.address}</td>
+                            <td>{user.numberphone}</td>
+                            <td>{user.roles}</td>
                             <td>
                                 <button className="btn btn-sm btn-warning me-2">Sửa</button>
                                 <button className="btn btn-sm btn-danger">Xóa</button>
