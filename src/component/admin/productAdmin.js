@@ -49,7 +49,7 @@ const ProductAdmin = () => {
                     <button className="btn btn-sm btn-success me-2 mb-2">Thêm sản phẩm</button>
                     <RealTimeClock />
                     <form onSubmit={handleSearch}>
-                        <div className="d-flex" style={{ marginRight: '-70px' }}>
+                        <div className="d-flex" style={{ marginRight: '-20px' }}>
                             <input
                                 type="text"
                                 className="form-control me-2 w-50"
@@ -63,7 +63,7 @@ const ProductAdmin = () => {
                         </div>
                     </form>
                 </div>
-                <table className="table table-striped table-bordered">
+                <table className="table table-striped table-bordered ">
                     <thead className="table-dark">
                     <tr>
                         <th>ID</th>
