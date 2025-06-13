@@ -161,7 +161,7 @@ const Navbar = () => {
                                                 <input
                                                     className="form-control"
                                                     type="search"
-                                                    placeholder="Search"
+                                                    placeholder={t('searchPlaceholder')}
                                                     aria-label="Search"
                                                     value={query}
                                                     onChange={handleInputChange}
