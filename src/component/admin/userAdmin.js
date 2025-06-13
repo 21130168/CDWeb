@@ -27,6 +27,27 @@ const UsersAdmin = () => {
                 console.error("Lỗi khi fetch người dùng:", error);
             });
     }, []);
+    const handleDelete = async (id) => {
+        if (!window.confirm("Bạn có chắc muốn xóa user này không?")) return;
+
+        try {
+            const response = await fetch(`http://localhost:8080/api/user/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (response.ok) {
+                alert("Xóa thành công!");
+                setUsers(users.filter(user => user.id !== id)); // cập nhật danh sách
+            } else {
+                alert("Xóa thất bại!");
+            }
+        } catch (error) {
+            console.error("Lỗi khi xóa user:", error);
+        }
+    };
 
     return (
         <div className="d-flex">
@@ -57,7 +78,7 @@ const UsersAdmin = () => {
                             <td>{user.roles}</td>
                             <td>
                                 <button className="btn btn-sm btn-warning me-2">Sửa</button>
-                                <button className="btn btn-sm btn-danger">Xóa</button>
+                                <button className="btn btn-sm btn-danger" onClick={() => handleDelete(user.id)}>Xóa</button>
                             </td>
                         </tr>
                     ))}

@@ -56,7 +56,7 @@ const Router = () => (
             <Route path="productdetails" element={<ProductDetails/>} />
             {/*<Route path="admin" element={<HomeAdmin/>} />*/}
             <Route
-                path="/useradmin"
+                path="/admin"
                 element={<ProtectedRoute element={HomeAdmin} rolesAllowed={["ADMIN"]} />}
             />
             {/*<Route path="useradmin" element={<UserAdmin/>} />*/}
@@ -67,13 +67,13 @@ const Router = () => (
 
             {/*<Route path="productadmin" element={<ProductAdmin/>} />*/}
             <Route
-                path="/useradmin"
+                path="/productadmin"
                 element={<ProtectedRoute element={ProductAdmin} rolesAllowed={["ADMIN"]} />}
             />
 
             {/*<Route path="categoryadmin" element={<CategoryAdmin/>} />*/}
             <Route
-                path="/useradmin"
+                path="/categoryadmin"
                 element={<ProtectedRoute element={CategoryAdmin} rolesAllowed={["ADMIN"]} />}
             />
             <Route path="/about" element={<AboutPage />} />
