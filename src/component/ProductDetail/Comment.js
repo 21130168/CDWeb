@@ -1,97 +1,121 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import {NavLink} from 'react-router-dom';
+import {useParams} from "react-router-dom";
 
-const Comment = ({productId}) => {
+const Comment = () => {
+    const { id } = useParams();
     const [comments, setComments] = useState([]);
     const [commentText, setCommentText] = useState('');
+    const [rating, setRating] = useState(0);
+    const [loading, setLoading] = useState(false);
 
-    const handleCommentChange = (e) => {
-        setCommentText(e.target.value);
-    };
+    const fetchComments = async () => {
+            try {
+                const { data } = await axios.get(`http://localhost:8080/api/product/${id}`);
+                setComments(data.comments || []);
+            } catch (err) {
+                console.error('Failed to fetch comments', err);
+            }
+        };
 
-    const handleCommentSubmit = (e) => {
+
+    /** Tải lần đầu & mỗi khi productId đổi */
+    useEffect(() => {
+        if (id) fetchComments();
+    }, [id]);
+
+    /** Submit bình luận */
+    const handleCommentSubmit = async (e) => {
         e.preventDefault();
-        if (commentText.trim() !== '') {
-            setComments([...comments, commentText]);
-            setCommentText('');
-        }
-    };
-    const [rating, setRating] = useState(0); // Đảm bảo bạn đã khai báo state rating tại đây
+        if (commentText.trim() === '' || rating === 0) return;
 
-    const handleClick = (index) => {
-        setRating(index + 1);
+        try {
+            setLoading(true);
+            await axios.post('http://localhost:8080/api/comment', {
+                id,
+                commentText,
+                rating,
+            });
+            setCommentText('');
+            setRating(0);
+            await fetchComments(); // refresh list
+        } catch (err) {
+            console.error('Failed to post comment', err);
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
         <div>
-            <div>
-                <h5 className="fw-bold fs-5 text-center">Bình luận và đánh giá </h5>
-            </div>
+            <h5 className="fw-bold fs-5 text-center">Bình luận và đánh giá</h5>
+
             <div className="d-flex mt-3">
+                {/* Cột hiển thị bình luận */}
                 <div className="me-3 w-100">
                     <h5 className="fw-bold">Bình luận:</h5>
                     {comments.length > 0 ? (
-                        comments.map((comment, index) => (
-                            <div key={index} className="border p-2 mb-2">
-                                {comment}
+                        comments.map((c) => (
+                            <div key={c.id} className="border p-2 mb-2">
+                                <strong>{'★'.repeat(c.rating)}</strong> {/* in số sao */}
+                                <div>{c.commentText}</div>
+                                <small className="text-muted">
+                                    {new Date(c.createdAt).toLocaleString()}
+                                </small>
                             </div>
                         ))
                     ) : (
                         <p>Chưa có bình luận nào.</p>
                     )}
                 </div>
+
+                {/* Cột gửi bình luận */}
                 <div className="w-100">
                     <div className="d-flex">
                         <h5 className="fw-bold me-3">Đánh giá:</h5>
-                        <ul className="rating "
+                        <ul
+                            className="rating"
                             style={{
                                 listStyle: 'none',
                                 display: 'flex',
-                                margin: '0',
-                                padding: '0',
-                                cursor: 'pointer'
+                                margin: 0,
+                                padding: 0,
+                                cursor: 'pointer',
                             }}
-                            data-mdb-rating-init="">
-                            {[...Array(5)].map((star, index) => {
-                                return (
-                                    <li key={index} className="me-3">
-                                        <i
-                                            className={`fa-star fa-sm ${
-                                                index < rating ? 'fas text-warning' : 'far text-primary'
-                                            }`}
-                                            title={
-                                                index === 0
-                                                    ? 'Bad'
-                                                    : index === 1
-                                                        ? 'Poor'
-                                                        : index === 2
-                                                            ? 'OK'
-                                                            : index === 3
-                                                                ? 'Good'
-                                                                : 'Excellent'
-                                            }
-                                            onClick={() => handleClick(index)}
-                                            style={{cursor: 'pointer'}}
-                                        ></i>
-                                    </li>
-                                );
-                            })}
+                        >
+                            {[...Array(5)].map((_, index) => (
+                                <li key={index} className="me-3">
+                                    <i
+                                        className={`fa-star fa-sm ${
+                                            index < rating ? 'fas text-warning' : 'far text-primary'
+                                        }`}
+                                        onClick={() => setRating(index + 1)}
+                                    ></i>
+                                </li>
+                            ))}
                         </ul>
                     </div>
+
                     <form onSubmit={handleCommentSubmit}>
                         <div className="mb-3">
-                            <label htmlFor="comment" className="form-label fw-bold">Viết bình luận của
-                                bạn:</label>
+                            <label htmlFor="comment" className="form-label fw-bold">
+                                Viết bình luận của bạn:
+                            </label>
                             <textarea
                                 id="comment"
                                 className="form-control w-100"
                                 rows="3"
                                 value={commentText}
-                                onChange={handleCommentChange}
-                            ></textarea>
+                                onChange={(e) => setCommentText(e.target.value)}
+                            />
                         </div>
-                        <button type="submit" className="btn btn-primary mb-2 float-end">Gửi bình luận</button>
+                        <button
+                            type="submit"
+                            className="btn btn-primary mb-2 float-end"
+                            disabled={loading || commentText.trim() === '' || rating === 0}
+                        >
+                            {loading ? 'Đang gửi…' : 'Gửi bình luận'}
+                        </button>
                     </form>
                 </div>
             </div>
