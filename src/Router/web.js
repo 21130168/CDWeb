@@ -54,6 +54,28 @@ const Router = () => (
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="search" element={<Search/>}/>
             <Route path="productdetails" element={<ProductDetails/>} />
+            <Route path="admin" element={<HomeAdmin/>} />
+            {/*<Route*/}
+            {/*    path="/useradmin"*/}
+            {/*    element={<ProtectedRoute element={HomeAdmin} rolesAllowed={["ADMIN"]} />}*/}
+            {/*/>*/}
+            <Route path="useradmin" element={<UserAdmin/>} />
+            {/*<Route*/}
+            {/*    path="/useradmin"*/}
+            {/*    element={<ProtectedRoute element={UserAdmin} rolesAllowed={["ADMIN"]} />}*/}
+            {/*/>*/}
+
+            <Route path="productadmin" element={<ProductAdmin/>} />
+            {/*<Route*/}
+            {/*    path="/useradmin"*/}
+            {/*    element={<ProtectedRoute element={ProductAdmin} rolesAllowed={["ADMIN"]} />}*/}
+            {/*/>*/}
+
+            <Route path="categoryadmin" element={<CategoryAdmin/>} />
+            {/*<Route*/}
+            {/*    path="/useradmin"*/}
+            {/*    element={<ProtectedRoute element={CategoryAdmin} rolesAllowed={["ADMIN"]} />}*/}
+            {/*/>*/}
             {/*<Route path="admin" element={<HomeAdmin/>} />*/}
             <Route
                 path="/admin"
