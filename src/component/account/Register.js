@@ -39,6 +39,7 @@ const Register = () => {
 
     const handleRegister = async (e) => {
         e.preventDefault();
+        console.log(formData);
         const {  username, password, email,numberphone,address } = formData;
 
         try {
@@ -90,7 +91,7 @@ const Register = () => {
         } else if (validity.valueMissing) {
             e.target.setCustomValidity(t('form.required'));
         } else if (validity.tooShort) {
-            e.target.setCustomValidity(t('form.passwordShort'));
+            e.target.setCustomValidity(t('form.short'));
 
         }else  if (validity.typeMismatch) {
             e.target.setCustomValidity(t('form.email'));
