@@ -115,6 +115,7 @@ i18n.use(initReactI18next).init({
                     ratingLabel: "Rating:",
                     writeComment: "Write your comment:",
                     sendComment:"Send your comment",
+                    loadMore: "See more comments ...",
                 },
                 added: "Product has been added to the cart",
                 mustLogin: "You must be logged in!",
@@ -237,7 +238,8 @@ i18n.use(initReactI18next).init({
                     noComment: "Chưa có bình luận nào.",
                     ratingLabel: "Đánh giá:",
                     writeComment: "Viết bình luận của bạn:",
-                    sendComment:'Gửi bình luận'
+                    sendComment:'Gửi bình luận',
+                    loadMore: "Xem thêm bình luận...",
                 },
                 added: "Đã thêm sản phẩm vào giỏ hàng",
                 mustLogin: "Bạn phải đăng nhập!",
