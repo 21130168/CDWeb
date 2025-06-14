@@ -36,9 +36,9 @@ const SidebarAdmin = () => {
                 <li className="nav-item">
                     <Link className="nav-link text-white" to="/productadmin">Quản lý sản phẩm</Link>
                 </li>
-                <li className="nav-item">
-                    <Link className="nav-link text-white" to="/">Quản lý đơn hàng</Link>
-                </li>
+                {/*<li className="nav-item">*/}
+                {/*    <Link className="nav-link text-white" to="/">Quản lý đơn hàng</Link>*/}
+                {/*</li>*/}
                 <li className="nav-item">
                     <a className="nav-item text-white ms-3 cursor-pointer" onClick={handleLogout} >
                         {t("logout")}

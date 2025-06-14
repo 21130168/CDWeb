@@ -255,7 +255,7 @@ const Products = ({product}) => {
                     const buttonColor1 = buttonColors[product.id] || 'btn-primary'; // Lấy màu sắc từ state hoặc màu mặc định
                     return (
                         <div key={product.id} className="col-3 col-6 col-sm-6 col-lg-3 pb-lg-2 mb-3">
-                            <div className="card ms-3 h-100 border col pb-lg-2 mb-3 product-card">
+                            <div className="card ms-3 h-100 border col pb-lg-2 mb-3 product-card w-100">
                                 <div className="bg-image hover-overlay ripple" data-mdb-ripple-color="light">
                                     <NavLink to={`/product/${product.id}`}
                                              style={{display: 'block', overflow: 'hidden'}}>
@@ -287,8 +287,9 @@ const Products = ({product}) => {
                                                     // handleToggleCart(product.id);
                                                     // handleRemoveFromCart(product.id);
                                                 }}>
-                                                <i className="fa fa-cart-plus me-2" aria-hidden="true"></i>
-                                                {inCart ? 'Xóa' : t('add')}
+                                                <i className="fa fa-cart-plus me-1" style={{marginLeft:'-10px'}} aria-hidden="true"></i>
+                                                <span style={{fontSize: '10px'}}>{inCart ? 'Xóa' : t('add')}</span>
+                                                {/*{inCart ? 'Xóa' : t('add')}*/}
                                             </button>
                                         </div>
                                     </div>
