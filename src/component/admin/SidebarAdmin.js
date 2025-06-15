@@ -24,7 +24,7 @@ const SidebarAdmin = () => {
         }
     };
     return (
-        <div className="bg-primary text-white" style={{width: '230px'}} >
+        <div className="bg-primary text-white" style={{ minHeight: '100vh', width: '100%', maxWidth: '230px' }} >
             <h5 className="mt-3 mb-4 text-center">Admin</h5>
             <ul className="nav flex-column">
                 <li className="nav-item">
