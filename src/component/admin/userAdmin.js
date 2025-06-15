@@ -8,13 +8,13 @@ const UsersAdmin = () => {
     const [showDeletePopup, setShowDeletePopup] = useState(false);
     const [selectedUser, setSelectedUser] = useState(null);
     const [formUser, setFormUser] = useState({
-        id: "",
         username: "",
         email: "",
+        password: "",
         numberphone: "",
-        roles: "",
+        address: "",
+        roles: [] // đây là mảng chuỗi, ví dụ: ["USER"]
     });
-
     const token = localStorage.getItem("jwtToken");
 
     useEffect(() => {
@@ -54,22 +54,38 @@ const UsersAdmin = () => {
         setShowDeletePopup(true);
     };
 
-    const submitAdd = () => {
-        fetch("http://localhost:8080/api/user", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`,
-            },
-            body: JSON.stringify(formUser),
-        }).then(() => {
-            setShowAddPopup(false);
-            fetchUsers();
-        });
+    const submitAdd = async () => {
+        const token = localStorage.getItem("jwtToken");
+
+        try {
+            const response = await fetch("http://localhost:8080/api/user/add2", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(formUser)
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+               // alert("Tạo user thành công");
+                setShowAddPopup(false);
+                fetchUsers();
+            } else if (response.status === 409) {
+                const error = await response.text();
+                alert("Lỗi: " + error); // sẽ hiện "register.email" hoặc "register.username"
+            } else {
+                alert("Có lỗi xảy ra!");
+            }
+        } catch (error) {
+            console.error("Lỗi khi gửi request:", error);
+            alert("Lỗi khi gửi request");
+        }
     };
 
     const submitEdit = () => {
-        fetch(`http://localhost:8080/api/user/${selectedUser.id}`, {
+        fetch(`http://localhost:8080/api/user/update/${selectedUser.id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -229,13 +245,34 @@ const UserForm = ({ formUser, setFormUser }) => (
             />
         </div>
         <div className="mb-2">
-            <label className="form-label">Vai trò</label>
+            <label className="form-label">Mật khẩu</label>
+            <input
+                type="password"
+                className="form-control"
+                value={formUser.password}
+                onChange={(e) => setFormUser({ ...formUser, password: e.target.value })}
+            />
+        </div>
+        <div className="mb-2">
+            <label className="form-label">Địa chỉ</label>
             <input
                 type="text"
                 className="form-control"
-                value={formUser.roles}
-                onChange={(e) => setFormUser({ ...formUser, roles: e.target.value })}
+                value={formUser.address}
+                onChange={(e) => setFormUser({ ...formUser, address: e.target.value })}
             />
+        </div>
+        <div className="mb-2">
+            <label className="form-label">Vai trò</label>
+            <select
+                className="form-control"
+                value={formUser.roles[0] || ""}
+                onChange={(e) => setFormUser({ ...formUser, roles: [e.target.value] })}
+            >
+                <option value="">-- Chọn vai trò --</option>
+                <option value="USER">USER</option>
+                <option value="ADMIN">ADMIN</option>
+            </select>
         </div>
     </>
 );
