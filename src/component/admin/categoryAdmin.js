@@ -63,9 +63,12 @@ const CategoryAdmin = () => {
     };
 
     const handleSaveEdit = () => {
-        fetch(`http://localhost:8080/api/category/${selectedCategory.id}`, {
+        fetch(`http://localhost:8080/api/category/update/${selectedCategory.id}`, {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
             body: JSON.stringify({ category: editCategoryName })
         })
             .then(res => res.json())
@@ -99,8 +102,11 @@ const CategoryAdmin = () => {
 
 
     const confirmDelete = () => {
-        fetch(`http://localhost:8080/api/category/${selectedCategory.id}`, {
-            method: "DELETE"
+        fetch(`http://localhost:8080/api/category/delete/${selectedCategory.category}`, {
+            method: "DELETE",
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
         })
             .then(() => {
                 alert("Xóa thành công!");
