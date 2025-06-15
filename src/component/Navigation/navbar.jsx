@@ -233,8 +233,8 @@ const Navbar = () => {
                                     <ul className="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                         {currentUser ? (
                                             <>
-                                                <li>
-                                                    <a className="dropdown-item" href="#"> {t("myAccount")}</a>
+                                                <li className="dropdown-item">
+                                                    <Link to="accountInfo" className="text-reset"> {t("myAccount")}</Link>
                                                 </li>
                                                 <li className="dropdown-item">
                                                     <Link to="/reset-password/:username"
