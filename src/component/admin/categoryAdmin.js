@@ -11,6 +11,7 @@ const CategoryAdmin = () => {
     const [newCategory, setNewCategory] = useState('');
     const [editCategoryName, setEditCategoryName] = useState('');
     const [product, setProduct] = useState([]);
+    const token = localStorage.getItem("jwtToken");
 
     useEffect(() => {
         fetchCategories();
@@ -24,28 +25,35 @@ const CategoryAdmin = () => {
 
 
 
-    const handleAddCategory = () => {
+    const handleAddCategory = async () => {
         if (!newCategory.trim()) {
             alert("Vui lòng nhập tên danh mục.");
             return;
         }
-
-        fetch('http://localhost:8080/api/category', {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ category: newCategory })
-        })
-            .then(res => res.json())
-            .then(data => {
-                alert("Thêm thành công!");
-                setShowAddPopup(false);
-                setNewCategory('');
-                fetchCategories();
+        try{
+            const response = await   fetch('http://localhost:8080/api/category/add', {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({category: newCategory})
             })
-            .catch(err => {
-                console.error("Lỗi khi thêm:", err);
-                alert("Thêm thất bại: " + err.message);
-            });
+            if (response.ok) {
+                const data = await response.json();
+                // alert("Tạo user thành công");
+
+                setShowAddPopup(false);
+                fetchCategories();
+            } else  {
+                const error = await response.text();
+                alert( error);
+            }
+        }catch (error) {
+            console.error("Lỗi khi gửi request:", error);
+            alert("Lỗi khi gửi request");
+        }
+
     };
 
     const handleEdit = (category) => {
