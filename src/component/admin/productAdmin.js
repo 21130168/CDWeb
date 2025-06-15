@@ -209,50 +209,58 @@ const ProductAdmin = () => {
                         </div>
                     </form>
                 </div>
-                <table className="table table-striped table-bordered ">
-                    <thead className="table-dark">
-                    <tr>
-                        <th>ID</th>
-                        <th>Tên sản phẩm</th>
-                        <th>Danh mục</th>
-                        <th>Hình ảnh</th>
-                        <th>Giá</th>
-                        <th>Size</th>
-                        <th>Màu sắc</th>
-                        <th>Mô tả</th>
-                        <th>Chức năng</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {pageProducts.map((product, index) => (
-                        <tr key={index}>
-                            <td>{product.id}</td>
-                            <td>{product.name}</td>
-                            <td>{product.category?.category || 'Không có danh mục'}</td>
-                            <td><img src={product.img} style={{ width: "100px", height: "100px" }} alt="product" /></td>
-                            <td>{product.price}</td>
-                            <td>
-                                {Array.isArray(product.sizes)
-                                    ? product.sizes.map(size => size.value).join(', ')
-                                    : 'Không có size'}
-                            </td>
-                            <td>
-                                {Array.isArray(product.colors)
-                                    ? product.colors.map(color => color.name).join(', ')
-                                    : 'Không có màu'}
-                            </td>
-                            <td>{product.description?.split('.')[0] || 'No description available.'}</td>
-                            <td className="">
-                                <button className="btn btn-sm btn-warning me-2 mb-2" onClick={() => handleEdit(product)}>Sửa</button>
-                                <button className="btn btn-sm btn-danger" onClick={() => handleDeleteProduct(product)}>Xóa</button>
-                            </td>
+                <div className="table-responsive">
+                    <table className="table table-striped table-bordered ">
+                        <thead className="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Danh mục</th>
+                            <th>Hình ảnh</th>
+                            <th>Giá</th>
+                            <th>Size</th>
+                            <th>Màu sắc</th>
+                            <th>Mô tả</th>
+                            <th>Chức năng</th>
                         </tr>
-                    ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                        {pageProducts.map((product, index) => (
+                            <tr key={index}>
+                                <td>{product.id}</td>
+                                <td>{product.name}</td>
+                                <td>{product.category?.category || 'Không có danh mục'}</td>
+                                <td><img src={product.img} style={{width: "100px", height: "100px"}} alt="product"/>
+                                </td>
+                                <td>{product.price}</td>
+                                <td>
+                                    {Array.isArray(product.sizes)
+                                        ? product.sizes.map(size => size.value).join(', ')
+                                        : 'Không có size'}
+                                </td>
+                                <td>
+                                    {Array.isArray(product.colors)
+                                        ? product.colors.map(color => color.name).join(', ')
+                                        : 'Không có màu'}
+                                </td>
+                                <td>{product.description?.split('.')[0] || 'No description available.'}</td>
+                                <td className="">
+                                    <button className="btn btn-sm btn-warning me-2 mb-2"
+                                            onClick={() => handleEdit(product)}>Sửa
+                                    </button>
+                                    <button className="btn btn-sm btn-danger"
+                                            onClick={() => handleDeleteProduct(product)}>Xóa
+                                    </button>
+                                </td>
+                            </tr>
+                        ))}
+                        </tbody>
+                    </table>
+                </div>
+
 
                 {showAddPopup && (
-                    <div className="modal d-block" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
+                    <div className="modal d-block" style={{backgroundColor: "rgba(0,0,0,0.5)"}}>
                         <div className="modal-dialog modal-lg">
                             <div className="modal-content">
                                 <div className="modal-header">

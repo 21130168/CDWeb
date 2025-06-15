@@ -27,7 +27,7 @@ import Comment from "../component/ProductDetail/Comment";
 import Paginations from "../component/Navigation/Paginations";
 import HomeAdmin from "../component/admin/HomeAdmin";
 import ProtectedRoute from "./protectedRoute";
-
+import AccountInfo from "../component/account/AccountInfo";
 
 
 
@@ -105,6 +105,7 @@ const Router = () => (
             <Route path="filter" element={<FilterPage/>}/>
             <Route path="comment" element={<Comment/>}/>
             <Route path="paginations" element={<Paginations/>}/>
+            <Route path="accountInfo" element={<AccountInfo/>}/>
 
 
 
