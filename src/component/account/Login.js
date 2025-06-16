@@ -29,7 +29,56 @@ const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
     const { t, i18n } = useTranslation();
 
+    const handleInvalid = (e) => {
+        setCustomValidationMessage(e);
 
+    };
+
+    const handleInput = (e) => {
+        setCustomValidationMessage(e);
+    };
+    const handleInvalid2 = (e) => {
+        setCustomValidationMessage2(e);
+
+    };
+
+    const handleInput2 = (e) => {
+        setCustomValidationMessage2(e);
+    };
+
+    const setCustomValidationMessage = (e) => {
+        const validity = e.target.validity;
+        //  const value = e.target.value.normalize("NFC");
+
+        if (validity.valid) {
+            e.target.setCustomValidity('');
+        } else if (validity.valueMissing) {
+            e.target.setCustomValidity(t('form.required'));
+        } else if (validity.tooShort) {
+            e.target.setCustomValidity(t('form.short'));
+
+        }else  if (validity.typeMismatch) {
+            e.target.setCustomValidity(t('form.email'));
+        }
+        else {
+            e.target.setCustomValidity('');
+        }
+    };
+    const setCustomValidationMessage2 = (e) => {
+        const validity = e.target.validity;
+        //  const value = e.target.value.normalize("NFC");
+
+        if (validity.valid) {
+            e.target.setCustomValidity('');
+        } else if (validity.valueMissing) {
+            e.target.setCustomValidity(t('form.required'));
+        } else if (validity.tooShort) {
+            e.target.setCustomValidity(t('form.passwordShort'));
+
+        } else {
+            e.target.setCustomValidity('');
+        }
+    };
     const handleChange = (e) => {
         const { name, value } = e.target;
         setUser((prevUser) => ({ ...prevUser, [name]: value }));
@@ -100,10 +149,13 @@ const Login = () => {
                                     <label className="d-flex">{t('username')}</label>
                                     <input
                                         minLength={5}
+                                        required
                                         type="text"
                                         name="username"
                                         value={userForm.username}
                                         onChange={handleChange}
+                                        onInvalid={handleInvalid}
+                                        onInput={handleInput}
                                         title={"Nhập username"}
                                         style={{border: '1px solid'}}
                                     />
@@ -117,8 +169,11 @@ const Login = () => {
                                         name="password"
                                         value={userForm.password}
                                         onChange={handleChange}
+                                        onInvalid={handleInvalid2}
+                                        onInput={handleInput2}
                                         style={{paddingRight: "40px"}}
                                         title={"Nhập password "}
+                                        required
                                     />
                                     <i
                                         className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}

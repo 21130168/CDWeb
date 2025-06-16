@@ -59,7 +59,7 @@ const Cart = () => {
         };
         try {
             const response = await fetch("http://localhost:8080/api/cart/delete", {
-                method: "POST",
+                method: "DELETE",
                 headers: {
                     "Content-Type": "application/json",
                     "Authorization": `Bearer ${token}`

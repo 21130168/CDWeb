@@ -155,7 +155,7 @@ function ProductListDefaultPage() {
 
 
     useEffect(() => {
-        fetch("http://localhost:8080/api/product")
+        fetch("http://localhost:8080/api/product/notnull")
             .then((res) => res.json())
             .then((data) => setProducts(data))
             .catch((err) => console.error(err));
