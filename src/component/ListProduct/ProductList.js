@@ -13,7 +13,7 @@ export default function ProductList() {
     const [product, setProducts] = useState([]);
 
     useEffect(() => {
-        fetch('http://localhost:8080/api/product')
+        fetch('http://localhost:8080/api/product/notnull')
             .then((response) => response.json())
             .then((data) => setProducts(data));
     }, []);

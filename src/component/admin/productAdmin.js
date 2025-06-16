@@ -54,9 +54,14 @@ const ProductAdmin = () => {
             alert("Không có sản phẩm được chọn để xóa!");
             return;
         }
+        const token = localStorage.getItem("jwtToken");
 
-        fetch(`http://localhost:8080/api/product/${selectedProduct.id}`, {
+        fetch(`http://localhost:8080/api/product/delete/${selectedProduct.id}`, {
             method: 'DELETE',
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
         })
             .then(res => {
                 if (!res.ok) throw new Error('Xóa thất bại');
@@ -140,21 +145,28 @@ const ProductAdmin = () => {
     };
 
     const handleSaveEdit = () => {
-        const formData = new FormData();
-        formData.append('id', selectedProduct.id);
-        formData.append('name', selectedProduct.name);
-        formData.append('category', selectedProduct.category.category);
-        formData.append('price', selectedProduct.price);
-        formData.append('sizes', JSON.stringify(selectedProduct.sizes));
-        formData.append('colors', JSON.stringify(selectedProduct.colors));
-        formData.append('description', selectedProduct.description);
-        if (selectedProduct.imgFile) {
-            formData.append('img', selectedProduct.imgFile);
-        }
 
-        fetch(`http://localhost:8080/api/product/${selectedProduct.id}`, {
+        const productData = {
+            name: selectedProduct.name,
+            category: selectedProduct.category.category, // hoặc category ID nếu dùng ID
+            price: selectedProduct.price,
+            sizes: selectedProduct.sizes.map(s => parseInt(s.value)),
+            colors: selectedProduct.colors.map(c => c.name),
+            description: selectedProduct.description
+        };
+        console.log(productData.sizes);
+        // if (selectedProduct.imgFile) {
+        //     formData.append('img', selectedProduct.imgFile);
+        // }
+        const token = localStorage.getItem("jwtToken");
+
+        fetch(`http://localhost:8080/api/product/update/${selectedProduct.id}`, {
             method: "PUT",
-            body: formData
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(productData)
         })
             .then(res => {
                 if (!res.ok) throw new Error("Cập nhật thất bại.");
@@ -163,7 +175,7 @@ const ProductAdmin = () => {
             .then(() => {
                 alert("Cập nhật thành công!");
                 setShowEditPopup(false);
-                // gọi lại fetch product list nếu cần
+                fetchProduct()
             })
             .catch(err => alert(err.message));
     };
@@ -171,7 +183,7 @@ const ProductAdmin = () => {
 
 
 
-    useEffect(() => {
+    const fetchProduct = () =>  {
         fetch('http://localhost:8080/api/product')
             .then(response => response.json())
             .then(data => {
@@ -180,6 +192,9 @@ const ProductAdmin = () => {
             .catch(error => {
                 console.error("Lỗi khi fetch sản phẩm:", error);
             });
+    };
+    useEffect(() => {
+        fetchProduct();
     }, []);
 
     const handleInputChange = (e) => {
@@ -458,34 +473,34 @@ const ProductAdmin = () => {
                                             />
                                         </div>
 
-                                        {/* Hình ảnh */}
-                                        <div className="col-md-6">
-                                            <label className="form-label">Hình ảnh</label>
-                                            <input
-                                                type="file"
-                                                className="form-control"
-                                                accept="image/*"
-                                                onChange={(e) => {
-                                                    const file = e.target.files[0];
-                                                    if (file) {
-                                                        const preview = URL.createObjectURL(file);
-                                                        setSelectedProduct((prev) => ({
-                                                            ...prev,
-                                                            imgFile: file,
-                                                            imgPreview: preview
-                                                        }));
-                                                    }
-                                                }}
-                                            />
-                                            {selectedProduct?.imgPreview || selectedProduct?.img ? (
-                                                <img
-                                                    src={selectedProduct.imgPreview || selectedProduct.img}
-                                                    alt="Xem trước"
-                                                    className="mt-2"
-                                                    style={{ width: "100px", height: "100px", objectFit: "cover" }}
-                                                />
-                                            ) : null}
-                                        </div>
+                                        {/*/!* Hình ảnh *!/*/}
+                                        {/*<div className="col-md-6">*/}
+                                        {/*    <label className="form-label">Hình ảnh</label>*/}
+                                        {/*    <input*/}
+                                        {/*        type="file"*/}
+                                        {/*        className="form-control"*/}
+                                        {/*        accept="image/*"*/}
+                                        {/*        onChange={(e) => {*/}
+                                        {/*            const file = e.target.files[0];*/}
+                                        {/*            if (file) {*/}
+                                        {/*                const preview = URL.createObjectURL(file);*/}
+                                        {/*                setSelectedProduct((prev) => ({*/}
+                                        {/*                    ...prev,*/}
+                                        {/*                    imgFile: file,*/}
+                                        {/*                    imgPreview: preview*/}
+                                        {/*                }));*/}
+                                        {/*            }*/}
+                                        {/*        }}*/}
+                                        {/*    />*/}
+                                        {/*    {selectedProduct?.imgPreview || selectedProduct?.img ? (*/}
+                                        {/*        <img*/}
+                                        {/*            src={selectedProduct.imgPreview || selectedProduct.img}*/}
+                                        {/*            alt="Xem trước"*/}
+                                        {/*            className="mt-2"*/}
+                                        {/*            style={{ width: "100px", height: "100px", objectFit: "cover" }}*/}
+                                        {/*        />*/}
+                                        {/*    ) : null}*/}
+                                        {/*</div>*/}
 
                                         {/* Mô tả */}
                                         <div className="col-12">
