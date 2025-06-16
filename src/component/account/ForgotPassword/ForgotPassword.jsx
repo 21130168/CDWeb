@@ -7,6 +7,9 @@ import 'react-toastify/dist/ReactToastify.css';
 import axios from "axios";
 import {checkUserByEmail} from "../../../store/Action";
 import {useDispatch} from "react-redux";
+import Footers from "../../Footer/Footers";
+import navbar from "../../Navigation/navbar";
+import Navbar from "../../Navigation/navbar";
 
 
 function ForgotPassword() {
@@ -79,7 +82,7 @@ function ForgotPassword() {
         const emailData = {
             to_name: emailExact,
             reset_link: resetLink,
-            subject: 'Quên mật khẩu từ Shop Shoes'
+            subject: 'Quên mật khẩu từ Shop Sneaker'
         };
 
         try {
@@ -107,37 +110,43 @@ function ForgotPassword() {
     };
 
     return (
+        <div>
+            <Navbar></Navbar>
+            <MDBContainer>
+                <MDBRow className="justify-content-center" style={{marginTop:'130px'}}>
+                    <MDBCol md="6">
+                        <form onSubmit={handleSubmit}>
+                            <p className="h4 text-center mb-4 title">
+                                <MDBIcon fas icon="lock" className="me-2" />
+                                Quên mật khẩu
+                            </p>
+                            <MDBInput
+                                label="Email của bạn"
+                                icon="envelope"
+                                type="email"
+                                validate="true"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                            />
 
-        <MDBContainer>
-            <MDBRow className="justify-content-center">
-                <MDBCol md="6">
-                    <form onSubmit={handleSubmit}>
-                        <p className="h4 text-center mb-4 title">
-                            <MDBIcon fas icon="lock" className="me-2" />
-                            Quên mật khẩu
-                        </p>
-                        <MDBInput
-                            label="Email của bạn"
-                            icon="envelope"
-                            type="email"
-                            validate="true"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                        />
-
-                        <div className="text-center mt-4">
-                            <MDBBtn color="primary" type="submit">Gửi</MDBBtn>
-                        </div>
-                        {errorMessage && (
-                            <div className="text-center text-danger mt-2">
-                                {errorMessage}
+                            <div className="text-center mt-4">
+                                <MDBBtn color="primary" type="submit">Gửi</MDBBtn>
                             </div>
-                        )}
-                    </form>
-                </MDBCol>
-            </MDBRow>
-            <ToastContainer />
-        </MDBContainer>
+                            {errorMessage && (
+                                <div className="text-center text-danger mt-2">
+                                    {errorMessage}
+                                </div>
+                            )}
+                        </form>
+                    </MDBCol>
+                </MDBRow>
+                <ToastContainer />
+            </MDBContainer>
+            <hr/>
+            <Footers></Footers>
+        </div>
+
+
     );
 }
 

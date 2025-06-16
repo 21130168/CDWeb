@@ -121,9 +121,9 @@ function ResetPasswordPage() {
     return (
         <div className="page-wrapper">
             <Navbar/>
-            <MDBContainer>
+            <MDBContainer className="" style={{marginTop: '130px'}}>
 
-                <MDBRow className="justify-content-center mt-lg-5">
+                <MDBRow className="justify-content-center mt-lg-5 mt-5">
                     <MDBCol md="6">
                         <form onSubmit={handleSubmit}>
                             <p className="h4 text-center mb-4 title">

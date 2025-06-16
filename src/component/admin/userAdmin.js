@@ -126,6 +126,7 @@ const UsersAdmin = () => {
                         <th>Tên</th>
                         <th>Email</th>
                         <th>Số điện thoại</th>
+                        <th>Địa chỉ</th>
                         <th>Vai trò</th>
                         <th>Chức năng</th>
                     </tr>
@@ -137,6 +138,7 @@ const UsersAdmin = () => {
                             <td>{user.username}</td>
                             <td>{user.email}</td>
                             <td>{user.numberphone}</td>
+                            <td>{user.address}</td>
                             <td>{user.roles}</td>
                             <td>
                                 <button className="btn btn-warning btn-sm me-2" onClick={() => handleEditClick(user)}>
