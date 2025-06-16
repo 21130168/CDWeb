@@ -28,7 +28,8 @@ import Paginations from "../component/Navigation/Paginations";
 import HomeAdmin from "../component/admin/HomeAdmin";
 import ProtectedRoute from "./protectedRoute";
 import AccountInfo from "../component/account/AccountInfo";
-
+import ForgotPassword from "../component/account/ForgotPassword/ForgotPassword";
+import ResetPasswordPage from "../component/account/ForgotPassword/ResetPassword";
 
 
 const Router = () => (
@@ -98,6 +99,8 @@ const Router = () => (
                 path="/categoryadmin"
                 element={<ProtectedRoute element={CategoryAdmin} rolesAllowed={["ADMIN"]} />}
             />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password/:username" element={<ResetPasswordPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="warranty" element={<Warranty />} />
             <Route path="security" element={<Security/>} />

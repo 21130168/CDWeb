@@ -100,7 +100,7 @@ const Login = () => {
             });
             if (response.ok) {
                 const data = await response.json(); // Lấy response trả về
-                const { token, user,cart } = data;
+                const { token, user,cart,email } = data;
 
                 const userInfo = {
                     ...user,
@@ -110,6 +110,7 @@ const Login = () => {
                 // Lưu token vào localStorage
              //   localStorage.setItem('user', JSON.stringify(userInfo));
                 localStorage.setItem("jwtToken", data.token);
+                localStorage.setItem("email", data.email);
               //  localStorage.setItem("cart", JSON.stringify(cart));
                 dispatch(loginSuccess(user, cart));
              //   alert("Đăng nhập thành công!");
