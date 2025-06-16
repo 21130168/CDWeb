@@ -85,4 +85,10 @@ export  const selectOrder = (order)=>{
         payload:order
     }
 }
+export const checkUserByEmail = (email) =>{
+    return{
+        type: 'user/getEmail',
+        payload:email
+    }
+}
 

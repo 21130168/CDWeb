@@ -226,6 +226,15 @@ export const root=(state= initState,action)=>{
                 order
             };
         }
+        case "user/getEmail":{
+
+            const email = action.payload;
+            localStorage.setItem('email', JSON.stringify(email));
+            return {
+                ...state,
+                email
+            };
+        }
         default: return state;
     }
 }
